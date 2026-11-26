@@ -21,6 +21,8 @@ const st = mk("sql", "theory", "ST");
 const sc = mk("sql", "commands", "SC");
 const pt = mk("pysql", "theory", "PT");
 const pc = mk("pysql", "commands", "PC");
+const kt = mk("stack", "theory", "KT");
+const kc = mk("stack", "commands", "KC");
 
 export const FLASHCARDS: Flashcard[] = [
   // ---------- Python Files: THEORY ----------
@@ -198,6 +200,25 @@ export const FLASHCARDS: Flashcard[] = [
   pc(13, "Save", "Save the changes made by INSERT / UPDATE / DELETE.", "con.commit()"),
   pc(14, "Cursor", "Find the number of rows affected or returned by the last query.", "cur.rowcount"),
   pc(15, "Setup", "Close the connection.", "con.close()"),
+  // ---------- Stack: THEORY ----------
+  kt(1, "Concept", "What is a stack?", "A linear data structure in which insertion and deletion take place at one end only, called the TOP. It follows LIFO (Last In First Out)."),
+  kt(2, "Concept", "Name the basic stack operations.", "PUSH (insert at top), POP (remove from top), PEEK (read the top without removing), isEmpty (check if the stack is empty), DISPLAY (show elements from top to bottom)."),
+  kt(3, "Concept", "What are overflow and underflow?", "Overflow: pushing into a stack that is full (fixed capacity).\nUnderflow: popping or peeking from an empty stack."),
+  kt(4, "Implementation", "How is a stack implemented in Python?", "Using a list. The end of the list is the top: append() is PUSH and pop() is POP. No size is fixed, so a list-based stack normally has no overflow check."),
+  kt(5, "Applications", "Give applications of a stack.", "Reversing a string or list, undo/redo, checking balanced parentheses, converting infix to postfix, evaluating postfix expressions, function call (recursion) management, browser back button."),
+  kt(6, "Applications", "What is infix, prefix and postfix notation?", "Infix: operator between operands (A + B).\nPrefix: operator before operands (+ A B).\nPostfix: operator after operands (A B +). Postfix needs no brackets and is evaluated with a stack."),
+  kt(7, "Applications", "How is a postfix expression evaluated?", "Scan left to right. Push each operand. For an operator, pop two operands (the first popped is the right operand), apply the operator and push the result. The final answer is the only element left."),
+  kt(8, "Concept", "Stack vs queue?", "Stack: insert and delete at the same end, LIFO.\nQueue: insert at the rear, delete at the front, FIFO."),
+
+  // ---------- Stack: COMMANDS ----------
+  kc(1, "Create", "Create an empty stack.", "stack = []"),
+  kc(2, "Push", "Push an element onto the stack.", "def push(stack, item):\n    stack.append(item)"),
+  kc(3, "isEmpty", "Check whether the stack is empty.", "def isEmpty(stack):\n    return len(stack) == 0"),
+  kc(4, "Pop", "Pop with an underflow check.", "def pop(stack):\n    if isEmpty(stack):\n        return \"Underflow\"\n    return stack.pop()"),
+  kc(5, "Peek", "Read the top element without removing it.", "def peek(stack):\n    if isEmpty(stack):\n        return \"Underflow\"\n    return stack[-1]"),
+  kc(6, "Display", "Display the stack from top to bottom.", "def display(stack):\n    if isEmpty(stack):\n        print(\"Stack is empty\")\n    else:\n        for i in range(len(stack) - 1, -1, -1):\n            print(stack[i])"),
+  kc(7, "Size", "Find the number of elements in the stack.", "len(stack)"),
+  kc(8, "Menu", "Menu-driven stack loop.", "while True:\n    ch = int(input(\"1.Push 2.Pop 3.Peek 4.Display 5.Exit: \"))\n    if ch == 1:\n        push(stack, int(input(\"Value: \")))\n    elif ch == 2:\n        print(pop(stack))\n    elif ch == 3:\n        print(peek(stack))\n    elif ch == 4:\n        display(stack)\n    else:\n        break"),
 ];
 
 export const CARD_KINDS: { id: CardKind; label: string; icon: string; desc: string }[] = [

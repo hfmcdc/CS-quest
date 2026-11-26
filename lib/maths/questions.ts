@@ -13,7 +13,7 @@ const PI = Math.PI;
 const itf = mk("itf");
 const vc = mk("vectors");
 const g3 = mk("geometry3d");
-const mm = mk("maxmin");
+const mm = mk("derivapps");
 const ig = mk("integrals");
 
 const BASE_QUESTIONS: MathQuestion[] = [
@@ -804,6 +804,6 @@ const BASE_QUESTIONS: MathQuestion[] = [
     { challenge: true, input: HELP.anti }),
 ];
 
-export const QUESTIONS: MathQuestion[] = [...BASE_QUESTIONS, ...GEOMETRY3D_EXTRA, ...CHAPTERS.flatMap((c) => c.questions)];
+export const QUESTIONS: MathQuestion[] = [...BASE_QUESTIONS.filter((x) => x.topic !== "derivapps"), ...GEOMETRY3D_EXTRA, ...CHAPTERS.flatMap((c) => c.questions), ...BASE_QUESTIONS.filter((x) => x.topic === "derivapps")];
 
 export const QUESTION_BY_ID: Record<string, MathQuestion> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));

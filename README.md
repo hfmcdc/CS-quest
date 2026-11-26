@@ -5,13 +5,15 @@
 All questions are now **multiple choice (MCQ)**. ✍️ Write-your-own-program questions are coming soon.
 
 Next.js 14 + TypeScript + Tailwind CSS. No backend, no database, no storage: refreshing the page resets everything.
-Syllabus: Binary Files, CSV Files, MySQL table questions, Python–SQL interface.
+Syllabus: Binary Files, CSV Files, Stack (list implementation), MySQL table questions, Python–SQL interface.
+
+The **Stack** topic (`lib/stack.ts`) has 22 MCQs on LIFO, push, pop, peek, display, underflow, trace questions and applications (reversal, balanced brackets, infix/postfix), plus 16 flashcards in `lib/flashcards.ts`.
 
 ## Flashcards
 A **Flashcards** option on the dashboard offers revision decks for **Theory** and **Commands** across all topics (`lib/flashcards.ts`). Flip a card, mark *Got it* / *Review again*, and re-study the missed ones. Add cards with the `ft/fc/st/sc/pt/pc` helpers.
 
 ## Maths Quest
-Choose **Maths** from the home page to open the **full CBSE Class XII syllabus** in NCERT order, as 14 parts: Relations and Functions · Inverse Trigonometric Functions · Matrices · Determinants · Continuity and Differentiability · Applications of Derivatives (Rate of Change, Monotonicity) · Applications of Derivatives (Maxima and Minima) · Integrals · Applications of Integrals · Differential Equations · Vector Algebra · Three-Dimensional Geometry · Linear Programming · Probability.
+Choose **Maths** from the home page to open the **full CBSE Class XII syllabus** in NCERT order, as 13 parts: Relations and Functions · Inverse Trigonometric Functions · Matrices · Determinants · Continuity and Differentiability · Applications of Derivatives (rate of change, monotonicity, maxima and minima in one chapter) · Integrals · Applications of Integrals · Differential Equations · Vector Algebra · Three-Dimensional Geometry · Linear Programming · Probability.
 
 Each part has four modes: **Quick Revision**, **Learn with Examples**, **Practice** (adaptive) and **Challenge**, plus **Maths Flashcards** (formulas, conditions and principal values). Computer Science is at `/computer`; Maths is at `/maths`.
 

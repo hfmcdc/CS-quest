@@ -237,7 +237,7 @@ const genGeoAngle: MathGenerator = {
 
 // ----------------------------------------------------------------- Maxima and minima
 const genMMQuadratic: MathGenerator = {
-  id: "G-MM-QUAD", topic: "maxmin", level: 1,
+  id: "G-MM-QUAD", topic: "derivapps", level: 1,
   make(rng) {
     const a = ri(rng, 1, 4);
     const h = ri(rng, -4, 6);
@@ -246,7 +246,7 @@ const genMMQuadratic: MathGenerator = {
     const f = (x: number) => a * x * x + b * x + c;
     const poly = `${term(a, "x^2", true)}${term(b, "x", false)}${c === 0 ? "" : (c < 0 ? "-" : "+") + Math.abs(c)}`;
     return {
-      id: `G-MM-QUAD#${a},${b},${c}`, topic: "maxmin", tag: "Minimum value", kind: "direct", level: 1,
+      id: `G-MM-QUAD#${a},${b},${c}`, topic: "derivapps", tag: "Minimum value", kind: "direct", level: 1,
       text: t`Find the minimum value of $f(x)=${poly}$.`,
       spec: num(f(h)), answer: `$${f(h)}$`,
       steps: [
@@ -260,7 +260,7 @@ const genMMQuadratic: MathGenerator = {
 };
 
 const genMMCubic: MathGenerator = {
-  id: "G-MM-CUBIC", topic: "maxmin", level: 2,
+  id: "G-MM-CUBIC", topic: "derivapps", level: 2,
   make(rng) {
     const a = ri(rng, 1, 4);
     const c = ri(rng, -9, 9);
@@ -269,7 +269,7 @@ const genMMCubic: MathGenerator = {
     const body = `x^3-${3 * a * a}x${c === 0 ? "" : (c < 0 ? "-" : "+") + Math.abs(c)}`;
     const at = wantMax ? -a : a;
     return {
-      id: `G-MM-CUBIC#${a},${c},${wantMax ? "max" : "min"}`, topic: "maxmin", tag: wantMax ? "Local maximum" : "Local minimum", kind: "steps", level: 2,
+      id: `G-MM-CUBIC#${a},${c},${wantMax ? "max" : "min"}`, topic: "derivapps", tag: wantMax ? "Local maximum" : "Local minimum", kind: "steps", level: 2,
       text: t`Find the local ${wantMax ? "maximum" : "minimum"} value of $f(x)=${body}$.`,
       spec: num(val), answer: `$${val}$`,
       steps: [
@@ -283,12 +283,12 @@ const genMMCubic: MathGenerator = {
 };
 
 const genMMProduct: MathGenerator = {
-  id: "G-MM-PRODUCT", topic: "maxmin", level: 2,
+  id: "G-MM-PRODUCT", topic: "derivapps", level: 2,
   make(rng) {
     const s = 2 * ri(rng, 4, 20);
     const h = s / 2;
     return {
-      id: `G-MM-PRODUCT#${s}`, topic: "maxmin", tag: "Optimisation", kind: "application", level: 2,
+      id: `G-MM-PRODUCT#${s}`, topic: "derivapps", tag: "Optimisation", kind: "application", level: 2,
       text: t`Two positive numbers have sum $${s}$. Find the maximum possible value of their product.`,
       spec: num(h * h), answer: `$${h * h}$`,
       steps: [
@@ -302,12 +302,12 @@ const genMMProduct: MathGenerator = {
 };
 
 const genMMRect: MathGenerator = {
-  id: "G-MM-RECT", topic: "maxmin", level: 2,
+  id: "G-MM-RECT", topic: "derivapps", level: 2,
   make(rng) {
     const p = 4 * ri(rng, 3, 15);
     const s = p / 4;
     return {
-      id: `G-MM-RECT#${p}`, topic: "maxmin", tag: "Optimisation", kind: "application", level: 2,
+      id: `G-MM-RECT#${p}`, topic: "derivapps", tag: "Optimisation", kind: "application", level: 2,
       text: t`A rectangle has perimeter $${p}$ m. Find the maximum possible area (in m²).`,
       spec: num(s * s), answer: t`$${s * s}\ \text{m}^2$`,
       steps: [

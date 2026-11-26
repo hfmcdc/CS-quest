@@ -1,4 +1,5 @@
 import type { Mode, Question, Topic } from "./types";
+import { STACK_QUESTIONS } from "./stack";
 
 export const TBL = `STUDENT
 RollNo | Name  | Class | Marks
@@ -21,6 +22,7 @@ const p = mk("pysql");
 const T = { table: TBL };
 
 export const BANK: Question[] = [
+  ...STACK_QUESTIONS,
   // ---------- Python Files: Binary Files / CSV Files ----------
   f("F1", "Binary Files", "complete", 1, "Choose the mode that fills the blank so the file is created (or overwritten) for writing binary data.",
     `import pickle\nf = open("stud.dat", "____")\npickle.dump([1, "Asha"], f)\nf.close()`,
@@ -143,6 +145,7 @@ export const TOPICS = [
   { id: "files" as Topic, icon: "📁", title: "Python Files", sub: "Binary Files · CSV Files", desc: "pickle, open modes, csv reader and writer, file pointers." },
   { id: "sql" as Topic, icon: "🗄️", title: "MySQL Table Questions", sub: "Queries on sample tables", desc: "SELECT, WHERE, GROUP BY, HAVING, UPDATE, aggregates." },
   { id: "pysql" as Topic, icon: "🔌", title: "Python–SQL Interface", sub: "mysql.connector", desc: "connect, cursor, execute, fetch, commit." },
+  { id: "stack" as Topic, icon: "📚", title: "Stack", sub: "Data Structures · list implementation", desc: "LIFO, push, pop, peek, display, underflow and applications of a stack." },
 ];
 
 export const MODE_LABEL: Record<Mode, string> = {
