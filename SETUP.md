@@ -46,6 +46,7 @@ npm run dev
 | A code works once and expires 24 h after creation | `redeem_code()` in the database, one atomic statement |
 | Wrong-code guessing is limited | 8 wrong attempts lock code entry for 15 minutes |
 | Only the admin can make codes, list users, block or restore | Every `admin_*` database function checks `is_admin()` |
+| Revoke: cut access so the person needs a NEW code to return | `admin_set_status(..., 'revoke')`: status goes back to "needs code"; study history is kept |
 | 15 days without genuine activity blocks the user | `block_inactive()`, applied on every access check and every admin list |
 | Study time counts only while really studying | `components/ActivityTracker.tsx` (visible tab + interaction in the last 60 s) and a wall-clock cap in `record_activity()` |
 | A genuine day | At least 5 minutes of active study that India (IST) day |

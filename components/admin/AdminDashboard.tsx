@@ -41,8 +41,10 @@ export default function AdminDashboard() {
 
   const copy = async () => { if (fresh) { try { await navigator.clipboard.writeText(fresh.code); setCopied(true); } catch { /* clipboard blocked */ } } };
 
-  const change = async (u: UserRow, action: "block" | "restore") => {
-    if (action === "block" && !window.confirm(`Block ${u.name ?? u.email}? They lose access immediately.`)) return;
+  const change = async (u: UserRow, action: "block" | "restore" | "revoke") => {
+    const who = u.name ?? u.email;
+    if (action === "block" && !window.confirm(`Block ${who}? They lose access immediately.`)) return;
+    if (action === "revoke" && !window.confirm(`Revoke ${who}'s access? They lose access immediately and need a NEW code to use CS Quest again.`)) return;
     setBusy(u.id);
     const err = await setUserStatus(u.id, action);
     if (err) setError(err); else await load();
@@ -120,8 +122,10 @@ export default function AdminDashboard() {
                     <td className="whitespace-nowrap py-2 text-right">
                       <Link href={`/admin/users/${u.id}`} prefetch={false} className="btn-ghost mr-2 !min-h-9 !px-3 text-xs">Details</Link>
                       {!u.isAdmin && (u.status === "blocked"
-                        ? <button type="button" disabled={busy === u.id} onClick={() => change(u, "restore")} className="btn-ghost !min-h-9 !px-3 text-xs">Restore</button>
-                        : <button type="button" disabled={busy === u.id} onClick={() => change(u, "block")} className="btn-ghost !min-h-9 !px-3 text-xs">Block</button>)}
+                        ? <button type="button" disabled={busy === u.id} onClick={() => change(u, "restore")} className="btn-ghost mr-2 !min-h-9 !px-3 text-xs">Restore</button>
+                        : <button type="button" disabled={busy === u.id} onClick={() => change(u, "block")} className="btn-ghost mr-2 !min-h-9 !px-3 text-xs">Block</button>)}
+                      {!u.isAdmin && u.status !== "pending" && (
+                        <button type="button" disabled={busy === u.id} onClick={() => change(u, "revoke")} className="btn-ghost !min-h-9 !px-3 text-xs">Revoke</button>)}
                     </td>
                   </tr>
                 ))}

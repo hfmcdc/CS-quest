@@ -272,7 +272,7 @@ begin
                 where p_user is null or a.user_id = p_user order by a.day;
 end $$;
 
--- p_action: 'block' | 'restore'. Restoring restarts the 15-day clock; a user who never redeemed a code goes back to 'pending'.
+-- p_action: 'block' | 'restore' | 'revoke'. 'revoke' removes access until a new code is redeemed. Restoring restarts the 15-day clock; a user who never redeemed a code goes back to 'pending'.
 create or replace function public.admin_set_status(p_user uuid, p_action text) returns void
 language plpgsql security definer set search_path = public as $$
 begin
@@ -282,6 +282,12 @@ begin
   end if;
   if p_action = 'block' then
     update public.profiles set status = 'blocked', blocked_reason = 'admin' where id = p_user;
+  elsif p_action = 'revoke' then
+    -- Cuts access completely. The user must redeem a NEW code to come back. Study history is kept.
+    update public.profiles
+       set status = 'pending', blocked_reason = null, redeemed_at = null, access_started_at = null,
+           failed_attempts = 0, locked_until = null
+     where id = p_user;
   elsif p_action = 'restore' then
     update public.profiles
        set status = case when redeemed_at is null then 'pending' else 'active' end,

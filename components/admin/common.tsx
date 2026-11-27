@@ -11,12 +11,12 @@ export const STATUS_STYLE: Record<string, string> = {
 export function StatusChip({ status, reason, isAdmin }: { status: string; reason?: string | null; isAdmin?: boolean }) {
   const key = isAdmin ? "admin" : status;
   const label = isAdmin ? "Admin" : status === "blocked" ? (reason === "inactive" ? "Blocked · inactive" : "Blocked · by admin")
-    : status === "pending" ? "No code yet" : status.charAt(0).toUpperCase() + status.slice(1);
+    : status === "pending" ? "Needs code" : status.charAt(0).toUpperCase() + status.slice(1);
   return <span className={`chip whitespace-nowrap ${STATUS_STYLE[key] ?? ""}`}>{label}</span>;
 }
 
 /** Shared block / restore call used by the list and the detail page. */
-export async function setUserStatus(id: string, action: "block" | "restore"): Promise<string | null> {
+export async function setUserStatus(id: string, action: "block" | "restore" | "revoke"): Promise<string | null> {
   try {
     const r = await fetch(`/api/admin/users/${id}/status`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) });
     if (r.ok) return null;
