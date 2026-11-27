@@ -1,4 +1,4 @@
-export type Topic = "files" | "sql" | "pysql" | "stack";
+export type Topic = "files" | "sql" | "pysql";
 /** Original question style. Every question is now answered as multiple choice; mode only drives the label. */
 export type Mode = "complete" | "predict" | "write" | "debug" | "type" | "mcq";
 export type Outcome = "correct" | "incorrect";

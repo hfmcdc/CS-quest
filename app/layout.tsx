@@ -3,6 +3,7 @@ import "./globals.css";
 import FirstVisitSplash from "@/components/FirstVisitSplash";
 import AppPrefetcher from "@/components/AppPrefetcher";
 import AppNav from "@/components/AppNav";
+import ActivityTracker from "@/components/ActivityTracker";
 import { HALLOWEEN_ENABLED, HALLOWEEN_END_AT } from "@/lib/seasonal";
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppNav />
         {children}
         <AppPrefetcher />
+        <ActivityTracker />
       </body>
     </html>
   );

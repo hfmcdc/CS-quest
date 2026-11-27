@@ -104,7 +104,7 @@ const BASE_EXAMPLES: Partial<Record<MathTopicId, WorkedExample[]>> = {
     },
   ],
 
-  derivapps: [
+  maxmin: [
     {
       title: "Local maximum and minimum by the second derivative test",
       problem: t`Find the local maximum and local minimum values of $f(x)=x^3-6x^2+9x+15$.`,
@@ -177,4 +177,4 @@ const BASE_EXAMPLES: Partial<Record<MathTopicId, WorkedExample[]>> = {
   ],
 };
 
-export const EXAMPLES = { ...BASE_EXAMPLES, ...Object.fromEntries(CHAPTERS.map((c) => [c.id, c.id === "derivapps" ? [...c.examples, ...(BASE_EXAMPLES[c.id] ?? [])] : [...(BASE_EXAMPLES[c.id] ?? []), ...c.examples]])) } as Record<MathTopicId, WorkedExample[]>;
+export const EXAMPLES = { ...BASE_EXAMPLES, ...Object.fromEntries(CHAPTERS.map((c) => [c.id, [...(BASE_EXAMPLES[c.id] ?? []), ...c.examples]])) } as Record<MathTopicId, WorkedExample[]>;

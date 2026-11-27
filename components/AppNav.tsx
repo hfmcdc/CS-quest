@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "@/components/Icon";
 import Wordmark from "@/components/Wordmark";
@@ -19,6 +19,7 @@ const TABS: { href: string; label: string; icon: IconName; theme: string }[] = [
   { href: "/physics", label: "Physics", icon: "atom", theme: "theme-phys" },
 ];
 
+const GATE_PAGES = ["/premium", "/blocked"];
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
 /** Persistent app chrome: slim top bar (logo + subject tabs on desktop) and a thumb-reach tab bar on phones.
@@ -26,6 +27,13 @@ const isActive = (path: string, href: string) => (href === "/" ? path === "/" : 
 export default function AppNav() {
   const path = usePathname() || "/";
   useEffect(() => { setMusicMood(moodForPath(path)); }, [path]); // each subject gets its own music
+  const hidden = GATE_PAGES.includes(path); // the prank / code page and the blocked screen have no app chrome
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    if (hidden) return;
+    fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((j) => setIsAdmin(j?.state === "admin")).catch(() => {});
+  }, [hidden]);
+  if (hidden) return null;
   return (
     <>
       <CardSpotlight />
@@ -44,6 +52,11 @@ export default function AppNav() {
             })}
           </nav>
           <div className="flex items-center">
+            {isAdmin && <Link href="/admin" prefetch={false} className="btn-ghost mr-1 !min-h-9 !px-3 text-xs">Admin</Link>}
+            <Link href="/stats" prefetch={false} aria-label="My stats" aria-current={path === "/stats" ? "page" : undefined}
+              className={`mr-1 inline-flex h-10 w-10 items-center justify-center rounded-xl hover:bg-white/[0.06] ${path === "/stats" ? "text-white" : "text-slate-400"}`}>
+              <Icon name="flame" size={20} />
+            </Link>
             <MusicToggle />
             <SoundToggle />
           </div>

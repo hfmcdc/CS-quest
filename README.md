@@ -4,16 +4,14 @@
 
 All questions are now **multiple choice (MCQ)**. ✍️ Write-your-own-program questions are coming soon.
 
-Next.js 14 + TypeScript + Tailwind CSS. No backend, no database, no storage: refreshing the page resets everything.
-Syllabus: Binary Files, CSV Files, Stack (list implementation), MySQL table questions, Python–SQL interface.
-
-The **Stack** topic (`lib/stack.ts`) has 22 MCQs on LIFO, push, pop, peek, display, underflow, trace questions and applications (reversal, balanced brackets, infix/postfix), plus 16 flashcards in `lib/flashcards.ts`.
+Next.js 14 + TypeScript + Tailwind CSS. Question and practice state is not stored (refreshing resets a session). Access control and study statistics are stored in Supabase; see **Access control and activity tracking** below and `SETUP.md`.
+Syllabus: Binary Files, CSV Files, MySQL table questions, Python–SQL interface.
 
 ## Flashcards
 A **Flashcards** option on the dashboard offers revision decks for **Theory** and **Commands** across all topics (`lib/flashcards.ts`). Flip a card, mark *Got it* / *Review again*, and re-study the missed ones. Add cards with the `ft/fc/st/sc/pt/pc` helpers.
 
 ## Maths Quest
-Choose **Maths** from the home page to open the **full CBSE Class XII syllabus** in NCERT order, as 13 parts: Relations and Functions · Inverse Trigonometric Functions · Matrices · Determinants · Continuity and Differentiability · Applications of Derivatives (rate of change, monotonicity, maxima and minima in one chapter) · Integrals · Applications of Integrals · Differential Equations · Vector Algebra · Three-Dimensional Geometry · Linear Programming · Probability.
+Choose **Maths** from the home page to open the **full CBSE Class XII syllabus** in NCERT order, as 14 parts: Relations and Functions · Inverse Trigonometric Functions · Matrices · Determinants · Continuity and Differentiability · Applications of Derivatives (Rate of Change, Monotonicity) · Applications of Derivatives (Maxima and Minima) · Integrals · Applications of Integrals · Differential Equations · Vector Algebra · Three-Dimensional Geometry · Linear Programming · Probability.
 
 Each part has four modes: **Quick Revision**, **Learn with Examples**, **Practice** (adaptive) and **Challenge**, plus **Maths Flashcards** (formulas, conditions and principal values). Computer Science is at `/computer`; Maths is at `/maths`.
 
@@ -76,3 +74,10 @@ Physics lives in its own modules and does not touch the other subjects.
 **Adding a chapter:** create `lib/physics/chapters/<slug>/index.ts` exporting `content`, then add one entry to `PHYS_CHAPTERS`. Nothing else needs to change.
 
 **Checking the question bank:** `npm run verify:physics` re-solves every numerical answer from its accepted equation, tests the checker with correct and deliberately wrong inputs, and checks that every TeX command is supported by the renderer. Run it after editing any question.
+
+## Access control and activity tracking
+- **Gate:** every page and API route is protected on the server by `middleware.ts`. Visitors without access land on `/premium` (a prank "Premium ₹999" page that collects no money) and can sign in with Google and redeem a one-time access code there.
+- **Codes:** the admin generates codes at `/admin`. Each works once and expires 24 hours after creation.
+- **Admin:** `/admin` lists users with streaks, study time and access status, and can block or restore anyone. Users with no genuine activity for 15 days are blocked automatically.
+- **Tracking:** `components/ActivityTracker.tsx` counts study time only while a subject is open, the tab is visible and there was an interaction in the last 60 s. Students see their own numbers at `/stats`.
+- **Backend:** Supabase (Google auth + Postgres). All rules live in `supabase/schema.sql`. Setup steps and security notes: `SETUP.md`.

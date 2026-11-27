@@ -79,7 +79,7 @@ pvCards.push(
 const it = mk("itf", "IF");
 const vc = mk("vectors", "VF");
 const g3 = mk("geometry3d", "GF");
-const mm = mk("derivapps", "MF");
+const mm = mk("maxmin", "MF");
 const ig = mk("integrals", "NF");
 
 const BASE_CARDS: MathCard[] = [
@@ -189,6 +189,6 @@ const BASE_CARDS: MathCard[] = [
   ig("Common mistake", t`Two things students forget in indefinite integrals`, t`The constant $+C$, and the factor $\frac{1}{a}$ when the argument is $ax+b$.`),
 ];
 
-export const MATH_CARDS: MathCard[] = [...BASE_CARDS.filter((x) => x.topic !== "derivapps"), ...CHAPTERS.flatMap((c) => c.cards), ...BASE_CARDS.filter((x) => x.topic === "derivapps")];
+export const MATH_CARDS: MathCard[] = [...BASE_CARDS, ...CHAPTERS.flatMap((c) => c.cards)];
 
 export const MATH_CARD_BY_ID: Record<string, MathCard> = Object.fromEntries(MATH_CARDS.map((c) => [c.id, c]));

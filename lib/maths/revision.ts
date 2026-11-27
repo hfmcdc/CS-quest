@@ -201,7 +201,7 @@ const BASE_REVISION: Partial<Record<MathTopicId, RevisionSection[]>> = {
   ],
 
   // ------------------------------------------------------------------ Maxima and minima
-  derivapps: [
+  maxmin: [
     {
       title: "Tests for local maxima and minima",
       kind: "formulas",
@@ -214,7 +214,7 @@ const BASE_REVISION: Partial<Record<MathTopicId, RevisionSection[]>> = {
       ],
     },
     {
-      title: "Maxima and minima: key concepts",
+      title: "Key concepts",
       kind: "concepts",
       items: [
         { body: t`$f$ is **increasing** where $f'(x)>0$ and **decreasing** where $f'(x)<0$. A local maximum is where $f$ switches from increasing to decreasing.` },
@@ -224,7 +224,7 @@ const BASE_REVISION: Partial<Record<MathTopicId, RevisionSection[]>> = {
       ],
     },
     {
-      title: "Maxima and minima: common mistakes",
+      title: "Common mistakes",
       kind: "mistakes",
       items: [
         { body: t`Not verifying that the critical point is a maximum or minimum.` },
@@ -235,7 +235,7 @@ const BASE_REVISION: Partial<Record<MathTopicId, RevisionSection[]>> = {
       ],
     },
     {
-      title: "Maxima and minima: quick worked example",
+      title: "Quick worked example",
       kind: "example",
       items: [
         { label: "Problem", body: t`Find the local maximum value of $f(x)=x^3-12x+5$.` },
@@ -316,4 +316,4 @@ const BASE_REVISION: Partial<Record<MathTopicId, RevisionSection[]>> = {
   ],
 };
 
-export const REVISION = { ...BASE_REVISION, ...Object.fromEntries(CHAPTERS.map((c) => [c.id, c.id === "derivapps" ? [...c.revision, ...(BASE_REVISION[c.id] ?? [])] : [...(BASE_REVISION[c.id] ?? []), ...c.revision]])) } as Record<MathTopicId, RevisionSection[]>;
+export const REVISION = { ...BASE_REVISION, ...Object.fromEntries(CHAPTERS.map((c) => [c.id, [...(BASE_REVISION[c.id] ?? []), ...c.revision]])) } as Record<MathTopicId, RevisionSection[]>;

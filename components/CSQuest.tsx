@@ -174,7 +174,7 @@ export default function CSQuest() {
     <BetaBanner />
     <main className="theme-cs mx-auto max-w-5xl px-4 py-10 sm:py-14">
       <PageHeader title="Computer Science" icon={<Icon name="code" size={24} />}>Practice for CBSE Class XII. Pick an area and start.</PageHeader>
-      <section className="stagger grid gap-4 md:grid-cols-2" aria-label="Practice areas">
+      <section className="stagger grid gap-4 md:grid-cols-3" aria-label="Practice areas">
         {TOPICS.map((t) => (
           <button key={t.id} onClick={() => setScreen(t.id)} className="card card-link group gap-1 p-6 text-left">
             <span className="tile mb-3 text-2xl" aria-hidden="true">{t.icon}</span>
@@ -190,7 +190,7 @@ export default function CSQuest() {
           <span className="tile"><Icon name="cards" size={22} /></span>
           <span className="flex-1">
             <span className="block text-lg font-semibold text-white">Flashcards</span>
-            <span className="block text-sm text-slate-400">Quick revision of theory and commands for all four topics.</span>
+            <span className="block text-sm text-slate-400">Quick revision of theory and commands for all three topics.</span>
           </span>
           <Icon name="forward" size={18} className="text-slate-500" />
         </button>
