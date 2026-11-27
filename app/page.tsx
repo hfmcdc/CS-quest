@@ -1,5 +1,5 @@
-import SubjectPicker from "@/components/SubjectPicker";
+import HomeDashboard from "@/components/HomeDashboard";
 
 export default function Page() {
-  return <SubjectPicker />;
+  return <HomeDashboard />;
 }

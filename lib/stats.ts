@@ -17,6 +17,8 @@ export interface Stats {
   weekActiveDays: number;
   monthActiveDays: number;
   subjects: Record<StudySubject, { all: number; month: number }>;
+  /** Subject studied most on the most recent study day, or null if there is no history yet. */
+  lastSubject: StudySubject | null;
 }
 
 /** Today's calendar date in India (YYYY-MM-DD). All days in the system are IST days. */
@@ -35,11 +37,13 @@ export function computeStats(rows: DailyRow[], today: string = istToday()): Stat
   const subjects = Object.fromEntries(STUDY_SUBJECTS.map((s) => [s, { all: 0, month: 0 }])) as Stats["subjects"];
   const monthStart = addDays(today, -29);
   let totalSeconds = 0;
+  let lastSubject: StudySubject | null = null, lastDay = "", lastSecs = 0;
 
   for (const r of rows) {
     perDay.set(r.day, (perDay.get(r.day) ?? 0) + r.seconds);
     totalSeconds += r.seconds;
     const bucket = subjects[r.subject as StudySubject];
+    if (bucket && r.seconds > 0 && (r.day > lastDay || (r.day === lastDay && r.seconds > lastSecs))) { lastDay = r.day; lastSecs = r.seconds; lastSubject = r.subject as StudySubject; }
     if (bucket) { bucket.all += r.seconds; if (r.day >= monthStart && r.day <= today) bucket.month += r.seconds; }
   }
 
@@ -71,6 +75,6 @@ export function computeStats(rows: DailyRow[], today: string = istToday()): Stat
     currentStreak, longestStreak, genuineDays: genuine.length,
     last7, last30, weekSeconds: sum(last7), monthSeconds: sum(last30),
     weekActiveDays: last7.filter((d) => d.qualifies).length, monthActiveDays: last30.filter((d) => d.qualifies).length,
-    subjects,
+    subjects, lastSubject,
   };
 }
