@@ -47,7 +47,7 @@ export default function PhysicsHome() {
             </section>
           );
         })}
-        <p className="mt-10 text-center text-xs text-slate-500" style={{ marginTop: "2.5rem", textAlign: "center", fontSize: ".75rem", color: "rgb(var(--slate-500))" }}>Questions follow the CBSE Class XII syllabus and NCERT. Nothing is saved.</p>
+        <p className="mt-10 text-center text-xs text-slate-500" style={{ marginTop: "2.5rem", textAlign: "center", fontSize: ".75rem", color: "#7d86a3" }}>Questions follow the CBSE Class XII syllabus and NCERT. Nothing is saved.</p>
       </main>
     </>
   );

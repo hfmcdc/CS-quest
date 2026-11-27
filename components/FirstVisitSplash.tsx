@@ -118,7 +118,7 @@ export default function FirstVisitSplash() {
   if (gone) return null;
 
   return (
-    <div id="splash" className="force-dark" role="status" aria-live="polite" aria-label="Loading Quest MC">
+    <div id="splash" role="status" aria-live="polite" aria-label="Loading Quest MC">
       <div className="splash-glow splash-glow-a" aria-hidden="true" />
       <div className="splash-glow splash-glow-b" aria-hidden="true" />
 
@@ -134,7 +134,7 @@ export default function FirstVisitSplash() {
           <svg className="splash-progress" viewBox="0 0 120 120" width="120" height="120">
             <defs>
               <linearGradient id="splash-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#22d3ee" /><stop offset="1" stopColor="#a78bfa" />
+                <stop offset="0" stopColor="#2dd4bf" /><stop offset="1" stopColor="#86efac" />
               </linearGradient>
             </defs>
             <circle className="trk" cx="60" cy="60" r={R} />

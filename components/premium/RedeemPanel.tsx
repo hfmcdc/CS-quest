@@ -48,7 +48,7 @@ export default function RedeemPanel() {
 
         {who === null && (
           <button type="button" onClick={signIn} disabled={busy} className="btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M20.5 12.2H12M20.2 12.2A8.2 8.2 0 1 1 17.6 6.2" /></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#06101a" strokeWidth="2.4" strokeLinecap="round"><path d="M20.5 12.2H12M20.2 12.2A8.2 8.2 0 1 1 17.6 6.2" /></svg>
             {busy ? "Opening Google…" : "Sign in with Google"}
           </button>
         )}

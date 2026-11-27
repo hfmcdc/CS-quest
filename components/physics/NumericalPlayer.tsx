@@ -115,7 +115,7 @@ export default function NumericalPlayer({ questions, slug, levelLabels, filterab
       <form className="card ph-q a-rise" key={q.id} data-qid={q.id} data-phase={phase} onSubmit={submit} noValidate>
         <div className="ph-qmeta">
           <span className="chip chip-ac">{q.tag}</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: ".5rem", fontSize: ".8rem", color: "rgb(var(--slate-300))" }} aria-label={`Level: ${levelLabels[q.level - 1]}`}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: ".5rem", fontSize: ".8rem", color: "#c7cde2" }} aria-label={`Level: ${levelLabels[q.level - 1]}`}>
             <span className="meter" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={n <= q.level ? "on" : ""} />)}</span>
             {levelLabels[q.level - 1]}
           </span>
