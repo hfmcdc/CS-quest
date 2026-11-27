@@ -1,5 +1,13 @@
 /** One consistent icon set (24px grid, 1.75 stroke) so every screen shares the same visual language. */
 const PATHS = {
+  sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4",
+  moon: "M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z",
+  monitor: "M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8.5 21h7M12 17v4",
+  settings: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
+  chart: "M5 20V11M12 20V4M19 20v-6",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c0-3.8 3.4-6 7.5-6s7.5 2.2 7.5 6",
+  play: "M8 5.5v13l10.5-6.5z",
+  trophy: "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7M10 17h4",
   home: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10",
   code: "m16 18 6-6-6-6M8 6l-6 6 6 6",
   sigma: "M18 7V4H6l6.5 8L6 20h12v-3",

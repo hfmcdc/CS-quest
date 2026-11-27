@@ -1,23 +1,31 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Focus theme. The whole app is written with Tailwind's `slate` scale. Re-defining it here re-skins every screen at once
- * (deeper ink backgrounds, quieter borders, higher-contrast secondary text) without touching each component.
+ * Light and Dark themes. Every color class in the app (text-white, text-slate-400, bg-white/5, border-rose-400/30 ...) is mapped to a CSS variable
+ * defined in app/theme.css, which holds a separately tuned palette for each theme. Components therefore adapt to Light, Dark and System without edits.
+ *  - white / black: the strongest text color and the overlay tint (dark ink in Light, soft off-white in Dark: never pure white).
+ *  - slate: neutral text, surfaces and borders.
+ *  - cyan: the old accent name, now the brand blue.
+ *  - emerald / rose / amber / violet / indigo / orange: semantic colors (correct, wrong, warning, ...), using a darker shade in Light for readable text.
  */
+const STOPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
+const scale = (name: string) => Object.fromEntries(STOPS.map((s) => [s, `rgb(var(--${name}-${s}) / <alpha-value>)`]));
+
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        slate: {
-          50: "#f2fbf9", 100: "#e3f3f1", 200: "#cfe5e2", 300: "#a9cbc7", 400: "#80a8a4",
-          500: "#648b87", 600: "#3d5d5b", 700: "#24413f", 800: "#17302f", 900: "#10272a", 950: "#081615",
-        },
-        /* Focus theme: every existing "cyan" accent becomes teal. */
-        cyan: {
-          50: "#f0fdfa", 100: "#ccfbf1", 200: "#99f6e4", 300: "#5eead4", 400: "#2dd4bf",
-          500: "#14b8a6", 600: "#0d9488", 700: "#0f766e", 800: "#115e59", 900: "#134e4a", 950: "#042f2e",
-        },
+        white: "rgb(var(--c-white) / <alpha-value>)",
+        black: "rgb(var(--c-black) / <alpha-value>)",
+        slate: scale("slate"),
+        cyan: scale("cyan"),
+        emerald: scale("emerald"),
+        rose: scale("rose"),
+        amber: scale("amber"),
+        violet: scale("violet"),
+        indigo: scale("indigo"),
+        orange: scale("orange"),
       },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
