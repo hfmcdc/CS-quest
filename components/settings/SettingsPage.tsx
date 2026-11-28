@@ -11,12 +11,13 @@ import { MIN_DAY_SECONDS, IDLE_MS, INACTIVITY_DAYS } from "@/lib/access";
 import type { ThemePref } from "@/lib/theme";
 
 /** Fixed miniature of each palette, so the preview shows the real colors whichever theme is active right now. */
-const PREVIEW = {
+interface Palette { bg: string; card: string; line: string; ink: string; mute: string; ac: string; side: string }
+const PREVIEW: Record<"light" | "dark", Palette> = {
   light: { bg: "#f2f4f8", card: "#fbfcfe", line: "#dde1ea", ink: "#172033", mute: "#5a6580", ac: "#2457d6", side: "#162340" },
   dark: { bg: "#0f1524", card: "#171f33", line: "#2a3350", ink: "#e6eaf4", mute: "#8f9ab5", ac: "#6a9bf3", side: "#0b1222" },
-} as const;
+};
 
-function Mini({ p }: { p: (typeof PREVIEW)["light"] }) {
+function Mini({ p }: { p: Palette }) {
   return (
     <span aria-hidden="true" className="flex h-20 w-full overflow-hidden rounded-lg" style={{ background: p.bg, border: `1px solid ${p.line}` }}>
       <span className="w-1/4" style={{ background: p.side }} />
