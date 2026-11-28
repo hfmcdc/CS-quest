@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { resolveAccess, withCookies } from "@/lib/supabase/middleware";
+import { biologyLocked, isBiologyPath } from "@/lib/launch";
 
 /**
  * The gate. Runs on the server before ANY page or API route is served (Vercel runs it ahead of the static cache),
@@ -52,6 +53,10 @@ export async function middleware(request: NextRequest) {
   if (state === "admin") return pass();
 
   if (state === "active") {
+    // Biology launch gate: students see only the countdown until the launch time (admins skip this, above). Unlocks by itself.
+    const locked = biologyLocked();
+    if (locked && isBiologyPath(pathname)) return go("/biology-soon");
+    if (!locked && pathname === "/biology-soon") return go("/biology");
     return pathname === "/signup" || pathname === "/blocked" ? go("/") : pass();
   }
 
