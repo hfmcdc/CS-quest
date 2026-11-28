@@ -26,6 +26,9 @@ export async function middleware(request: NextRequest) {
     return new NextResponse("CS Quest: Supabase environment variables are missing. See SETUP.md.", { status: 503 });
   }
 
+  // Public legal pages: Google consent-screen review must be able to open these without signing in.
+  if (pathname === "/privacy" || pathname === "/terms") return NextResponse.next();
+
   // The reminder scheduler (Supabase pg_cron) has no login. The route itself rejects anything without the CRON_SECRET.
   if (pathname.startsWith("/api/cron/")) return NextResponse.next();
 
