@@ -9,6 +9,7 @@ import Wordmark from "@/components/Wordmark";
 import SoundToggle from "@/components/SoundToggle";
 import MusicToggle from "@/components/MusicToggle";
 import ThemeToggle from "@/components/ThemeToggle";
+import ProfileMenu from "@/components/ProfileMenu";
 import NotificationBell from "@/components/NotificationBell";
 import { useCached } from "@/lib/userCache";
 import DailyQuote from "@/components/DailyQuote";
@@ -88,7 +89,7 @@ export default function AppNav() {
                 <Icon name="target" size={20} />
               </button>
             )}
-            <ThemeToggle />
+            <ProfileMenu />
           </div>
         </div>
       </header>

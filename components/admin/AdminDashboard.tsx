@@ -114,6 +114,8 @@ export default function AdminDashboard() {
   const [users, setUsers] = useState<UserRow[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [tab, setTab] = useState<"users" | "announce" | "exam">("users"); // phones show one tool at a time
+  const [q, setQ] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -134,15 +136,25 @@ export default function AdminDashboard() {
     setBusy(null);
   };
 
+  const shown = (users ?? []).filter((u) => `${u.name ?? ""} ${u.email}`.toLowerCase().includes(q.trim().toLowerCase()));
+  const only = (t: typeof tab) => `${tab === t ? "" : "hidden"} md:block`; // on desktop everything stays visible
+
   return (
-    <main className="page-enter mx-auto max-w-6xl px-5 py-10 sm:py-14">
+    <main className="page-enter mx-auto max-w-6xl px-5 py-6 sm:py-14">
       <PageHeader title="Admin" icon={<Icon name="compass" size={24} />}>See how everyone is studying, and block or restore access.</PageHeader>
       {error && <p role="alert" className="card mb-4 p-4 text-rose-300">{error}</p>}
 
-      <BroadcastCard />
-      <ExamDateCard />
+      <div role="tablist" aria-label="Admin tools" className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-white/10 p-1 md:hidden">
+        {([["users", `Users${users ? ` (${users.length})` : ""}`], ["announce", "Announce"], ["exam", "Exam date"]] as const).map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+            className={`min-h-11 rounded-lg text-sm font-medium ${tab === id ? "bg-[rgb(var(--ac))] text-[color:var(--on-ac)]" : "text-slate-300"}`}>{label}</button>
+        ))}
+      </div>
 
-      <section className="card p-6" aria-labelledby="users-title">
+      <div className={only("announce")}><BroadcastCard /></div>
+      <div className={only("exam")}><ExamDateCard /></div>
+
+      <section className={`card p-4 md:p-6 ${only("users")}`} aria-labelledby="users-title">
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 id="users-title" className="text-lg font-semibold text-white">Users {users && <span className="text-slate-500">({users.length})</span>}</h2>
           <button type="button" onClick={load} className="btn-ghost">Refresh</button>
@@ -150,7 +162,35 @@ export default function AdminDashboard() {
         {!users && !error && <p className="text-slate-400">Loading users…</p>}
         {users && users.length === 0 && <p className="text-slate-400">Nobody has signed up yet.</p>}
         {users && users.length > 0 && (
-          <div className="overflow-x-auto">
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or email" aria-label="Search users"
+            className="mb-3 min-h-11 w-full rounded-lg border border-white/15 bg-transparent px-3 text-white md:hidden" />
+        )}
+        {users && users.length > 0 && shown.length === 0 && <p className="text-slate-400 md:hidden">No one matches “{q}”.</p>}
+        {users && shown.length > 0 && (
+          <ul className="divide-y divide-white/10 md:hidden">
+            {shown.map((u) => (
+              <li key={u.id} className="py-3">
+                <Link href={`/admin/users/${u.id}`} prefetch={false} className="flex items-start justify-between gap-3">
+                  <span className="min-w-0">
+                    <span className="block truncate font-medium text-slate-100">{u.name ?? u.email}</span>
+                    {u.name && <span className="block truncate text-xs text-slate-500">{u.email}</span>}
+                  </span>
+                  <StatusChip status={u.status} reason={u.reason} isAdmin={u.isAdmin} />
+                </Link>
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <p className="min-w-0 text-xs text-slate-400">Today {fmtDuration(u.todaySeconds)} · {u.currentStreak}-day streak · {timeAgo(u.lastActiveAt)}</p>
+                  {!u.isAdmin && (
+                    <button type="button" disabled={busy === u.id} onClick={() => change(u, u.status === "blocked" ? "restore" : "block")} className="btn-ghost shrink-0 !min-h-9 !px-3 text-xs">
+                      {u.status === "blocked" ? "Restore" : "Block"}
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {users && users.length > 0 && (
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[52rem] text-left text-sm">
               <thead className="text-slate-500">
                 <tr>{["User", "Access", "Streak (now / best)", "Today", "7 days", "Total", "Last active", ""].map((h) => <th key={h} className="py-2 pr-4 font-normal">{h}</th>)}</tr>

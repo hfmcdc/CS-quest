@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Icon from "@/components/Icon";
 import { timeAgo } from "@/lib/format";
+import { POPOVER_EVENT, announcePopover } from "@/lib/popover";
 
 interface Item { key: string; type: "announcement" | "reminder"; title: string; body: string; at: string; unread: boolean }
 
@@ -17,6 +18,7 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
   const [fresh, setFresh] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
     try {
@@ -35,11 +37,17 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
     return () => { document.removeEventListener("visibilitychange", onVis); window.clearInterval(id); };
   }, [load]);
 
+  // Closes on Escape, on any scroll outside the list, and when the profile menu opens (tapping elsewhere is handled by the backdrop).
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const onScroll = (e: Event) => { if (!panelRef.current?.contains(e.target as Node)) close(); };
+    const onOther = (e: Event) => { if ((e as CustomEvent).detail !== "bell") close(); };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener(POPOVER_EVENT, onOther);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("scroll", onScroll, true); window.removeEventListener(POPOVER_EVENT, onOther); };
   }, [open]);
 
   const unread = items.filter((i) => i.unread).length;
@@ -47,6 +55,7 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
   const toggle = () => {
     if (open) { setOpen(false); return; }
     setFresh(new Set(items.filter((i) => i.unread).map((i) => i.key)));
+    announcePopover("bell");
     setOpen(true);
     load();
     if (unread > 0) {
@@ -64,8 +73,8 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
 
   const panel = open && typeof document !== "undefined" && createPortal(
     <>
-      <div className="fixed inset-0 z-[69]" onClick={() => setOpen(false)} aria-hidden />
-      <div role="dialog" aria-label="Notifications"
+      <div className="fixed inset-0 z-[69]" onPointerDown={() => setOpen(false)} onTouchMove={() => setOpen(false)} aria-hidden />
+      <div ref={panelRef} role="dialog" aria-label="Notifications"
         className="card fixed z-[70] flex max-h-[70vh] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden p-0 shadow-xl right-3 top-[calc(3.6rem+env(safe-area-inset-top,0px))] md:bottom-4 md:left-[16rem] md:right-auto md:top-auto">
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
           <h2 className="text-base font-semibold text-white">Notifications</h2>

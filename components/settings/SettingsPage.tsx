@@ -85,8 +85,19 @@ export default function SettingsPage() {
 
       <section className="card mb-5 p-5 sm:p-6" aria-labelledby="appearance-h">
         <h2 id="appearance-h" className="text-lg font-semibold text-white">Appearance</h2>
-        <p className="mt-1 text-sm text-slate-400">Your choice is remembered on this device.</p>
-        <div role="radiogroup" aria-labelledby="appearance-h" className="mt-4 grid gap-3 sm:grid-cols-3">
+        <p className="mt-1 hidden text-sm text-slate-400 md:block">Your choice is remembered on this device.</p>
+        <div role="radiogroup" aria-label="Theme" className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-white/10 p-1 md:hidden">
+          {OPTIONS.map((o) => {
+            const on = ready && pref === o.id;
+            return (
+              <button key={o.id} type="button" role="radio" aria-checked={on} onClick={() => choose(o.id)}
+                className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg text-sm font-medium ${on ? "bg-[rgb(var(--ac))] text-[color:var(--on-ac)]" : "text-slate-300"}`}>
+                <Icon name={o.icon} size={16} />{o.id === "system" ? "Auto" : o.label}
+              </button>
+            );
+          })}
+        </div>
+        <div role="radiogroup" aria-labelledby="appearance-h" className="mt-4 hidden gap-3 md:grid md:grid-cols-3">
           {OPTIONS.map((o) => {
             const on = ready && pref === o.id;
             return (
@@ -108,9 +119,9 @@ export default function SettingsPage() {
 
       <section className="card mb-5 p-5 sm:p-6" aria-labelledby="sound-h">
         <h2 id="sound-h" className="text-lg font-semibold text-white">Sound</h2>
-        <div className="mt-3 flex flex-wrap gap-6 text-sm text-slate-300">
-          <span className="flex items-center gap-2"><MusicToggle />Background music</span>
-          <span className="flex items-center gap-2"><SoundToggle />Sound effects</span>
+        <div className="mt-3 flex flex-col gap-2 text-sm text-slate-300 md:flex-row md:flex-wrap md:gap-6">
+          <span className="flex flex-row-reverse items-center justify-between gap-2 md:flex-row md:justify-start"><MusicToggle />Background music</span>
+          <span className="flex flex-row-reverse items-center justify-between gap-2 md:flex-row md:justify-start"><SoundToggle />Sound effects</span>
         </div>
         <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
           <Volume label="Music volume" read={musicVolume} write={setMusicVolume} />
@@ -120,7 +131,7 @@ export default function SettingsPage() {
 
       <ReminderSettings />
 
-      <section className="card mb-5 p-5 sm:p-6" aria-labelledby="account-h">
+      <section className="card mb-5 hidden p-5 sm:p-6 md:block" aria-labelledby="account-h">
         <h2 id="account-h" className="text-lg font-semibold text-white">Account</h2>
         <div className="mt-4 flex items-center gap-4">
           <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[rgb(var(--ac))] text-2xl font-semibold text-[color:var(--on-ac)]">
@@ -142,7 +153,7 @@ export default function SettingsPage() {
         <button type="button" onClick={signOut} className="btn-ghost mt-5">Sign out</button>
       </section>
 
-      <section className="card p-5 sm:p-6" aria-labelledby="rules-h">
+      <section className="card hidden p-5 sm:p-6 md:block" aria-labelledby="rules-h">
         <h2 id="rules-h" className="text-lg font-semibold text-white">How study time and streaks work</h2>
         <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-400">
           <li>Time counts only while you are actively working inside a subject. It pauses after {IDLE_MS / 1000} seconds without a tap, click or scroll, and when the tab is in the background.</li>
@@ -150,6 +161,14 @@ export default function SettingsPage() {
           <li>Access pauses after {INACTIVITY_DAYS} days with no study. Your history is kept.</li>
         </ul>
       </section>
+      <details className="card p-4 md:hidden">
+        <summary className="cursor-pointer text-sm font-medium text-slate-200">How study time and streaks work</summary>
+        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-400">
+          <li>Time counts only while you are actively working inside a subject. It pauses after {IDLE_MS / 1000} seconds without a tap, click or scroll, and when the tab is in the background.</li>
+          <li>A day counts towards your streak with at least {MIN_DAY_SECONDS / 60} minutes of study (India time).</li>
+          <li>Access pauses after {INACTIVITY_DAYS} days with no study. Your history is kept.</li>
+        </ul>
+      </details>
     </main>
   );
 }
