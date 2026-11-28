@@ -8,7 +8,7 @@ const CONTACT = "abhinavsmallan447@gmail.com";
 export default function Page() {
   return (
     <LegalPage title="Privacy Policy" updated="28 November 2026">
-      <p>Quest MC (&ldquo;the app&rdquo;) is a free study app for CBSE Class XII Computer Science, Maths, Chemistry and Physics. This page explains what we collect and how it is used.</p>
+      <p>Quest MC (&ldquo;the app&rdquo;) is a free study app for CBSE Class XII Computer Science, Maths, Chemistry, Physics and Biology. This page explains what we collect and how it is used.</p>
 
       <section>
         <h2>What we collect</h2>

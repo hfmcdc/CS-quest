@@ -12,7 +12,7 @@ import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: "Quest MC | CBSE Class XII Practice",
-  description: "Choose Computer Science, Maths, Chemistry or Physics practice for CBSE Class XII.",
+  description: "Choose Computer Science, Maths, Chemistry, Physics or Biology practice for CBSE Class XII.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Quest MC", statusBarStyle: "black-translucent" },
 };
@@ -23,7 +23,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 const SHOW_SPLASH = `document.documentElement.setAttribute("data-splash","1")`;
 
 /** Focus mode starts automatically on a chapter screen. Set before first paint so the menus never flash on a direct visit. */
-const FOCUS = `if(/^\\/(physics|chemistry)\\/[^\\/]+/.test(location.pathname))document.documentElement.setAttribute("data-focus","on")`;
+const FOCUS = `if(/^\\/(physics|chemistry|biology)\\/[^\\/]+/.test(location.pathname))document.documentElement.setAttribute("data-focus","on")`;
 
 /** Seasonal theme: apply before first paint, then remove it exactly at the India-time cutoff. */
 const SEASON = HALLOWEEN_ENABLED

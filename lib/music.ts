@@ -3,7 +3,7 @@
  *
  * It reacts to the learner in two ways:
  *  1. SUBJECT: each subject has its own sound. Computer = steady electronic pulse, Maths = quiet piano for deep
- *     focus, Chemistry = bright dreamy shimmer, Physics = slow spacey pads, Home = relaxed lo-fi.
+ *     focus, Chemistry = bright dreamy shimmer, Physics = slow spacey pads, Biology = warm organic pastoral, Home = relaxed lo-fi.
  *     Changing subject crossfades at the next bar, never mid-phrase.
  *  2. PROGRESS: a hidden "energy" level (0..1). Right answers push it up, wrong answers ease it down, and it
  *     slowly relaxes on its own. More energy = more layers (drums, melody, arpeggio, fast hats), a slightly
@@ -20,7 +20,7 @@ const LOOKAHEAD = 0.15;   // seconds scheduled ahead
 const MASTER = 0.6;       // slightly louder; sound effects stay on top
 const BASE_ENERGY = 0.15; // where energy settles when nothing is happening
 
-export type Mood = "home" | "computer" | "maths" | "chemistry" | "physics";
+export type Mood = "home" | "computer" | "maths" | "chemistry" | "physics" | "biology";
 
 type Chord = { bass: number; keys: number[] };
 type MoodDef = {
@@ -90,6 +90,16 @@ const MOODS: Record<Mood, MoodDef> = {
     ],
     melody: [0,0,0,0,76,0,0,0, 0,0,81,0,0,0,0,0, 0,0,0,0,79,0,0,0, 0,0,76,0,0,0,0,0],
   },
+  // warm, organic, unhurried: Gmaj7 | Em7 | Cmaj7 | D6
+  biology: {
+    bpm: 72, keyWave: "triangle", melodyWave: "sine", keyCutoff: 2200, pad: true, arp: true,
+    arpAt: 0.35, drumsAt: 0.3, hatsAt: 0.45, melodyAt: 0.15, swing: 0.05,
+    chords: [
+      { bass: 43, keys: [59, 62, 66, 71] }, { bass: 40, keys: [59, 62, 67, 71] },
+      { bass: 48, keys: [59, 64, 67, 71] }, { bass: 50, keys: [57, 62, 66, 69] },
+    ],
+    melody: [79,0,0,76,0,0,74,0, 0,0,71,0,74,0,0,0, 76,0,0,79,0,0,83,0, 0,0,81,0,79,0,0,0],
+  },
 };
 
 export function moodForPath(path: string): Mood {
@@ -98,6 +108,7 @@ export function moodForPath(path: string): Mood {
   if (p.startsWith("/maths")) return "maths";
   if (p.startsWith("/chemistry")) return "chemistry";
   if (p.startsWith("/physics")) return "physics";
+  if (p.startsWith("/biology")) return "biology";
   return "home";
 }
 

@@ -29,6 +29,9 @@ Copy `.env.example` to `.env.local` and fill in the two values, then add the sam
 In Supabase -> **SQL Editor**, run `supabase/update-progress.sql` once. (It is also at the end of `schema.sql`, so a fresh install already has it.)
 If you skip it, everything still works and the dashboards show study time instead of percentages.
 
+## 3c. Biology (existing database only)
+In Supabase -> **SQL Editor**, run `supabase/update-biology.sql` once. It adds `biology` as an allowed subject for study time and completion tracking. Skip it on a fresh install (`schema.sql` already includes it). Until it is run, Biology still works, but its study time and progress are not saved.
+
 ## 4. Run
 ```bash
 npm install

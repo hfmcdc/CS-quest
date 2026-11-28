@@ -13,6 +13,7 @@ import { ADMIN_HANDLE, ADMIN_INSTAGRAM } from "@/lib/access";
  */
 
 const SUBJECTS: { title: string; icon: IconName; theme: string; points: string[] }[] = [
+  { title: "Biology", icon: "leaf", theme: "theme-bio", points: ["Chapter-wise revision notes", "Syllabus flashcards", "Adaptive MCQ practice", "Challenge mode"] },
   { title: "Physics", icon: "atom", theme: "theme-phys", points: ["Chapter-wise flashcards", "Practice questions", "Equation identification", "Advanced numericals"] },
   { title: "Chemistry", icon: "flask", theme: "theme-chem", points: ["Quick revision notes", "Reaction flashcards", "Adaptive practice", "Challenge mode"] },
   { title: "Mathematics", icon: "sigma", theme: "theme-maths", points: ["Worked examples", "Formula flashcards", "Adaptive practice", "Challenge mode"] },

@@ -3,6 +3,7 @@ import { FLASHCARDS } from "@/lib/flashcards";
 import { QUESTIONS as MATH_QUESTIONS } from "@/lib/maths/questions";
 import { MATH_CARDS } from "@/lib/maths/flashcards";
 import { CHEM_CHAPTERS } from "@/lib/chemistry/chapters";
+import { BIO_CHAPTERS } from "@/lib/biology/chapters";
 import { PHYS_CHAPTERS, loadPhysContent } from "@/lib/physics/chapters";
 import { STUDY_SUBJECTS, type StudySubject } from "@/lib/access";
 
@@ -41,6 +42,13 @@ async function build(): Promise<Registry> {
     ch.numerical?.forEach((q) => valid.chemistry.q.add(q.id));
     ch.reactions?.forEach((q) => valid.chemistry.q.add(q.id));
     ch.cards.forEach((c) => valid.chemistry.c.add(c.id));
+  }
+
+  // Biology: every chapter's practice and challenge MCQs, plus flashcards.
+  const bio = await Promise.all(BIO_CHAPTERS.map((c) => c.load()));
+  for (const ch of bio) {
+    [ch.questions, ch.challenge].forEach((list) => list.forEach((q) => valid.biology.q.add(q.id)));
+    ch.cards.forEach((c) => valid.biology.c.add(c.id));
   }
 
   // Physics: flashcards, multiple-choice concept questions, numericals, equation identification and advanced problems.

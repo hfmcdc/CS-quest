@@ -43,7 +43,7 @@ create table if not exists public.access_codes (
 create table if not exists public.activity_daily (
   user_id        uuid not null references public.profiles(id) on delete cascade,
   day            date not null,                                    -- India (IST) calendar day
-  subject        text not null check (subject in ('computer', 'maths', 'chemistry', 'physics')),
+  subject        text not null check (subject in ('computer', 'maths', 'chemistry', 'physics', 'biology')),
   active_seconds int  not null default 0 check (active_seconds >= 0),
   primary key (user_id, day, subject)
 );
@@ -168,7 +168,7 @@ begin
   if p_seconds is null or jsonb_typeof(p_seconds) <> 'object' then return 'bad_request'; end if;
 
   for r in select key, value from jsonb_each_text(p_seconds)
-            where key in ('computer', 'maths', 'chemistry', 'physics') and value ~ '^[0-9]{1,5}$' loop
+            where key in ('computer', 'maths', 'chemistry', 'physics', 'biology') and value ~ '^[0-9]{1,5}$' loop
     v_total := v_total + r.value::int;
   end loop;
   if v_total <= 0 then return 'ok'; end if;
@@ -180,7 +180,7 @@ begin
   v_scale := v_allowed / v_total;
 
   for r in select key, value from jsonb_each_text(p_seconds)
-            where key in ('computer', 'maths', 'chemistry', 'physics') and value ~ '^[0-9]{1,5}$' loop
+            where key in ('computer', 'maths', 'chemistry', 'physics', 'biology') and value ~ '^[0-9]{1,5}$' loop
     v_credit := floor(r.value::int * v_scale + 0.5)::int;
     if v_credit > 0 then
       insert into public.activity_daily (user_id, day, subject, active_seconds)
@@ -323,7 +323,7 @@ end $$;
 
 create table if not exists public.item_progress (
   user_id  uuid not null references public.profiles(id) on delete cascade,
-  subject  text not null check (subject in ('computer', 'maths', 'chemistry', 'physics')),
+  subject  text not null check (subject in ('computer', 'maths', 'chemistry', 'physics', 'biology')),
   kind     text not null check (kind in ('q', 'c')),                         -- q = question answered correctly, c = flashcard flipped
   item_id  text not null check (char_length(item_id) between 1 and 160),
   done_at  timestamptz not null default now(),
@@ -346,7 +346,7 @@ begin
 
   for r in select value from jsonb_array_elements(p_items) loop
     if jsonb_typeof(r) = 'object'
-       and (r ->> 's') in ('computer', 'maths', 'chemistry', 'physics')
+       and (r ->> 's') in ('computer', 'maths', 'chemistry', 'physics', 'biology')
        and (r ->> 'k') in ('q', 'c')
        and char_length(coalesce(r ->> 'i', '')) between 1 and 160 then
       insert into public.item_progress (user_id, subject, kind, item_id)

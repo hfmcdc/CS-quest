@@ -1,0 +1,96 @@
+import { chapterKit, concepts, mistakes, table } from "../helpers";
+import type { BioChapterContent } from "../types";
+
+const { q, x, ar, c } = chapterKit("biodiversity-and-its-conservation");
+
+export const content: BioChapterContent = {
+  sections: [
+    concepts("Concept of biodiversity", [
+      ["Meaning", "Biodiversity is the variety of life at all levels, a term popularised by the sociobiologist Edward Wilson."],
+      ["Genetic diversity", "Variation within a species. The medicinal plant Rauwolfia vomitoria, source of reserpine, varies in potency and concentration of the active chemical in different Himalayan ranges. India has over 50,000 genetically different strains of rice and 1,000 varieties of mango."],
+      ["Species diversity", "Variety of species in a region. The Western Ghats have a greater diversity of amphibians than the Eastern Ghats."],
+      ["Ecological diversity", "Variety of ecosystems. India, with deserts, rain forests, mangroves, coral reefs, wetlands, estuaries and alpine meadows, has greater ecosystem diversity than Scandinavian countries such as Norway."],
+      ["How many species?", "More than 1.5 million species are described. Robert May estimated about 7 million on Earth. More than 70 per cent of those described are animals (insects being the largest group) and less than 22 per cent are plants."],
+    ]),
+    concepts("Patterns of biodiversity", [
+      ["Latitudinal gradient", "Species diversity decreases from the equator towards the poles. Colombia, near the equator, has about 1,400 bird species, New York 105 and Greenland 56. The tropics (23.5° N to 23.5° S) have the most species."],
+      ["Why the tropics are rich", "Speciation depends on time, and the tropics were undisturbed for millions of years. Tropical environments are less seasonal and more constant and predictable, which promotes niche specialisation. More solar energy gives higher productivity."],
+      ["Species–area relationship", "Alexander von Humboldt found that species richness increases with area, but only up to a limit. The curve is a rectangular hyperbola, and on a log scale a straight line: log S = log C + Z log A, where Z is the slope. Z is 0.1 to 0.2 for most areas regardless of taxon or region, but for very large areas such as continents it is much steeper (0.6 to 1.2)."],
+    ]),
+    concepts("Importance of biodiversity", [
+      ["Narrowly utilitarian", "Direct economic benefits: food, firewood, fibre, construction material, industrial products (tannins, lubricants, dyes, resins, perfumes) and medicines. More than 25 per cent of drugs sold worldwide come from plants, and 25,000 plant species contribute to traditional medicines."],
+      ["Broadly utilitarian", "Ecosystem services: the Amazon forest contributes about 20 per cent of the oxygen of the atmosphere through photosynthesis, pollination, and aesthetic pleasure."],
+      ["Ethical", "Every species has an intrinsic value, and we have a moral duty to care for them and to pass on our biological legacy."],
+    ]),
+    concepts("Loss of biodiversity", [
+      ["Extinctions", "In the last 500 years, 784 extinctions were recorded: the dodo (Mauritius), the quagga (Africa), the thylacine (Australia), Steller's sea cow (Russia) and three subspecies of tiger (Bali, Javan, Caspian). The present extinction rate is 100 to 1000 times faster than before human influence, the 'sixth extinction'."],
+      ["The Evil Quartet: habitat loss and fragmentation", "The most important cause. Tropical rain forests once covered 14 per cent of the Earth's land and now cover about 6 per cent. Fragmentation hurts animals that need large territories and migratory animals."],
+      ["Over-exploitation", "Excessive harvesting drove Steller's sea cow and the passenger pigeon to extinction and endangers many marine fishes."],
+      ["Alien species invasions", "The Nile perch in Lake Victoria led to the extinction of more than 200 species of cichlid fish. Water hyacinth (Eichhornia), carrot grass (Parthenium) and Lantana are invaders, and the African catfish Clarias gariepinus threatens indigenous catfishes."],
+      ["Co-extinctions", "When a species becomes extinct, the species that depend on it also die out, such as its parasites, or a plant and its obligate pollinator."],
+    ]),
+    concepts("Biodiversity conservation", [
+      ["In situ conservation", "Protecting species on site in their natural habitat. Biodiversity hotspots have high species richness and high endemism (species found nowhere else). There are 34 hotspots, three of which cover India: Western Ghats and Sri Lanka, Indo-Burma and Himalaya. They cover less than 2 per cent of Earth's land, but protecting them could reduce the current mass extinction by about 30 per cent."],
+      ["Protected areas", "National parks are strictly reserved for wildlife; private ownership, grazing and forestry are prohibited (Kaziranga, Gir, Jim Corbett). Wildlife sanctuaries prohibit killing, hunting and capturing but allow collection of minor forest produce and some human activity that does not interfere with the animals. Biosphere reserves are multipurpose protected areas that conserve genetic diversity, with core, buffer and transition zones (Nilgiri, Sundarbans, Nanda Devi, Gulf of Mannar). India has several of each type."],
+      ["Sacred groves", "Tracts of forest set aside in which all trees and wildlife are venerated and protected, as in Meghalaya (Khasi and Jaintia Hills), the Western Ghats of Karnataka and Maharashtra, Rajasthan (Aravalli) and Madhya Pradesh."],
+      ["Ramsar sites", "Wetlands of international importance listed under the Ramsar Convention (1971), such as Chilika Lake, Keoladeo National Park and Loktak Lake."],
+      ["Ex situ conservation", "Off-site protection of threatened species in zoological parks, botanical gardens and wildlife safari parks, and by cryopreservation of gametes, in vitro fertilisation, tissue culture and seed banks."],
+      ["Red Data Book", "The IUCN Red List (Red Data Book) documents threatened species and classifies them by extinction risk, from extinct and extinct in the wild to critically endangered, endangered and vulnerable."],
+    ]),
+    table("Protected areas compared", ["Area", "Human activity", "Aim"], [
+      ["National park", "Not allowed (no grazing, forestry or private ownership)", "Strict protection of wildlife and habitat"],
+      ["Wildlife sanctuary", "Limited, such as collection of minor forest produce", "Protect wild animals from killing and capture"],
+      ["Biosphere reserve", "Allowed in buffer and transition zones", "Conserve genetic diversity of an ecosystem"],
+      ["Sacred grove", "Community protection by tradition", "Venerated forest patches"],
+    ]),
+    mistakes("Common mistakes", [
+      "Thinking diversity increases from the equator to the poles. It decreases.",
+      "Mixing up the Z value ranges: 0.1 to 0.2 for regional areas, 0.6 to 1.2 for continents.",
+      "Calling hotspots areas of high species number alone. They also have high endemism.",
+      "Confusing in situ (protection on site) with ex situ (off-site) conservation.",
+    ]),
+  ],
+  cards: [
+    c("Concept", "Three levels of biodiversity.", "Genetic, species and ecological diversity."),
+    c("Concept", "Example of genetic diversity.", "Rauwolfia vomitoria varies in reserpine potency across Himalayan ranges; India has over 50,000 rice strains."),
+    c("Concept", "How many species have been described?", "More than 1.5 million; Robert May estimated about 7 million in all."),
+    c("Patterns", "Latitudinal gradient in one line.", "Species diversity decreases from the equator toward the poles."),
+    c("Patterns", "Why are tropics rich in species?", "Long undisturbed time, constant and predictable environment, and more solar energy."),
+    c("Patterns", "State the species–area equation.", "log S = log C + Z log A; Z is the slope, 0.1 to 0.2 for regions and 0.6 to 1.2 for continents."),
+    c("Importance", "Three arguments for conserving biodiversity.", "Narrowly utilitarian, broadly utilitarian (ecosystem services) and ethical."),
+    c("Loss", "The Evil Quartet.", "Habitat loss and fragmentation, over-exploitation, alien species invasion and co-extinction."),
+    c("Loss", "Effect of the Nile perch in Lake Victoria.", "Led to the extinction of more than 200 cichlid species."),
+    c("Loss", "Name some extinct animals.", "Dodo, quagga, thylacine, Steller's sea cow and three subspecies of tiger."),
+    c("Conservation", "Define a biodiversity hotspot.", "A region with very high species richness and endemism that is under threat; 34 worldwide."),
+    c("Conservation", "Indian hotspots.", "Western Ghats and Sri Lanka, Indo-Burma and Himalaya."),
+    c("Conservation", "National park vs sanctuary.", "National parks prohibit all human activity like grazing and forestry; sanctuaries allow some activity like collecting minor forest produce."),
+    c("Conservation", "What are sacred groves?", "Forest patches protected by communities in which all trees and wildlife are venerated."),
+    c("Conservation", "Ex situ methods.", "Zoos, botanical gardens, safari parks, cryopreservation, tissue culture and seed banks."),
+    c("Conservation", "What are Ramsar sites?", "Wetlands of international importance under the Ramsar Convention (1971), e.g. Chilika and Keoladeo."),
+  ],
+  questions: [
+    q("Concept", 1, "Variety of ecosystems in a region is called", ["Genetic diversity", "Species diversity", "Ecological diversity", "Alpha diversity only"], 2, "Ecological diversity refers to ecosystems such as deserts and rain forests.", "Ecosystems."),
+    q("Concept", 1, "The term biodiversity was popularised by", ["Robert May", "Edward Wilson", "Alexander von Humboldt", "Charles Darwin"], 1, "The sociobiologist Edward Wilson popularised it.", "A sociobiologist."),
+    q("Patterns", 1, "Species diversity generally", ["Increases from equator to poles", "Decreases from equator to poles", "Is the same everywhere", "Is highest at the poles"], 1, "Tropics are richest in species.", "Latitude."),
+    q("Patterns", 2, "In the species–area relationship log S = log C + Z log A, Z is", ["Species richness", "Slope of the line (regression coefficient)", "Area", "Intercept"], 1, "Z is the slope of the line on a log scale.", "Slope."),
+    q("Patterns", 2, "The Z value for species–area relationships over very large areas such as continents is", ["0.1 to 0.2", "0.6 to 1.2", "Less than 0.05", "Exactly 1"], 1, "The slope is steeper for continents.", "Steeper."),
+    q("Importance", 2, "Which of these is a broadly utilitarian argument for conservation?", ["Timber and food", "Pollination and oxygen production by the Amazon forest", "Drugs from plants", "Firewood"], 1, "Ecosystem services are indirect benefits.", "Services."),
+    q("Loss", 2, "The most important cause of biodiversity loss is", ["Over-exploitation", "Habitat loss and fragmentation", "Alien species", "Co-extinction"], 1, "Habitat destruction heads the list of the Evil Quartet.", "Where species live."),
+    q("Loss", 2, "Introduction of the Nile perch into Lake Victoria led to", ["Increase of cichlids", "Extinction of over 200 cichlid species", "Increase in water hyacinth", "Growth of catfish"], 1, "The alien predator eliminated many cichlids.", "Alien species."),
+    q("Loss", 2, "Which is an example of an invasive alien plant in India?", ["Parthenium", "Rauwolfia", "Neem", "Tulsi"], 0, "Parthenium (carrot grass), Lantana and water hyacinth are invaders.", "Carrot grass."),
+    q("Loss", 2, "Extinction of a parasite when its host goes extinct is an example of", ["Co-extinction", "Over-exploitation", "Habitat fragmentation", "Alien invasion"], 0, "A dependent species also disappears.", "Co-."),
+    q("Conservation", 2, "A biodiversity hotspot is characterised by", ["Low species richness", "High species richness and high endemism", "No threat", "Large size"], 1, "Hotspots are rich in endemic species and are under threat.", "Rich and unique."),
+    q("Conservation", 2, "Which of these is a hotspot found in India?", ["Amazon basin", "Western Ghats and Sri Lanka", "Madagascar", "Cape floristic region"], 1, "Western Ghats-Sri Lanka, Indo-Burma and Himalaya cover India.", "Western."),
+    q("Conservation", 2, "Sacred groves are examples of", ["Ex situ conservation", "In situ conservation by communities", "Cryopreservation", "Seed banks"], 1, "They protect forests on site by tradition.", "On site."),
+    q("Conservation", 3, "In which protected area is the collection of minor forest produce permitted?", ["National park", "Wildlife sanctuary", "Neither", "Both"], 1, "Sanctuaries allow limited human activity; national parks do not.", "Less strict."),
+    q("Conservation", 3, "Cryopreservation of gametes is a method of", ["In situ conservation", "Ex situ conservation", "Habitat restoration", "Sacred groves"], 1, "Gametes are stored at very low temperature off site.", "Off site."),
+  ],
+  challenge: [
+    ar("Patterns", "The tropical region has the highest biodiversity.", "Tropical environments are more constant and predictable, and receive more solar energy.", 0, "Stability, time and energy promote speciation and niche specialisation.", "Why is the tropics rich?"),
+    ar("Conservation", "Biodiversity hotspots are priority areas for conservation.", "They have high species richness and endemism and are under threat.", 0, "Protecting them saves many unique species with the least area.", "Rich, unique and threatened."),
+    ar("Conservation", "National parks are managed as strictly as wildlife sanctuaries.", "Collection of minor forest produce is allowed in sanctuaries.", 3, "A is false: national parks are stricter, prohibiting grazing, forestry and private ownership. R is true for sanctuaries but not for national parks.", "Which area is stricter?"),
+    x("Patterns", 3, "A region has 10 species in 100 km² and the Z value is 0.2. Which is expected if the area is increased?", ["Species richness will decrease", "Species richness will increase, but only up to a limit", "Species richness will remain constant", "Species richness will increase without limit"], 1, "Species richness rises with area at a decreasing rate, as a rectangular hyperbola.", "Hyperbola."),
+    x("Loss", 2, "Which of the following is a cause of the 'Evil Quartet'?", ["Pollination", "Habitat loss", "Photosynthesis", "Succession"], 1, "The quartet is habitat loss, over-exploitation, alien species and co-extinction.", "Four causes."),
+    x("Conservation", 2, "A forest patch protected by a local community on religious grounds is a", ["Biosphere reserve", "Sacred grove", "Ramsar site", "Zoological park"], 1, "Sacred groves are community-protected forests.", "Veneration."),
+  ],
+};

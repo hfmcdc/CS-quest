@@ -1,0 +1,102 @@
+import { chapterKit, concepts, mistakes, table } from "../helpers";
+import type { BioChapterContent } from "../types";
+
+const { q, x, ar, c } = chapterKit("evolution");
+
+export const content: BioChapterContent = {
+  sections: [
+    concepts("Origin of life", [
+      ["Early Earth", "Formed about 4.5 billion years ago with no atmosphere at first. Gases from the molten mass (water vapour, CH4, CO2, NH3) formed a reducing atmosphere. Life appeared about 4 billion years ago."],
+      ["Panspermia and spontaneous generation", "Panspermia says units of life came from outer space as spores. Spontaneous generation (life from decaying matter) was disproved by Louis Pasteur, who showed that life comes from pre-existing life."],
+      ["Chemical evolution", "Oparin and Haldane proposed that the first life came from pre-existing non-living organic molecules in a reducing atmosphere with high temperature and volcanic storms. S. L. Miller (1953) passed electric discharge through CH4, H2, NH3 and water vapour at 800 °C and obtained amino acids."],
+      ["First cells", "First non-cellular forms, probably giant molecules such as RNA, protein and polysaccharides, arose about 3 billion years ago. The first cellular life, in water, came about 2000 million years ago."],
+    ]),
+    concepts("Evidences for biological evolution", [
+      ["Palaeontology", "Fossils in sedimentary layers show the forms that lived in each geological period and that many are extinct."],
+      ["Comparative anatomy", "Homologous organs have the same basic structure but different functions (forelimbs of whale, bat, cheetah and human; thorn of Bougainvillea and tendril of Cucurbita), showing divergent evolution. Analogous organs have different structure but the same function (wings of butterfly and bird, flippers of penguin and dolphin; sweet potato root and potato stem), showing convergent evolution."],
+      ["Embryology", "Ernst Haeckel proposed that embryos repeat the adult stages of their ancestors (biogenetic law), but Karl Ernst von Baer showed that embryos do not pass through the adult stages of other animals. Embryos of vertebrates do share features such as gill slits."],
+      ["Molecular evidence", "Universal biochemistry: the same DNA, genetic code and similar proteins and genes in diverse organisms point to common ancestry."],
+      ["Adaptation by natural selection", "Industrial melanism, and resistance of bacteria and weeds to antibiotics, herbicides and pesticides, show evolution in a short time."],
+    ]),
+    concepts("Darwin's contribution and the modern synthetic theory", [
+      ["Darwin", "Voyage of HMS Beagle (1831 to 1836). The finches of the Galapagos, with beaks suited to different foods, helped him form the theory of natural selection, described in On the Origin of Species (1859). Wallace reached a similar view. Darwin proposed small, gradual variations and branching descent, with fitness meaning reproductive fitness."],
+      ["Lamarck and de Vries", "Lamarck proposed use and disuse and inheritance of acquired characters. Hugo de Vries proposed that evolution proceeds by large, sudden mutations (saltation), as opposed to Darwin's small variations."],
+      ["Modern synthetic theory", "Combines Darwin's natural selection with Mendelian genetics and mutation. Evolution is a change in allele frequencies in populations, brought about by mutation, recombination, gene flow, genetic drift and natural selection (Dobzhansky, Mayr, Huxley and others)."],
+    ]),
+    concepts("Mechanism of evolution: variation and natural selection", [
+      ["Variation", "Arises by mutation and by genetic recombination during sexual reproduction (crossing over and independent assortment)."],
+      ["Natural selection example", "Peppered moth (Biston betularia) in England. Before industrialisation white-winged moths on lichen-covered trunks were more common. After industrialisation the soot-darkened trunks favoured dark-winged (melanic) moths, as predators saw white ones more easily."],
+      ["Stabilising", "Individuals near the mean are favoured; the peak gets narrower and higher (e.g. human birth weight)."],
+      ["Directional", "One extreme is favoured; the peak shifts in that direction (e.g. dark moths, antibiotic resistance)."],
+      ["Disruptive", "Both extremes are favoured and the mean is selected against; the peak splits into two."],
+    ]),
+    concepts("Gene flow, genetic drift, Hardy–Weinberg principle, adaptive radiation", [
+      ["Gene flow", "Movement of alleles between populations by migration of individuals or gametes (for example pollen)."],
+      ["Genetic drift", "Random change in allele frequency by chance, strongest in small populations. When a few individuals found a new population (founder effect), its allele frequencies can differ from the original."],
+      ["Hardy–Weinberg principle", "In a large, randomly mating population without mutation, migration, drift or selection, allele frequencies stay constant: p + q = 1 and p² + 2pq + q² = 1. Disturbance of this equilibrium means evolution is taking place."],
+      ["Adaptive radiation", "Evolution of many species in a geographical area from a common ancestor, radiating to different habitats. Examples: Darwin's finches and Australian marsupials. Where unrelated forms evolve similar features in similar habitats (placental wolf and Tasmanian wolf), it is convergent evolution."],
+    ]),
+    concepts("Human evolution", [
+      ["Early forms", "Dryopithecus and Ramapithecus lived about 15 million years ago; Dryopithecus was ape-like and Ramapithecus more man-like. Australopithecines lived in East African grasslands about 2 million years ago."],
+      ["Homo habilis", "First human-like being, brain capacity 650 to 800 cc, probably did not eat meat."],
+      ["Homo erectus", "About 1.5 million years ago, brain capacity about 900 cc, probably ate meat."],
+      ["Neanderthal man", "Brain about 1400 cc; lived in East and Central Asia between 1,00,000 and 40,000 years ago; used hides for protection and buried the dead."],
+      ["Homo sapiens", "Arose in Africa and moved across continents, developing into distinct races. Cave art appeared about 18,000 years ago and agriculture about 10,000 years ago."],
+    ]),
+    table("Homologous and analogous organs", ["Feature", "Homologous", "Analogous"], [
+      ["Structure", "Same", "Different"],
+      ["Function", "Different", "Same"],
+      ["Evolution", "Divergent", "Convergent"],
+      ["Examples", "Forelimbs of human, bat, whale; thorn and tendril", "Wings of bird and butterfly; sweet potato and potato"],
+    ]),
+    mistakes("Common mistakes", [
+      "Saying Pasteur proved spontaneous generation. He disproved it.",
+      "Mixing up the three types of natural selection. Remember: stabilising narrows, directional shifts, disruptive splits.",
+      "Forgetting that H–W equilibrium means no evolution; changes in allele frequency mean evolution.",
+      "Calling Darwin's variations large and sudden; those are de Vries's mutations.",
+    ]),
+  ],
+  cards: [
+    c("Origin of life", "What did S. L. Miller show in 1953?", "Electric discharge in CH4, H2, NH3 and water vapour at 800 °C produced amino acids, supporting chemical evolution."),
+    c("Origin of life", "Who proposed chemical evolution?", "Oparin (Russia) and Haldane (England)."),
+    c("Origin of life", "What did Louis Pasteur disprove?", "Spontaneous generation: life arises only from pre-existing life."),
+    c("Evidences", "Homologous organs: define and give examples.", "Same structure, different function, e.g. forelimbs of whale, bat, cheetah and human; they show divergent evolution."),
+    c("Evidences", "Analogous organs: define and give examples.", "Different structure, same function, e.g. wings of butterfly and bird; they show convergent evolution."),
+    c("Evidences", "Who gave the biogenetic law and who disproved it?", "Ernst Haeckel proposed it; Karl Ernst von Baer disproved it."),
+    c("Darwin and theories", "Which finding in the Galapagos helped Darwin?", "Finches with differently shaped beaks adapted to different foods (adaptive radiation)."),
+    c("Darwin and theories", "Darwinian variation vs de Vries's mutation.", "Darwin: small, gradual variations. de Vries: large, sudden, saltational mutations."),
+    c("Darwin and theories", "What does the modern synthetic theory say?", "Evolution is a change in allele frequency produced by mutation, recombination, gene flow, drift and selection."),
+    c("Natural selection", "Peppered moth example.", "After industrialisation, dark moths survived better on sooty trunks, so melanic forms increased."),
+    c("Natural selection", "Stabilising, directional and disruptive selection.", "Stabilising favours the mean; directional favours one extreme; disruptive favours both extremes."),
+    c("Population genetics", "State the Hardy–Weinberg equation.", "p² + 2pq + q² = 1, with p + q = 1."),
+    c("Population genetics", "What is the founder effect?", "A change in allele frequency in a new population started by a few individuals, a form of genetic drift."),
+    c("Population genetics", "Define adaptive radiation.", "Evolution of different species from a common ancestor radiating into different habitats, e.g. Darwin's finches."),
+    c("Human evolution", "Brain capacity of Homo habilis, H. erectus, Neanderthal.", "About 650 to 800 cc, about 900 cc, and about 1400 cc."),
+    c("Human evolution", "Where did Homo sapiens arise?", "In Africa, then moved across continents."),
+  ],
+  questions: [
+    q("Origin of life", 1, "S. L. Miller's experiment produced", ["DNA", "Amino acids", "Cells", "Oxygen"], 1, "Electric discharge in a mixture of CH4, H2, NH3 and water vapour gave amino acids.", "Building blocks of proteins."),
+    q("Evidences", 1, "The forelimbs of a whale, bat and human are", ["Analogous organs", "Homologous organs", "Vestigial organs", "Convergent organs"], 1, "Same basic structure with different functions shows divergent evolution.", "Same structure."),
+    q("Evidences", 1, "The wings of a butterfly and of a bird are", ["Homologous", "Analogous", "Vestigial", "Identical"], 1, "They perform the same function but have different structures.", "Different origin, same function."),
+    q("Darwin and theories", 1, "Darwin's finches are an example of", ["Convergent evolution", "Adaptive radiation", "Genetic drift", "Gene flow only"], 1, "Many species with different beaks arose from one ancestral type on the Galapagos.", "Radiating from one ancestor."),
+    q("Origin of life", 2, "Spontaneous generation was disproved by", ["Oparin", "Louis Pasteur", "Miller", "Haldane"], 1, "Pasteur's flask experiments showed that life arises only from pre-existing life.", "Swan-neck flask."),
+    q("Natural selection", 2, "Increase in dark-coloured peppered moths after industrialisation shows", ["Genetic drift", "Natural selection", "Mutation pressure only", "Gene flow"], 1, "Darkened trunks favoured the survival of dark moths.", "Predators and camouflage."),
+    q("Natural selection", 2, "When both extreme phenotypes are favoured and the mean is selected against, the selection is", ["Stabilising", "Directional", "Disruptive", "Random"], 2, "The distribution splits into two peaks.", "Two peaks."),
+    q("Population genetics", 2, "In a population in H–W equilibrium, the frequency of allele A is 0.6. The frequency of heterozygotes Aa is", ["0.36", "0.48", "0.24", "0.16"], 1, "q = 0.4 and 2pq = 2 × 0.6 × 0.4 = 0.48.", "Use 2pq."),
+    q("Human evolution", 2, "The brain capacity of Homo erectus was about", ["650 cc", "900 cc", "1400 cc", "1650 cc"], 1, "H. erectus had about 900 cc; H. habilis 650 to 800 cc; Neanderthal about 1400 cc.", "Between habilis and Neanderthal."),
+    q("Human evolution", 2, "Neanderthal man had a brain capacity of about", ["650 cc", "900 cc", "1400 cc", "2000 cc"], 2, "About 1400 cc, and Neanderthals buried their dead.", "Close to modern humans."),
+    q("Evidences", 2, "The biogenetic law was proposed by", ["Karl Ernst von Baer", "Ernst Haeckel", "Darwin", "Lamarck"], 1, "Haeckel's law was disproved by von Baer.", "Haeckel."),
+    q("Population genetics", 2, "Random change in allele frequency in a small population is called", ["Gene flow", "Genetic drift", "Natural selection", "Mutation"], 1, "Genetic drift is chance-driven, and the founder effect is one form.", "Chance."),
+    q("Evidences", 2, "Thorn of Bougainvillea and tendril of Cucurbita are", ["Analogous", "Homologous", "Vestigial", "Convergent"], 1, "Both are modified axillary branches with different functions.", "Same origin."),
+    q("Evidences", 3, "Sweet potato (root) and potato (stem) are an example of", ["Homology", "Analogy and convergent evolution", "Divergent evolution", "Vestigiality"], 1, "Different structures, both modified for food storage.", "Root versus stem."),
+    q("Population genetics", 3, "Which of these does NOT disturb the Hardy–Weinberg equilibrium?", ["Gene flow", "Genetic drift", "Random mating in a very large population with no selection or mutation", "Mutation"], 2, "Hardy–Weinberg equilibrium holds only when these evolutionary forces are absent.", "The conditions of equilibrium."),
+  ],
+  challenge: [
+    ar("Evidences", "Wings of birds and butterflies are analogous organs.", "They have different structures but perform the same function.", 0, "Analogy is defined by similar function with different structure, which suggests convergent evolution.", "Compare origin and function."),
+    ar("Darwin and theories", "Darwin held that variations are small and directionless.", "Hugo de Vries proposed that evolution occurs through large, sudden mutations.", 1, "Both are true statements, but de Vries's view contrasts with Darwin's rather than explaining it.", "Do the two views agree?"),
+    ar("Origin of life", "Life is believed to have originated from non-living organic molecules.", "Spontaneous generation of life from decaying matter was proved by Louis Pasteur.", 2, "Chemical evolution is the accepted idea, but Pasteur disproved spontaneous generation.", "What did Pasteur's experiment show?"),
+    x("Population genetics", 3, "In a population in H–W equilibrium, 16 per cent show a recessive trait. The percentage of heterozygous carriers is", ["24", "36", "48", "60"], 2, "q² = 0.16 so q = 0.4, p = 0.6, and 2pq = 0.48.", "Take the square root first."),
+    x("Natural selection", 2, "Human babies of average birth weight survive better than very small or very large ones. This is", ["Stabilising selection", "Directional selection", "Disruptive selection", "Genetic drift"], 0, "The mean is favoured and the extremes are removed.", "Mean favoured."),
+    x("Population genetics", 3, "A few birds colonise an island and their descendants differ in allele frequencies from the mainland population because of chance alone. This is the", ["Founder effect", "Directional selection", "Gene flow", "Adaptive radiation"], 0, "The founder effect is genetic drift in a population started by a few individuals.", "A small founding group."),
+  ],
+};

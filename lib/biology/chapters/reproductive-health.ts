@@ -1,0 +1,95 @@
+import { chapterKit, concepts, mistakes, table } from "../helpers";
+import type { BioChapterContent } from "../types";
+
+const { q, x, ar, c } = chapterKit("reproductive-health");
+
+export const content: BioChapterContent = {
+  sections: [
+    concepts("Need for reproductive health", [
+      ["Meaning", "Reproductive health means total well-being in all aspects of reproduction: physical, emotional, behavioural and social."],
+      ["Steps", "Sex education in schools; awareness of reproductive organs, adolescence, safe and hygienic sexual practices, STDs and AIDS; medical care for pregnancy, delivery, post-natal care and STDs; and tackling population growth through birth control."],
+      ["Amniocentesis", "A test of the amniotic fluid that shows the foetal chromosome pattern, so it can detect chromosomal and some metabolic disorders. Its use for determining the sex of the foetus is statutorily banned in India because it can lead to female foeticide."],
+    ]),
+    concepts("Sexually transmitted diseases (STDs)", [
+      ["Examples", "Gonorrhoea, syphilis, genital herpes, chlamydiasis, genital warts, trichomoniasis, hepatitis-B and HIV infection (AIDS)."],
+      ["Transmission", "Through sexual contact. Hepatitis-B and HIV also spread by sharing injection needles, surgery with unsterilised instruments, blood transfusion, and from an infected mother to the foetus."],
+      ["Curability", "Except for hepatitis-B, genital herpes and HIV infection, STDs are completely curable if detected early and treated properly."],
+      ["Complications", "Pelvic inflammatory disease (PID), abortions, stillbirths, ectopic pregnancies, infertility and cancer of the reproductive tract."],
+      ["Prevention", "Avoid sex with unknown partners or multiple partners, always use condoms during coitus, and consult a qualified doctor early for diagnosis and treatment."],
+    ]),
+    concepts("Birth control and contraception", [
+      ["Ideal contraceptive", "User-friendly, easily available, effective, reversible, with no or least side effects, and no interference with sexual drive or desire."],
+      ["Natural methods", "Periodic abstinence (avoid coitus from day 10 to 17 of the cycle, the fertile period), withdrawal (coitus interruptus) and lactational amenorrhoea (no menstruation during intense lactation, effective up to six months after parturition)."],
+      ["Barrier methods", "Condoms (male and female), diaphragms, cervical caps and vaults, often used with spermicidal creams, jellies or foams. Condoms also protect against STDs."],
+      ["IUDs", "Non-medicated (Lippes loop), copper releasing (CuT, Cu7, Multiload 375) and hormone releasing (Progestasert, LNG-20). Copper ions suppress sperm motility and fertilising capacity; hormone-releasing IUDs make the uterus unsuitable for implantation and the cervix hostile to sperms."],
+      ["Oral pills", "Progestogen or progestogen-oestrogen combinations, taken daily for 21 days starting within the first five days of the cycle. They inhibit ovulation and implantation and alter cervical mucus to retard entry of sperms. Saheli is a non-steroidal pill taken once a week."],
+      ["Others", "Injectables and implants (progestogens, alone or with oestrogen) and emergency contraceptives, taken within 72 hours of coitus."],
+      ["Surgical methods", "Sterilisation: vasectomy in males and tubectomy in females block the transport of gametes. They are terminal methods meant to be permanent."],
+    ]),
+    concepts("Medical termination of pregnancy (MTP)", [
+      ["Meaning", "Voluntary termination of pregnancy before full term, legalised in India in 1971 with strict conditions to prevent misuse such as female foeticide."],
+      ["Uses", "To end unwanted pregnancies from casual unprotected intercourse, contraceptive failure or rape, and where continuing the pregnancy may harm or endanger the mother, the foetus or both."],
+      ["Safety", "Relatively safe during the first trimester (up to 12 weeks). The second trimester is very risky."],
+    ]),
+    concepts("Infertility and assisted reproductive technologies (elementary)", [
+      ["Infertility", "Inability to conceive or produce children even after two years or more of unprotected sexual cohabitation. Causes may be physical, congenital, diseases, drugs, immunological or psychological."],
+      ["IVF and ET", "In vitro fertilisation: ova and sperm are combined in the laboratory under conditions like those in the body. The zygote or early embryo is then transferred (embryo transfer, ET). This is the basis of the \"test-tube baby\" programme."],
+      ["ZIFT", "Zygote intra-fallopian transfer: zygotes or early embryos with up to 8 blastomeres are transferred into the fallopian tube. Embryos with more than 8 blastomeres are transferred into the uterus (IUT)."],
+      ["GIFT", "Gamete intra-fallopian transfer: an ovum from a donor is transferred into the fallopian tube of a female who cannot produce ova but can provide a suitable environment for fertilisation and development."],
+    ]),
+    table("Contraceptive methods", ["Category", "Examples", "How it works"], [
+      ["Natural", "Periodic abstinence, withdrawal, lactational amenorrhoea", "Avoids contact of sperm and ovum"],
+      ["Barrier", "Condom, diaphragm, cervical cap", "Physically stops sperms reaching the ovum"],
+      ["IUD", "Lippes loop, CuT, Multiload 375, LNG-20", "Reduces sperm motility and fertilisation; hormone types block implantation"],
+      ["Oral pills", "Combined pills, Saheli", "Inhibit ovulation and implantation; alter cervical mucus"],
+      ["Surgical", "Vasectomy, tubectomy", "Block the passage of sperms or ova"],
+    ]),
+    mistakes("Common mistakes", [
+      "Saying the fertile period is days 1 to 5. It is about days 10 to 17 of a 28-day cycle.",
+      "Mixing up ZIFT (transfer into the fallopian tube) and IUT (transfer into the uterus).",
+      "Forgetting that condoms are the only common contraceptive here that also give protection against STDs.",
+      "Writing that amniocentesis is banned entirely. Only its use for sex determination is banned.",
+    ]),
+  ],
+  cards: [
+    c("Reproductive health", "Define reproductive health.", "Total well-being in all aspects of reproduction: physical, emotional, behavioural and social."),
+    c("Reproductive health", "Why is amniocentesis for sex determination banned?", "It can lead to female foeticide. The test is still allowed to detect genetic and metabolic disorders."),
+    c("STDs", "Which STDs are not completely curable?", "Hepatitis-B, genital herpes and HIV infection."),
+    c("STDs", "Name four complications of STDs.", "PID, abortions or stillbirths, ectopic pregnancies, infertility (also cancer of the reproductive tract)."),
+    c("STDs", "Ways HIV and hepatitis-B spread besides sexual contact.", "Sharing injection needles, unsterilised surgical instruments, blood transfusion, and from mother to foetus."),
+    c("Contraception", "What is the fertile period in a 28-day cycle?", "Roughly day 10 to day 17, around ovulation."),
+    c("Contraception", "Lactational amenorrhoea: how long is it effective?", "Up to about six months after parturition, with intense lactation and no menstruation."),
+    c("Contraception", "How do copper-releasing IUDs work?", "Copper ions suppress sperm motility and the fertilising capacity of sperms."),
+    c("Contraception", "Examples of IUD types.", "Non-medicated: Lippes loop. Copper releasing: CuT, Cu7, Multiload 375. Hormone releasing: Progestasert, LNG-20."),
+    c("Contraception", "Which is Saheli?", "A non-steroidal oral contraceptive pill taken once a week, with few side effects."),
+    c("Contraception", "Name the terminal methods of contraception.", "Vasectomy (male) and tubectomy (female)."),
+    c("MTP and ART", "When is MTP considered relatively safe?", "In the first trimester, up to 12 weeks of pregnancy."),
+    c("MTP and ART", "Define infertility.", "Inability to conceive even after two years or more of unprotected cohabitation."),
+    c("MTP and ART", "ZIFT vs IUT.", "ZIFT: zygote or embryo up to 8 blastomeres into the fallopian tube. IUT: embryo of more than 8 blastomeres into the uterus."),
+    c("MTP and ART", "What is GIFT?", "Transfer of a donor ovum into the fallopian tube of a female who cannot produce ova but can support fertilisation."),
+  ],
+  questions: [
+    q("Contraception", 1, "Lactational amenorrhoea can serve as a natural contraceptive for up to about", ["1 month", "3 months", "6 months", "12 months"], 2, "It is effective for up to about six months after parturition if lactation is intense and menstruation has not resumed.", "A half-year window."),
+    q("Contraception", 1, "Which of these is a hormone-releasing IUD?", ["Lippes loop", "CuT", "LNG-20", "Multiload 375"], 2, "LNG-20 and Progestasert release hormones. Lippes loop is non-medicated; CuT and Multiload 375 release copper.", "Look for the progestogen."),
+    q("Contraception", 1, "Saheli is", ["An injectable contraceptive", "A non-steroidal once-a-week oral pill", "A copper-releasing IUD", "A surgical technique"], 1, "Saheli is a non-steroidal oral contraceptive taken once a week.", "A weekly tablet."),
+    q("Contraception", 1, "Surgical sterilisation in the male is called", ["Tubectomy", "Vasectomy", "Hysterectomy", "Laparoscopy"], 1, "Vasectomy cuts and ties the vas deferens; tubectomy is for females.", "Vas deferens."),
+    q("STDs", 2, "Which of the following is NOT completely curable even if detected early?", ["Gonorrhoea", "Syphilis", "Genital herpes", "Chlamydiasis"], 2, "Genital herpes, hepatitis-B and HIV infection are not completely curable.", "Viral STDs."),
+    q("Contraception", 2, "In a 28-day cycle the fertile period for periodic abstinence is roughly", ["Day 1 to 5", "Day 10 to 17", "Day 20 to 28", "Day 5 to 8"], 1, "Ovulation occurs about day 14, so coitus is avoided from day 10 to 17.", "Around mid-cycle."),
+    q("Contraception", 2, "Copper ions released by CuT act by", ["Inhibiting ovulation", "Suppressing sperm motility and fertilising capacity", "Killing the ovum", "Blocking the fallopian tube"], 1, "Copper ions reduce sperm motility and fertilising ability and increase phagocytosis of sperms.", "Their effect is on sperms."),
+    q("MTP and ART", 2, "MTP is considered relatively safe up to", ["4 weeks", "12 weeks", "28 weeks", "Any stage"], 1, "The first trimester (up to 12 weeks) is relatively safe; the second trimester is very risky.", "First trimester."),
+    q("Reproductive health", 2, "Amniocentesis is based on examining", ["Maternal blood only", "Chromosomes of foetal cells in the amniotic fluid", "The placenta by X-ray", "The ovum"], 1, "Foetal cells in the amniotic fluid show the chromosomal pattern.", "The fluid around the foetus."),
+    q("MTP and ART", 2, "ZIFT involves transfer of", ["Zygote or early embryo (up to 8 blastomeres) into the fallopian tube", "Ovum into the uterus", "Embryo of more than 8 blastomeres into the fallopian tube", "Sperms into the vagina"], 0, "ZIFT places zygotes or embryos with up to 8 blastomeres in the fallopian tube.", "Z stands for zygote."),
+    q("MTP and ART", 2, "An embryo with more than 8 blastomeres is transferred into the", ["Fallopian tube", "Uterus", "Vagina", "Ovary"], 1, "Intra-uterine transfer (IUT) is used for embryos with more than 8 blastomeres.", "The site where it will implant."),
+    q("Contraception", 2, "Oral contraceptive pills prevent pregnancy mainly by", ["Killing sperms in the vagina", "Inhibiting ovulation and implantation and altering cervical mucus", "Blocking the vas deferens", "Raising body temperature"], 1, "Progestogens, with or without oestrogen, inhibit ovulation and implantation and alter cervical mucus.", "They act on the female cycle."),
+    q("STDs", 3, "Which contraceptive method also gives protection against STDs?", ["Copper-T", "Oral pills", "Condom", "Tubectomy"], 2, "Barrier methods such as condoms prevent contact with infected secretions.", "A barrier."),
+    q("MTP and ART", 3, "A woman cannot produce ova but has a healthy uterus and fallopian tubes. Which technique can help?", ["Vasectomy", "GIFT using a donor ovum", "Lactational amenorrhoea", "Periodic abstinence"], 1, "GIFT transfers a donor ovum into her fallopian tube, which can support fertilisation.", "She needs a donor gamete."),
+  ],
+  challenge: [
+    ar("STDs", "Condoms help to prevent the spread of STDs.", "They act as a barrier that stops contact between the partners' genital secretions and mucous membranes.", 0, "Barrier protection reduces transmission of infections through sexual contact.", "What does a barrier physically prevent?"),
+    ar("Reproductive health", "Amniocentesis for sex determination is banned by law in India.", "Its misuse can lead to female foeticide.", 0, "The statutory ban was introduced to check female foeticide.", "Why would sex determination be misused?"),
+    ar("Contraception", "Lactational amenorrhoea gives complete protection against pregnancy at any time after delivery.", "Ovulation and the cycle are suppressed during intense lactation.", 3, "The method works only for about six months, if lactation is intense and periods have not resumed, so A is false. R states the reason it works for that period.", "Is there a time limit?"),
+    x("MTP and ART", 2, "Which statement about MTP is correct?", ["It is illegal in India under all conditions", "It was legalised in India in 1971 with strict conditions", "It is safest in the second trimester", "It is used only for sex determination"], 1, "MTP was legalised in 1971 to prevent misuse, and is relatively safer in the first trimester.", "Year of the Act."),
+    x("Contraception", 2, "Choose the correctly matched pair.", ["Lippes loop: hormone-releasing IUD", "Multiload 375: copper-releasing IUD", "Progestasert: non-medicated IUD", "Diaphragm: IUD"], 1, "Multiload 375 releases copper. Lippes loop is non-medicated, Progestasert releases hormone, and a diaphragm is a barrier.", "Recall the three IUD categories."),
+    x("MTP and ART", 3, "In an infertile couple the wife's ovum and the husband's sperm are fertilised in the laboratory and a 6-blastomere embryo is placed in her fallopian tube. This is", ["GIFT", "ZIFT", "IUT", "Amniocentesis"], 1, "Transfer of a zygote or embryo of up to 8 blastomeres into the fallopian tube is ZIFT.", "Count the blastomeres and note the site."),
+  ],
+};

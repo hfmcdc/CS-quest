@@ -1,7 +1,7 @@
 {
   "name": "Quest MC",
   "short_name": "Quest MC",
-  "description": "CBSE Class XII practice for Computer Science, Maths, Chemistry and Physics.",
+  "description": "CBSE Class XII practice for Computer Science, Maths, Chemistry, Physics and Biology.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

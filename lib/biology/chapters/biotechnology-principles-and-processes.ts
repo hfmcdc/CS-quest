@@ -1,0 +1,92 @@
+import { chapterKit, concepts, mistakes, table } from "../helpers";
+import type { BioChapterContent } from "../types";
+
+const { q, x, ar, c } = chapterKit("biotechnology-principles-and-processes");
+
+export const content: BioChapterContent = {
+  sections: [
+    concepts("Principles of genetic engineering", [
+      ["Two core techniques", "Genetic engineering alters the chemistry of genetic material (DNA or RNA), introduces it into host organisms and so changes the phenotype. The second technique is maintaining a sterile ambience in chemical engineering processes so that only the desired cells grow in large quantities."],
+      ["First recombinant DNA", "Stanley Cohen and Herbert Boyer (1972) cut an antibiotic resistance gene from a plasmid of Salmonella typhimurium, joined it to a plasmid vector and transferred it into E. coli."],
+      ["Three basic steps", "Identify DNA with the desirable gene; introduce it into the host; maintain it in the host and pass it on to the progeny."],
+    ]),
+    concepts("Tools of recombinant DNA technology: enzymes", [
+      ["Restriction enzymes", "Nucleases that cut DNA. Exonucleases remove nucleotides from the ends; endonucleases cut at specific positions within DNA. The first restriction endonuclease was Hind II, which recognises a specific six-base-pair sequence."],
+      ["Naming", "First letter from the genus, next two from the species, then the strain letter, and a Roman numeral for the order of isolation. EcoRI is from Escherichia coli RY13."],
+      ["Palindromic sequence", "A sequence that reads the same on both strands when read 5' to 3'. EcoRI cuts between G and A in 5'-GAATTC-3' on both strands, leaving single-stranded sticky ends that base-pair with complementary ends."],
+      ["Other enzymes", "DNA ligase joins the cut fragments. DNA polymerases synthesise DNA, for example in PCR."],
+      ["Gel electrophoresis", "DNA is negatively charged and moves through an agarose gel towards the anode. Smaller fragments move farther. Stained with ethidium bromide and viewed under UV light, bands glow orange, and a band can be cut out and eluted."],
+    ]),
+    concepts("Tools: cloning vectors and competent host", [
+      ["Vectors", "Plasmids and bacteriophages, which replicate independently of the host chromosome."],
+      ["Features", "An origin of replication (ori), which also controls copy number; a selectable marker, such as ampicillin, chloramphenicol, tetracycline or kanamycin resistance genes, to identify transformants; and cloning sites, unique recognition sites for restriction enzymes."],
+      ["Insertional inactivation", "In pBR322 the BamHI site lies inside the tetracycline resistance gene. A recombinant plasmid loses tetracycline resistance but keeps ampicillin resistance, so recombinants grow on ampicillin but not on tetracycline. A more convenient system uses the lacZ gene: insertional inactivation of β-galactosidase gives colourless (white) recombinant colonies, while non-recombinants are blue."],
+      ["Vectors for plants and animals", "Agrobacterium tumefaciens, with a disarmed Ti plasmid, for plants; disarmed retroviruses for animal cells."],
+      ["Competent host", "DNA is hydrophilic and cannot cross the cell membrane. Bacterial cells are made competent with a divalent cation such as calcium, incubated with recombinant DNA on ice, given a heat shock at 42 °C and returned to ice. Other methods: micro-injection into an animal cell nucleus and the gene gun (biolistics), which fires DNA-coated gold or tungsten particles into plant cells."],
+    ]),
+    concepts("Processes of recombinant DNA technology", [
+      ["1. Isolation of DNA", "Cells are broken open with lysozyme (bacteria), cellulase (plants) or chitinase (fungi). RNA is removed with ribonuclease and proteins with protease. DNA is precipitated with chilled ethanol as fine threads."],
+      ["2. Cutting", "The source DNA and the vector are cut with the same restriction enzyme. The fragments are checked and separated by gel electrophoresis."],
+      ["3. Amplification by PCR", "Polymerase chain reaction makes many copies of the gene in vitro, using two sets of primers and a thermostable DNA polymerase (Taq polymerase from Thermus aquaticus). Each cycle has denaturation, annealing of primers and extension."],
+      ["4. Ligation and insertion", "The gene and the cut vector are joined with DNA ligase to make recombinant DNA, which is introduced into the competent host, and transformants are selected using the marker."],
+      ["5. Obtaining the product", "The foreign gene is expressed in the host. For large-scale production the cells are grown in bioreactors (for example stirred-tank types holding 100 to 1000 litres) with an agitator, oxygen delivery, foam, temperature and pH control, and sampling ports."],
+      ["6. Downstream processing", "Separation and purification of the product, formulation with preservatives, clinical trials and quality control before marketing."],
+    ]),
+    table("Selected restriction and ligation facts", ["Item", "Fact"], [
+      ["Hind II", "First restriction endonuclease isolated; recognises six base pairs"],
+      ["EcoRI", "Cuts 5'-GAATTC-3' between G and A, leaving sticky ends"],
+      ["Taq polymerase", "Thermostable DNA polymerase from Thermus aquaticus used in PCR"],
+      ["Ethidium bromide", "Stains DNA; orange bands under UV"],
+      ["Calcium chloride and heat shock", "Make bacteria competent to take up recombinant DNA"],
+    ]),
+    mistakes("Common mistakes", [
+      "Saying DNA moves to the cathode. It is negatively charged and moves towards the anode.",
+      "Forgetting that the vector and the source DNA must be cut with the same restriction enzyme to give compatible sticky ends.",
+      "Describing PCR as using a normal DNA polymerase. It uses a thermostable one (Taq).",
+      "Mixing up selectable markers with the ori. The ori controls replication and copy number.",
+    ]),
+  ],
+  cards: [
+    c("Tools", "Who made the first recombinant DNA?", "Stanley Cohen and Herbert Boyer (1972)."),
+    c("Tools", "Exonuclease vs endonuclease.", "Exonucleases remove nucleotides from the ends; endonucleases cut within DNA at specific sites."),
+    c("Tools", "What is a palindromic sequence?", "A sequence that reads the same on both strands when read in the same 5' to 3' direction."),
+    c("Tools", "What does EcoRI cut?", "5'-GAATTC-3' between G and A, giving sticky ends."),
+    c("Tools", "What does DNA ligase do?", "Joins DNA fragments, for example the insert and the vector."),
+    c("Tools", "How is the name EcoRI derived?", "E (Escherichia), co (coli), R (strain RY13), I (first enzyme isolated)."),
+    c("Vectors", "Three features of a cloning vector.", "Origin of replication, selectable marker, and cloning sites."),
+    c("Vectors", "What is insertional inactivation?", "Insertion of foreign DNA into a marker gene so that its product is no longer made, which identifies recombinants."),
+    c("Vectors", "Blue-white selection: which colonies are recombinants?", "White colonies, because lacZ is inactivated and β-galactosidase is not made."),
+    c("Vectors", "How are bacterial cells made competent?", "Treated with calcium ions, then a heat shock at 42 °C after incubation with DNA on ice."),
+    c("Vectors", "Name two direct gene transfer methods.", "Micro-injection (animal cells) and the gene gun or biolistics (plant cells)."),
+    c("Processes", "Enzymes used to break open bacterial, plant and fungal cells.", "Lysozyme, cellulase and chitinase."),
+    c("Processes", "How is isolated DNA precipitated?", "With chilled ethanol, appearing as fine threads."),
+    c("Processes", "Steps in one PCR cycle.", "Denaturation, annealing of primers, extension by Taq polymerase."),
+    c("Processes", "Why is DNA run on an agarose gel?", "To separate fragments by size; DNA moves to the anode and smaller pieces travel farther."),
+    c("Processes", "What is downstream processing?", "Separation, purification, formulation and quality control of the product after biosynthesis."),
+  ],
+  questions: [
+    q("Tools", 1, "Restriction endonucleases cut DNA", ["At random sites", "At specific recognition sequences", "Only at the ends", "Only RNA"], 1, "Each enzyme recognises a specific palindromic sequence.", "Specific sites."),
+    q("Tools", 1, "Molecular scissors in genetic engineering are", ["DNA ligases", "Restriction enzymes", "DNA polymerases", "Reverse transcriptases"], 1, "Restriction enzymes cut DNA.", "They cut."),
+    q("Tools", 1, "The enzyme that joins DNA fragments is", ["Ligase", "Helicase", "Hind II", "Protease"], 0, "DNA ligase forms phosphodiester bonds between fragments.", "To ligate means to join."),
+    q("Tools", 1, "In 'EcoRI', the 'R' stands for", ["Restriction", "Strain RY13", "Recombinant", "Ribosome"], 1, "R is the strain name, from Escherichia coli RY13.", "Strain."),
+    q("Tools", 2, "Gel electrophoresis separates DNA fragments on the basis of", ["Colour", "Size", "Sequence", "Origin"], 1, "Smaller fragments move farther through the agarose gel.", "Small fragments travel more."),
+    q("Tools", 2, "DNA fragments in a gel move toward the", ["Cathode", "Anode", "Both", "Neither"], 1, "DNA is negatively charged.", "Negative charge."),
+    q("Tools", 2, "Which stain shows DNA bands as orange under UV?", ["Ethidium bromide", "Iodine", "Safranin", "Methylene blue"], 0, "Ethidium bromide intercalates DNA and fluoresces under UV light.", "Used with UV."),
+    q("Vectors", 2, "The sequence of a plasmid that controls its copy number is the", ["Selectable marker", "Origin of replication", "Cloning site", "Promoter"], 1, "The ori initiates replication and also sets copy number.", "ori."),
+    q("Vectors", 2, "In pBR322, insertion of foreign DNA at the BamHI site results in loss of", ["Ampicillin resistance", "Tetracycline resistance", "Both", "ori"], 1, "BamHI lies within the tetracycline resistance gene.", "Insertional inactivation."),
+    q("Vectors", 2, "In blue-white screening, recombinant colonies are", ["Blue", "White", "Red", "Green"], 1, "Insertion inactivates lacZ so there is no blue colour.", "No β-galactosidase."),
+    q("Vectors", 2, "Which treatment makes bacterial cells competent?", ["Divalent cations such as calcium followed by heat shock", "UV light", "Ethanol", "Chitinase"], 0, "Calcium and a heat shock at 42 °C help cells take up DNA.", "A cation."),
+    q("Processes", 2, "The thermostable DNA polymerase used in PCR is from", ["Escherichia coli", "Thermus aquaticus", "Bacillus thuringiensis", "Agrobacterium"], 1, "Taq polymerase stays active at the denaturation temperature.", "Taq."),
+    q("Processes", 2, "Chilled ethanol is used in DNA isolation to", ["Break cells", "Precipitate DNA", "Remove RNA", "Stain DNA"], 1, "DNA comes out of solution as fine threads.", "Precipitation."),
+    q("Processes", 3, "The gene gun uses", ["Gold or tungsten particles coated with DNA", "A viral vector", "Calcium chloride", "A plasmid only"], 0, "Biolistics bombards plant cells with coated micro-particles.", "Particles."),
+    q("Processes", 3, "Which sequence of steps in rDNA technology is correct?", ["Isolation of DNA, cutting, amplification, ligation and insertion, product, downstream processing", "Ligation, isolation, cutting, product", "Downstream processing, cutting, isolation", "PCR, isolation, product, cutting"], 0, "The six steps proceed in this order.", "Isolate first, purify last."),
+  ],
+  challenge: [
+    ar("Tools", "The vector and source DNA must be cut with the same restriction enzyme.", "The same enzyme produces compatible sticky ends that can base-pair and be joined by ligase.", 0, "Matching ends are needed for the insert to join the vector.", "Think about complementary overhangs."),
+    ar("Processes", "PCR uses a thermostable DNA polymerase.", "The reaction includes a high-temperature denaturation step in every cycle.", 0, "Ordinary enzymes would be destroyed by repeated heating.", "Why heat-stable?"),
+    ar("Vectors", "DNA cannot easily enter a normal bacterial cell.", "DNA is hydrophilic and cannot pass through the cell membrane.", 0, "Hence cells are made competent before transformation.", "Hydrophilic molecule and membrane."),
+    x("Vectors", 2, "Bacteria transformed with a recombinant pBR322 (insert at BamHI) are expected to", ["Grow on tetracycline but not ampicillin", "Grow on ampicillin but not tetracycline", "Grow on both", "Grow on neither"], 1, "The tetracycline resistance gene is inactivated; ampicillin resistance remains.", "Which gene is interrupted?"),
+    x("Processes", 2, "A scientist wants to separate 500 bp, 1200 bp and 3000 bp fragments. After electrophoresis the farthest band from the well will be", ["3000 bp", "1200 bp", "500 bp", "All the same"], 2, "Smaller fragments migrate the farthest.", "Small moves far."),
+    x("Processes", 3, "Which step makes many copies of the desired gene in vitro?", ["Gel electrophoresis", "PCR", "Downstream processing", "Ligation"], 1, "PCR amplifies the target sequence with primers and Taq polymerase.", "Amplification."),
+  ],
+};

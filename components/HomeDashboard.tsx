@@ -7,6 +7,7 @@ import DailyQuote from "@/components/DailyQuote";
 import CountUp from "@/components/CountUp";
 import LaptopClock from "@/components/LaptopClock";
 import { SUBJECTS } from "@/lib/subjects";
+import LaunchBadge from "@/components/biology/LaunchBadge";
 import { MIN_DAY_SECONDS, type StudySubject } from "@/lib/access";
 import { fmtDuration } from "@/lib/format";
 import type { Stats } from "@/lib/stats";
@@ -93,7 +94,7 @@ export default function HomeDashboard() {
               <Link key={s.href} href={s.href} prefetch={false} className={`card card-link fx-spot ${s.theme} flex-row items-center gap-4 p-4`}>
                 <span className="tile h-11 w-11 !rounded-xl !border-0"><Icon name={s.icon} size={22} /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="mb-1.5 block font-semibold text-white">{s.title}</span>
+                  <span className="mb-1.5 flex flex-wrap items-center gap-2 font-semibold text-white">{s.title}{s.id === "biology" && <LaunchBadge />}</span>
                   <Meter pct={pct(s.id)} fallback={studied(s.id)} />
                 </span>
                 <Icon name="chevron" size={18} className="shrink-0 text-slate-500" />

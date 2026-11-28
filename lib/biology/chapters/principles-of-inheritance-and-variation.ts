@@ -1,0 +1,101 @@
+import { chapterKit, concepts, mistakes, table } from "../helpers";
+import type { BioChapterContent } from "../types";
+
+const { q, x, ar, c } = chapterKit("principles-of-inheritance-and-variation");
+
+export const content: BioChapterContent = {
+  sections: [
+    concepts("Heredity, variation and Mendelian inheritance", [
+      ["Mendel's work", "Gregor Mendel worked on the garden pea and studied seven pairs of contrasting traits. His results were rediscovered in 1900 by de Vries, Correns and Tschermak."],
+      ["Law of dominance", "Characters are controlled by discrete factors (alleles) occurring in pairs. When two unlike alleles are present, only one (the dominant) is expressed."],
+      ["Law of segregation", "The two alleles of a pair separate during gamete formation, so each gamete carries only one. Gametes are pure."],
+      ["Law of independent assortment", "When two pairs of traits are considered, the alleles of one pair segregate independently of the other pair."],
+      ["Ratios", "Monohybrid F2: phenotypic 3 : 1, genotypic 1 : 2 : 1. Dihybrid F2 phenotypic ratio: 9 : 3 : 3 : 1. A test cross crosses an F1 (or any dominant-phenotype individual) with a homozygous recessive to find out its genotype."],
+    ]),
+    concepts("Deviations from Mendelism", [
+      ["Incomplete dominance", "F1 is intermediate between the parents. In snapdragon (Antirrhinum), red × white gives pink F1, and the F2 ratio is 1 red : 2 pink : 1 white, for both phenotype and genotype."],
+      ["Co-dominance", "Both alleles are fully expressed in the heterozygote, as in the AB blood group where IA and IB both express."],
+      ["Multiple alleles and ABO blood groups", "ABO is controlled by gene I with three alleles IA, IB and i. IA and IB are dominant over i, and co-dominant with each other. A person carries any two alleles, giving six genotypes: IAIA and IAi (group A), IBIB and IBi (group B), IAIB (AB) and ii (O)."],
+      ["Pleiotropy", "A single gene affects more than one phenotypic trait, as with the gene for starch synthesis in pea seeds, which affects both starch grain size and seed shape."],
+      ["Polygenic inheritance", "A trait is controlled by three or more genes whose effects add up. Human height and skin colour are examples; the phenotype shows continuous variation and reflects the number of contributing alleles."],
+    ]),
+    concepts("Chromosome theory, linkage and crossing over", [
+      ["Chromosomal theory", "Sutton and Boveri (1902) noted that chromosomes pair and segregate like Mendel's factors, so genes are carried on chromosomes. Thomas Morgan's work on Drosophila melanogaster gave experimental proof."],
+      ["Why Drosophila", "Short life cycle (about two weeks), many progeny, clear sexual dimorphism and many visible hereditary variations."],
+      ["Linkage", "Genes on the same chromosome are inherited together. Tightly linked genes show very low recombination; genes far apart show higher recombination."],
+      ["Crossing over", "Exchange of segments between homologous chromosomes produces recombinants. Alfred Sturtevant used the frequency of recombination as a measure of the distance between genes and mapped their positions on the chromosome."],
+    ]),
+    concepts("Sex determination", [
+      ["Humans", "Males are XY (heterogametic) and females XX. A sperm carries X or Y, so the father's gamete decides the sex of the child. Each ovum carries X."],
+      ["Birds", "Females are ZW (heterogametic) and males ZZ. The ovum decides the sex."],
+      ["Honey bee", "Haplodiploidy. Queen and workers are diploid (32 chromosomes) from fertilised eggs; drones are haploid (16) and develop from unfertilised eggs. A drone has no father and no sons, but has grandsons."],
+    ]),
+    concepts("Sex-linked inheritance and a Mendelian disorder", [
+      ["Haemophilia", "X-linked recessive; a blood clotting protein is deficient. A carrier woman and a normal man have 50 per cent haemophilic sons and 50 per cent carrier daughters. A haemophilic woman is rare, needing a carrier or affected mother and an affected father."],
+      ["Colour blindness", "X-linked recessive defect in red or green cone cells, so red-green colour is not distinguished. It affects about 8 per cent of males and about 0.4 per cent of females."],
+      ["Thalassemia", "An autosomal recessive Mendelian disorder in which synthesis of a globin chain of haemoglobin is reduced, giving anaemia. It is a quantitative defect. α-thalassemia is controlled by two closely linked genes HBA1 and HBA2 on chromosome 16; β-thalassemia by a single gene HBB on chromosome 11."],
+    ]),
+    concepts("Chromosomal disorders", [
+      ["Cause", "Gain or loss of a chromosome (aneuploidy) through failure of chromosomes to separate in meiosis, called non-disjunction. Gain of whole sets of chromosomes is polyploidy."],
+      ["Down's syndrome", "Trisomy of chromosome 21. Short stature, small round head, furrowed tongue, partially open mouth, broad palm with a characteristic crease, and retarded physical, psychomotor and mental development."],
+      ["Turner's syndrome", "Monosomy: 45 chromosomes with only one X (XO). Females are sterile, ovaries are rudimentary and secondary sexual characters are lacking."],
+      ["Klinefelter's syndrome", "47 chromosomes, XXY. Mostly masculine development, but breast development (gynaecomastia) also occurs; the individual is sterile."],
+    ]),
+    table("Deviations from Mendel's laws", ["Phenomenon", "Key feature", "Example"], [
+      ["Incomplete dominance", "F1 intermediate; F2 1 : 2 : 1", "Flower colour in snapdragon"],
+      ["Co-dominance", "Both alleles expressed", "AB blood group (IA IB)"],
+      ["Multiple alleles", "More than two alleles in the population", "ABO blood groups"],
+      ["Pleiotropy", "One gene, many traits", "Starch synthesis in pea"],
+      ["Polygenic", "Many genes, one trait", "Human skin colour"],
+    ]),
+    mistakes("Common mistakes", [
+      "Saying an individual can have three ABO alleles. The population has three, but each person has only two.",
+      "Writing that Mendel's 3 : 1 ratio is genotypic. The genotypic ratio is 1 : 2 : 1.",
+      "Confusing XO (Turner's, female) with XXY (Klinefelter's, male).",
+      "Forgetting that in birds the female is heterogametic (ZW).",
+    ]),
+  ],
+  cards: [
+    c("Mendelian genetics", "State the law of segregation.", "The two alleles of a gene separate at gamete formation, so every gamete carries only one allele of each pair."),
+    c("Mendelian genetics", "Dihybrid F2 ratio?", "9 : 3 : 3 : 1."),
+    c("Mendelian genetics", "What is a test cross?", "A cross of an individual of dominant phenotype with a homozygous recessive to find out whether it is homozygous or heterozygous."),
+    c("Deviations", "Incomplete dominance: F2 ratio in snapdragon?", "1 red : 2 pink : 1 white, so phenotype and genotype ratios are both 1 : 2 : 1."),
+    c("Deviations", "Genotypes of ABO blood groups.", "A: IAIA, IAi. B: IBIB, IBi. AB: IAIB. O: ii."),
+    c("Deviations", "Define pleiotropy.", "One gene affecting several phenotypic traits."),
+    c("Deviations", "What is polygenic inheritance?", "Control of a trait by three or more genes with additive effects, e.g. human skin colour."),
+    c("Chromosomes", "Who gave the chromosome theory of inheritance?", "Sutton and Boveri; proved experimentally by Morgan in Drosophila."),
+    c("Chromosomes", "Role of Sturtevant?", "Used recombination frequency as a measure of the distance between genes to map them."),
+    c("Sex determination", "Sex determination in birds?", "ZW-ZZ: female is ZW (heterogametic), male is ZZ."),
+    c("Sex determination", "Haplodiploidy in honey bee.", "Drones are haploid from unfertilised eggs; queens and workers are diploid from fertilised eggs."),
+    c("Disorders", "How is haemophilia inherited?", "X-linked recessive; carrier mothers pass it to half of their sons."),
+    c("Disorders", "Thalassemia: type of defect?", "Autosomal recessive; reduced synthesis of α or β globin chains (quantitative defect)."),
+    c("Disorders", "Karyotype of Down's syndrome?", "Trisomy 21 (47 chromosomes)."),
+    c("Disorders", "Karyotype of Turner's and Klinefelter's?", "Turner's: 45, XO (female, sterile). Klinefelter's: 47, XXY (male, sterile)."),
+    c("Disorders", "What is non-disjunction?", "Failure of chromosomes to separate in meiosis, giving gametes with an extra or missing chromosome."),
+  ],
+  questions: [
+    q("Mendelian genetics", 1, "The phenotypic ratio of a monohybrid F2 generation is", ["1 : 2 : 1", "3 : 1", "9 : 3 : 3 : 1", "1 : 1"], 1, "A cross between heterozygous Tt plants gives 3 dominant to 1 recessive.", "Dominance is complete."),
+    q("Mendelian genetics", 1, "A test cross is made between an F1 individual and", ["A homozygous dominant parent", "A homozygous recessive parent", "Another F1 individual", "A heterozygous parent"], 1, "A homozygous recessive reveals the genotype of the tested individual.", "Only one phenotype is possible for recessive."),
+    q("Mendelian genetics", 1, "The dihybrid F2 phenotypic ratio is", ["9 : 3 : 3 : 1", "3 : 1", "1 : 2 : 1", "1 : 1 : 1 : 1"], 0, "Two independently assorting gene pairs give 9 : 3 : 3 : 1.", "Four phenotypes."),
+    q("Sex determination", 1, "In humans, the sex of a child is determined by", ["The mother's ovum", "The father's sperm (X or Y)", "Both equally", "The environment"], 1, "The ovum always carries X; the sperm carries X or Y.", "Who is heterogametic?"),
+    q("Deviations", 2, "In snapdragon, the F2 phenotypic ratio from a red × white cross is", ["3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "1 : 1"], 1, "Incomplete dominance gives 1 red : 2 pink : 1 white.", "Pink F1."),
+    q("Deviations", 2, "Which blood group shows co-dominance of alleles?", ["A", "B", "AB", "O"], 2, "In IAIB both alleles are expressed in the red cells.", "Both antigens present."),
+    q("Deviations", 2, "How many genotypes are possible for the ABO blood groups?", ["3", "4", "6", "9"], 2, "IAIA, IAi, IBIB, IBi, IAIB and ii.", "Count combinations of three alleles taken two at a time."),
+    q("Deviations", 2, "A child has blood group O. The parents are of blood groups A and B. Their genotypes must be", ["IAIA and IBIB", "IAi and IBi", "IAIB and ii", "IAIA and IBi"], 1, "The child ii received an i allele from each parent, so both parents are heterozygous.", "The child's genotype is ii."),
+    q("Sex determination", 2, "In the honey bee, drones are", ["Diploid, from fertilised eggs", "Haploid, from unfertilised eggs", "Haploid, from fertilised eggs", "Diploid, from unfertilised eggs"], 1, "Drones develop from unfertilised eggs and are haploid (16 chromosomes).", "They have no father."),
+    q("Sex determination", 2, "In birds, the heterogametic sex is the", ["Male", "Female", "Both", "Neither"], 1, "Females are ZW and males ZZ.", "ZW versus ZZ."),
+    q("Disorders", 2, "A carrier mother and a normal father are expected to have haemophilic sons in the proportion", ["0", "1/4", "1/2", "All"], 2, "Half the sons receive the X carrying the haemophilia allele.", "Sons get their X from the mother."),
+    q("Disorders", 2, "The chromosomal constitution in Klinefelter's syndrome is", ["XO", "XXY", "XYY", "Trisomy 21"], 1, "It is 44 autosomes + XXY.", "A male with an extra X."),
+    q("Disorders", 2, "Down's syndrome is caused by", ["Monosomy of chromosome 21", "Trisomy of chromosome 21", "XO", "Trisomy of the X chromosome"], 1, "An extra copy of chromosome 21 gives 47 chromosomes.", "21 is the number."),
+    q("Chromosomes", 3, "Alfred Sturtevant used which measure to map genes on a chromosome?", ["Number of chiasmata", "Frequency of recombination between genes", "Chromosome length", "Mutation rate"], 1, "Recombination frequency reflects distance: the further apart, the more recombinants.", "He worked with Morgan's linked genes."),
+    q("Disorders", 3, "Thalassemia is", ["An X-linked dominant disorder", "An autosomal recessive disorder with reduced globin synthesis", "A chromosomal disorder due to trisomy", "Caused by an extra Y chromosome"], 1, "Thalassemia is a quantitative globin-chain defect inherited as an autosomal recessive trait.", "It is a Mendelian disorder."),
+  ],
+  challenge: [
+    ar("Disorders", "A Turner's syndrome individual is a sterile female.", "Her karyotype has only one X chromosome (45, XO), and her ovaries are rudimentary.", 0, "XO gives a female phenotype with underdeveloped ovaries and lack of secondary sexual characters.", "What is missing from her karyotype?"),
+    ar("Disorders", "A haemophilic father cannot pass the haemophilia allele to his son.", "A son receives the Y chromosome, not the X chromosome, from his father.", 0, "The disease allele is on the X, which a son receives only from his mother.", "Which sex chromosome does a son get from the father?"),
+    ar("Deviations", "The ABO blood group system follows incomplete dominance.", "IA and IB are co-dominant, and both are expressed in the AB blood group.", 3, "ABO shows multiple alleles and co-dominance, not incomplete dominance, so A is false. R is true.", "Is the AB phenotype a blend?"),
+    x("Disorders", 2, "Two parents with normal colour vision have a colour-blind son. Which statement is correct?", ["The father is a carrier", "The mother is a carrier", "Both parents are carriers", "The son must be heterozygous"], 1, "The son received the affected X from his mother, who must be a carrier XCXc; the father is XCY.", "Where did the son's X come from?"),
+    x("Deviations", 2, "Human skin colour, a polygenic trait, shows", ["Only two phenotypes", "Continuous variation because the effects of many alleles add up", "No environmental influence", "A 3 : 1 ratio in F2"], 1, "Several genes contribute additively, giving a range of phenotypes.", "Many genes, one trait."),
+    x("Disorders", 3, "An egg with 24 chromosomes is fertilised by a normal sperm in humans. The zygote is most likely to give", ["A normal child", "A trisomic child", "A monosomic child", "A haploid child"], 1, "The egg has one extra chromosome (n + 1 = 24), so the zygote has 47 chromosomes. This arises through non-disjunction.", "Normal gametes have 23."),
+  ],
+};

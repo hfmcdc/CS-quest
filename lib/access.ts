@@ -3,14 +3,14 @@
 export type AccessState = "anonymous" | "pending" | "active" | "blocked" | "admin";
 export interface AccessInfo { state: AccessState; reason?: "admin" | "inactive" | null }
 
-export const STUDY_SUBJECTS = ["computer", "maths", "chemistry", "physics"] as const;
+export const STUDY_SUBJECTS = ["computer", "maths", "chemistry", "physics", "biology"] as const;
 export type StudySubject = (typeof STUDY_SUBJECTS)[number];
 
 export const SUBJECT_LABEL: Record<StudySubject, string> = {
-  computer: "Computer Science", maths: "Mathematics", chemistry: "Chemistry", physics: "Physics",
+  computer: "Computer Science", maths: "Mathematics", chemistry: "Chemistry", physics: "Physics", biology: "Biology",
 };
 export const SUBJECT_THEME: Record<StudySubject, string> = {
-  computer: "theme-cs", maths: "theme-maths", chemistry: "theme-chem", physics: "theme-phys",
+  computer: "theme-cs", maths: "theme-maths", chemistry: "theme-chem", physics: "theme-phys", biology: "theme-bio",
 };
 
 /** Tracking rules (the matching server-side limits live in supabase/schema.sql). */

@@ -10,6 +10,7 @@
     "verify:maths": "npx --yes tsx scripts/verify-maths.ts && npx --yes tsx scripts/verify-maths-chapters.ts",
     "verify:physics": "npx --yes tsx scripts/verify-physics.ts",
     "verify:chemistry": "npx --yes tsx scripts/verify-chemistry.ts",
+    "verify:biology": "npx --yes tsx scripts/verify-biology.ts",
     "vapid": "npx --yes web-push generate-vapid-keys"
   },
   "dependencies": {

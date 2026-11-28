@@ -6,6 +6,7 @@ import { readNav, writeNav } from "@/lib/navState";
 import Icon from "@/components/Icon";
 import { celebrate } from "@/lib/fx";
 import { useCardProgress } from "@/lib/useProgress";
+import type { StudySubject } from "@/lib/access";
 
 interface DeckState { ids: string[]; idx: number; known: string[]; missed: string[]; finished: boolean; tag: string }
 
@@ -16,8 +17,8 @@ function shuffle<T>(a: T[]): T[] {
 }
 
 /** Flip-card revision deck. Resumes where the student left off while the tab stays open. */
-export default function ChemFlashcards({ chapterKey, cards }: { chapterKey: string; cards: ChemCard[] }) {
-  const navKey = `chem:cards:${chapterKey}`;
+export default function ChemFlashcards({ chapterKey, cards, subject = "chemistry" }: { chapterKey: string; cards: ChemCard[]; subject?: StudySubject }) {
+  const navKey = `${subject === "chemistry" ? "chem" : subject}:cards:${chapterKey}`;
   const tags = useMemo(() => Array.from(new Set(cards.map((c) => c.tag))), [cards]);
   const byId = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
 
@@ -33,7 +34,7 @@ export default function ChemFlashcards({ chapterKey, cards }: { chapterKey: stri
 
   const total = s.ids.length;
   const card = byId.get(s.ids[s.idx]);
-  useCardProgress("chemistry", card?.id, flipped);
+  useCardProgress(subject, card?.id, flipped);
 
   const go = (n: number) => { setFlipped(false); setS((c) => ({ ...c, idx: Math.min(c.ids.length - 1, Math.max(0, c.idx + n)) })); };
   const mark = (gotIt: boolean) => {

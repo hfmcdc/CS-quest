@@ -3,7 +3,7 @@ export interface SubjectMeta {
   id: string;
   href: string;
   glyph: string;
-  icon: "code" | "sigma" | "flask" | "atom";
+  icon: "code" | "sigma" | "flask" | "atom" | "leaf";
   theme: string;
   title: string;
   note: string;
@@ -60,6 +60,18 @@ export const SUBJECTS: SubjectMeta[] = [
     cta: "Start practice",
     glyphClass: "text-indigo-300",
     hoverClass: "hover:border-indigo-300/60",
+  },
+  {
+    id: "biology",
+    href: "/biology",
+    glyph: "🧬",
+    icon: "leaf",
+    theme: "theme-bio",
+    title: "Biology",
+    note: "All 13 CBSE Class XII chapters (2026–27): revision notes, flashcards, adaptive MCQs and challenge questions.",
+    cta: "Start practice",
+    glyphClass: "text-pink-300",
+    hoverClass: "hover:border-pink-300/60",
   },
 ];
 

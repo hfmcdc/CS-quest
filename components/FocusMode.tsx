@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Icon from "@/components/Icon";
 
-/** A chapter screen is /physics/<chapter>... or /chemistry/<chapter>. Picking a chapter starts Focus mode on its own. */
-export const isChapterRoute = (path: string) => /^\/(physics|chemistry)\/[^/]+/.test(path);
+/** A chapter screen is /physics/<chapter>..., /chemistry/<chapter> or /biology/<chapter>. Picking a chapter starts Focus mode on its own. */
+export const isChapterRoute = (path: string) => /^\/(physics|chemistry|biology)\/[^/]+/.test(path);
 
 /** Event the navigation fires so a student on Computer or Maths (no chapter screens) can start Focus mode by hand. */
 export const FOCUS_TOGGLE_EVENT = "qmc-focus-toggle";

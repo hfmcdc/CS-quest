@@ -209,6 +209,7 @@ html[data-theme="halloween"] { --bg: #0b0612 }
 html[data-theme="halloween"] .theme-cs,
 html[data-theme="halloween"] .theme-maths,
 html[data-theme="halloween"] .theme-chem,
+html[data-theme="halloween"] .theme-bio,
 html[data-theme="halloween"] { --ac: 255 138 43 } /* pumpkin orange replaces every subject accent */
 html[data-theme="halloween"] .theme-maths { --ac: 167 139 250 } /* keep a little variety: violet for Maths */
 html[data-theme="halloween"] .theme-chem { --ac: 163 230 53 } /* slime green for Chemistry */
@@ -310,6 +311,15 @@ html[data-theme="halloween"] .splash-spider { display: block; transform-origin: 
 .physics-countdown-number { display: block; color: #fef3c7; font-size: clamp(1.5rem, 7vw, 3rem); line-height: 1; text-shadow: 0 0 20px rgba(250, 204, 21, .22); font-variant-numeric: tabular-nums }
 .physics-temp-update { display: flex; width: 100%; gap: .8rem; border: 1px solid rgba(255,255,255,.07); border-radius: 1rem; padding: .9rem 1rem; background: rgba(255,255,255,.025) }
 .physics-update-dot { flex: none; width: .55rem; height: .55rem; margin-top: .28rem; border-radius: 50%; background: #facc15; box-shadow: 0 0 13px rgba(250,204,21,.7) }
+.bio-eyebrow { color: #f472b6; font: 700 .68rem/1.2 ui-monospace, "Cascadia Code", monospace; letter-spacing: .15em }
+.bio-orbit { display: grid; width: 5rem; height: 5rem; place-items: center; border: 1px solid rgba(244, 114, 182, .35); border-radius: 50%; background: radial-gradient(circle, rgba(244, 114, 182, .16), rgba(244, 114, 182, .02) 70%); box-shadow: 0 0 45px rgba(244, 114, 182, .13), inset 0 0 22px rgba(244, 114, 182, .08); animation: bio-orbit-pulse 3s ease-in-out infinite }
+.bio-orbit span { font-size: 2rem; filter: drop-shadow(0 0 12px rgba(244, 114, 182, .6)) }
+@keyframes bio-orbit-pulse { 50% { transform: scale(1.06); box-shadow: 0 0 60px rgba(244, 114, 182, .2), inset 0 0 26px rgba(244, 114, 182, .12) } }
+.bio-countdown-card { border-color: rgba(244, 114, 182, .2); background: linear-gradient(145deg, rgba(244, 114, 182, .07), rgba(255, 255, 255, .025) 55%); box-shadow: 0 22px 65px -38px rgba(244, 114, 182, .28), inset 0 1px 0 rgba(255,255,255,.05) }
+.bio-countdown-unit { min-width: 0; padding: .8rem .25rem; border: 1px solid rgba(255, 255, 255, .07); border-radius: .9rem; background: rgba(4, 7, 18, .46) }
+.bio-countdown-number { display: block; color: #fce7f3; font-size: clamp(1.5rem, 7vw, 3rem); line-height: 1; text-shadow: 0 0 20px rgba(244, 114, 182, .22); font-variant-numeric: tabular-nums }
+.bio-badge { display: inline-flex; align-items: center; border: 1px solid rgba(244, 114, 182, .4); border-radius: 999px; padding: .15rem .55rem; background: rgba(244, 114, 182, .1); color: #f9a8d4; font: 600 .62rem/1.3 ui-monospace, "Cascadia Code", monospace; letter-spacing: .06em; white-space: nowrap }
+@media (prefers-reduced-motion: reduce) { .bio-orbit { animation: none } }
 @media (max-width: 480px) { .physics-ticker { gap: .35rem } .physics-ticker-label, .physics-ticker-open { padding: 0 .45rem; font-size: .55rem } .physics-marquee-track > span { font-size: .65rem } .physics-modal { padding: 1.25rem } }
 @media (prefers-reduced-motion: reduce) { .physics-marquee-track { animation-duration: 60s } .physics-orbit { animation: none } }
 

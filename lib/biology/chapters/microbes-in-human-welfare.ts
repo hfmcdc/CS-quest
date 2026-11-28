@@ -1,0 +1,107 @@
+import { chapterKit, concepts, mistakes, table } from "../helpers";
+import type { BioChapterContent } from "../types";
+
+const { q, x, ar, c } = chapterKit("microbes-in-human-welfare");
+
+export const content: BioChapterContent = {
+  sections: [
+    concepts("Microbes in food processing", [
+      ["Curd", "Lactic acid bacteria (LAB), such as Lactobacillus, grow in milk, convert lactose to lactic acid and coagulate and digest the milk proteins, forming curd. LAB also improve its nutritive value by adding vitamin B12 and check disease-causing microbes in the stomach."],
+      ["Dough, idli and dosa", "Bacterial fermentation makes the batter rise by releasing CO2. Baker's yeast (Saccharomyces cerevisiae) ferments dough for bread. Toddy is made by fermenting palm sap."],
+      ["Cheese", "Swiss cheese has large holes from CO2 released by the bacterium Propionibacterium sharmanii. Roquefort cheese is ripened by growing specific fungi on it, which gives its flavour."],
+    ]),
+    concepts("Microbes in industrial production", [
+      ["Beverages", "Brewer's yeast, Saccharomyces cerevisiae, ferments malted cereals and fruit juices to give ethanol. Wine and beer are made without distillation; whisky, brandy and rum are distilled."],
+      ["Antibiotics", "Chemicals made by microbes that kill or retard growth of disease-causing microbes. Alexander Fleming noticed (1928) that Penicillium notatum killed Staphylococci. Ernest Chain and Howard Florey developed penicillin as an effective antibiotic, which was used for wounded soldiers in the Second World War."],
+      ["Organic acids and alcohol", "Aspergillus niger: citric acid. Acetobacter aceti: acetic acid. Clostridium butylicum: butyric acid. Lactobacillus: lactic acid. Yeast: ethanol."],
+      ["Enzymes and bioactive molecules", "Lipases are used in detergents; pectinases and proteases clear bottled juices; streptokinase from Streptococcus is a clot buster for heart attack patients; cyclosporin A from the fungus Trichoderma polysporum is an immunosuppressant in organ transplants; statins from the yeast Monascus purpureus lower blood cholesterol by competitively inhibiting the enzyme that makes cholesterol."],
+    ]),
+    concepts("Microbes in sewage treatment", [
+      ["Primary treatment", "Physical removal of particles by filtration and sedimentation. Floating debris is filtered out and grit settles. The solids that settle form primary sludge; the supernatant is the effluent."],
+      ["Secondary (biological) treatment", "The effluent goes into large aeration tanks, constantly agitated and aerated. Aerobic microbes grow into flocs (bacteria with fungal filaments) and consume organic matter, greatly reducing the BOD (biochemical oxygen demand: the oxygen consumed by microbes to oxidise organic matter in a litre of water). BOD is a measure of the organic pollution of water."],
+      ["Activated sludge", "The effluent is passed to a settling tank where flocs sediment as activated sludge. A small part returns to the aeration tank as inoculum; the rest goes to anaerobic sludge digesters, where anaerobic bacteria digest the sludge and release biogas."],
+      ["Release", "The treated effluent is discharged into natural water bodies. The Ganga Action Plan and Yamuna Action Plan aim to save these rivers from pollution."],
+    ]),
+    concepts("Microbes in energy generation: biogas", [
+      ["Methanogens", "Methanobacterium and other anaerobic methanogens produce methane when they grow on cellulosic material. They are also present in the rumen of cattle, where they help in breakdown of cellulose."],
+      ["Biogas plant", "A concrete tank holds a slurry of dung (gobar) with a floating cover that rises as gas collects; the gas goes through a pipe to homes and the spent slurry is a fertiliser. Biogas is mainly methane with CO2. The technology was developed in India by IARI and KVIC."],
+    ]),
+    concepts("Microbes as bio-control agents", [
+      ["Biological control", "Using living organisms to control pests and diseases: ladybird beetles for aphids and dragonflies for mosquitoes."],
+      ["Bacillus thuringiensis (Bt)", "Dried spores are mixed with water and sprayed on plants such as brassicas and fruit trees. Caterpillars eat them and the toxin kills the larvae."],
+      ["Trichoderma", "A free-living fungus in root ecosystems that is an effective biocontrol agent of several plant pathogens."],
+      ["Baculoviruses", "Nucleopolyhedroviruses attack insects and other arthropods. They are species-specific and narrow-spectrum, with no harm to plants, mammals, birds, fish or non-target insects, so they suit integrated pest management (IPM)."],
+    ]),
+    concepts("Microbes as bio-fertilisers", [
+      ["Meaning", "Organisms that enrich the nutrient quality of the soil: bacteria, fungi and cyanobacteria."],
+      ["Rhizobium", "Symbiotic with roots of leguminous plants and fixes atmospheric nitrogen."],
+      ["Free-living nitrogen fixers", "Azospirillum and Azotobacter fix nitrogen in the soil. Cyanobacteria (Anabaena, Nostoc, Oscillatoria) fix nitrogen and add organic matter in paddy fields."],
+      ["Mycorrhiza", "A symbiosis of fungi (for example Glomus) with plant roots. The fungus absorbs phosphorus and passes it to the plant, and gives resistance to root pathogens, tolerance to salinity and drought and better growth."],
+    ]),
+    concepts("Antibiotics: production and judicious use", [
+      ["Production", "Antibiotics such as penicillin are produced by fermentation, growing the microbe in large fermenters under controlled conditions, then extracting and purifying the product."],
+      ["Judicious use", "Antibiotics work only against bacteria, not viruses. Misuse, such as stopping the course early or self-medication, lets resistant bacteria survive and multiply, so antibiotics must be taken only when prescribed and for the full course."],
+    ]),
+    table("Microbe and its product", ["Microbe", "Product or use"], [
+      ["Lactobacillus", "Curd, lactic acid"],
+      ["Saccharomyces cerevisiae", "Bread, ethanol, wine, beer"],
+      ["Propionibacterium sharmanii", "Swiss cheese (holes)"],
+      ["Penicillium notatum", "Penicillin"],
+      ["Aspergillus niger", "Citric acid"],
+      ["Acetobacter aceti", "Acetic acid"],
+      ["Clostridium butylicum", "Butyric acid"],
+      ["Streptococcus", "Streptokinase"],
+      ["Trichoderma polysporum", "Cyclosporin A"],
+      ["Monascus purpureus", "Statins"],
+    ]),
+    mistakes("Common mistakes", [
+      "Confusing streptokinase (clot buster) with cyclosporin A (immunosuppressant) and statins (cholesterol).",
+      "Saying BOD is oxygen produced. It is oxygen consumed; a high BOD means more organic pollution.",
+      "Thinking Bt is a virus. Bacillus thuringiensis is a bacterium; baculoviruses are the viruses.",
+      "Writing that primary treatment uses microbes. It is physical; the biological step is secondary treatment.",
+    ]),
+  ],
+  cards: [
+    c("Food and industry", "How does curd form?", "Lactic acid bacteria convert milk sugar to lactic acid, which coagulates milk proteins."),
+    c("Food and industry", "Why does Swiss cheese have large holes?", "CO2 released by Propionibacterium sharmanii."),
+    c("Food and industry", "Which microbe produces penicillin and who discovered it?", "Penicillium notatum; discovered by Alexander Fleming, developed by Chain and Florey."),
+    c("Food and industry", "Microbes for citric, acetic, butyric and lactic acids.", "Aspergillus niger, Acetobacter aceti, Clostridium butylicum, Lactobacillus."),
+    c("Food and industry", "Uses of streptokinase, cyclosporin A and statins.", "Clot buster; immunosuppressant in transplants; lowers blood cholesterol."),
+    c("Sewage", "What is BOD?", "Biochemical oxygen demand: oxygen consumed by microbes to oxidise the organic matter in one litre of water."),
+    c("Sewage", "Primary vs secondary sewage treatment.", "Primary: physical filtration and sedimentation. Secondary: biological, in aeration tanks with microbial flocs."),
+    c("Sewage", "What is activated sludge?", "Sediment of microbial flocs; part is returned as inoculum and the rest goes to anaerobic digesters."),
+    c("Sewage", "Name two river action plans.", "Ganga Action Plan and Yamuna Action Plan."),
+    c("Biogas and bio-control", "Which microbes produce biogas?", "Methanogens such as Methanobacterium, working anaerobically on dung and sludge."),
+    c("Biogas and bio-control", "How does Bt control pests?", "Spores are eaten by caterpillars and the toxin kills the larvae."),
+    c("Biogas and bio-control", "Why are baculoviruses good for IPM?", "They are species-specific and narrow spectrum, without harm to non-target organisms."),
+    c("Bio-fertilisers", "Rhizobium: role?", "Nitrogen fixation in symbiosis with roots of leguminous plants."),
+    c("Bio-fertilisers", "Name free-living nitrogen fixers.", "Azospirillum, Azotobacter and cyanobacteria such as Anabaena and Nostoc."),
+    c("Bio-fertilisers", "What do mycorrhizae do for plants?", "Fungus such as Glomus absorbs phosphorus and gives disease, salinity and drought resistance."),
+    c("Antibiotics", "Why must antibiotics be used judiciously?", "Misuse selects for resistant bacteria; they are useless against viruses."),
+  ],
+  questions: [
+    q("Food and industry", 1, "Curd is formed by the action of", ["Lactic acid bacteria", "Yeast", "Cyanobacteria", "Methanogens"], 0, "LAB convert lactose to lactic acid, coagulating milk.", "The Lactobacillus."),
+    q("Food and industry", 1, "The large holes in Swiss cheese are caused by", ["Propionibacterium sharmanii", "Lactobacillus", "Penicillium", "Rhizobium"], 0, "The bacterium releases CO2 as it grows.", "A gas."),
+    q("Food and industry", 1, "Bread dough rises due to", ["Saccharomyces cerevisiae", "Aspergillus niger", "Clostridium", "Acetobacter"], 0, "Baker's yeast releases CO2.", "Brewer's and baker's."),
+    q("Food and industry", 1, "Penicillin was discovered by", ["Ernest Chain", "Alexander Fleming", "Louis Pasteur", "Howard Florey"], 1, "Fleming noticed Penicillium notatum killing Staphylococci.", "In 1928."),
+    q("Food and industry", 2, "Citric acid is commercially produced using", ["Aspergillus niger", "Acetobacter aceti", "Clostridium butylicum", "Lactobacillus"], 0, "A. niger is the source of citric acid.", "A fungus."),
+    q("Food and industry", 2, "The blood-cholesterol lowering agent statins is obtained from", ["Monascus purpureus", "Trichoderma polysporum", "Streptococcus", "Penicillium"], 0, "Monascus purpureus, a yeast, produces statins.", "Red yeast."),
+    q("Food and industry", 2, "Cyclosporin A is used as", ["A clot buster", "An immunosuppressant in organ transplants", "A cholesterol-lowering drug", "An antibiotic"], 1, "It is produced by the fungus Trichoderma polysporum.", "Preventing rejection."),
+    q("Sewage", 2, "Which sewage treatment step involves flocs in aeration tanks?", ["Primary treatment", "Secondary treatment", "Sludge sedimentation only", "Chlorination"], 1, "Aerobic microbes form flocs and consume organic matter.", "The biological step."),
+    q("Sewage", 2, "A high BOD of water indicates", ["Clean water", "Higher organic pollution", "More oxygen present", "Presence of fish only"], 1, "More organic matter means more oxygen is demanded by microbes.", "Oxygen is consumed."),
+    q("Biogas and bio-control", 2, "Which organisms are responsible for biogas production?", ["Methanogens", "Nitrifying bacteria", "Cyanobacteria", "Yeast"], 0, "They produce methane under anaerobic conditions.", "Methane."),
+    q("Biogas and bio-control", 2, "Bacillus thuringiensis is used as a", ["Bio-fertiliser", "Bio-control agent against caterpillars", "Source of penicillin", "Cheese starter"], 1, "Its spores release a toxin in the gut of larvae.", "Pests."),
+    q("Biogas and bio-control", 2, "Nucleopolyhedroviruses belong to", ["Bacteria", "Baculoviruses", "Fungi", "Cyanobacteria"], 1, "They are baculoviruses used against insects.", "Insect viruses."),
+    q("Bio-fertilisers", 2, "Rhizobium is associated with", ["Cereal roots", "Leguminous roots", "Leaves", "Mushrooms"], 1, "Symbiotic nitrogen fixation takes place in legume root nodules.", "Pea family."),
+    q("Bio-fertilisers", 3, "Glomus forms a symbiotic association with plant roots and helps in absorbing", ["Nitrogen", "Phosphorus", "Potassium", "Iron only"], 1, "It is a mycorrhizal fungus that supplies phosphorus.", "Mycorrhiza."),
+    q("Antibiotics", 3, "Antibiotic misuse is harmful mainly because it", ["Increases vitamin levels", "Selects for resistant bacteria", "Cures viral infections", "Kills useful viruses"], 1, "Incomplete or unnecessary use lets resistant strains survive and multiply.", "Evolution in bacteria."),
+  ],
+  challenge: [
+    ar("Food and industry", "Curd is more nutritious than milk.", "Lactic acid bacteria in curd increase the amount of vitamin B12.", 0, "LAB improve nutritive quality by adding vitamin B12.", "What do LAB add?"),
+    ar("Food and industry", "Streptokinase is called a clot buster.", "It is produced by the fungus Trichoderma polysporum.", 2, "Streptokinase is from Streptococcus bacteria; the fungus makes cyclosporin A. So A is true but R is false.", "Which microbe makes streptokinase?"),
+    ar("Biogas and bio-control", "Baculoviruses are suitable for integrated pest management.", "They are species-specific and do not harm non-target organisms.", 0, "Narrow-spectrum action avoids damage to beneficial organisms.", "What does specificity prevent?"),
+    x("Sewage", 2, "In sewage treatment, the correct sequence is", ["Primary, secondary, discharge of treated effluent", "Secondary, primary, discharge", "Sludge digestion, primary, secondary", "Aeration, filtration, sedimentation only"], 0, "Physical treatment comes first, then biological treatment, then release.", "Physical before biological."),
+    x("Bio-fertilisers", 2, "A farmer wants to improve nitrogen in a paddy field with a microbe that is also a photosynthetic organism. He should use", ["Rhizobium", "Cyanobacteria such as Anabaena", "Glomus", "Methanogens"], 1, "Cyanobacteria are autotrophic nitrogen fixers.", "They photosynthesise."),
+    x("Food and industry", 3, "Which pairing of microbe and product is correct?", ["Acetobacter aceti and butyric acid", "Aspergillus niger and citric acid", "Clostridium butylicum and acetic acid", "Lactobacillus and ethanol"], 1, "Acetobacter makes acetic acid, Clostridium butylicum butyric acid, Lactobacillus lactic acid.", "Match carefully."),
+  ],
+};

@@ -1,0 +1,103 @@
+import { chapterKit, concepts, mistakes, table } from "../helpers";
+import type { BioChapterContent } from "../types";
+
+const { q, x, ar, c } = chapterKit("human-reproduction");
+
+export const content: BioChapterContent = {
+  sections: [
+    concepts("Male reproductive system and the testis", [
+      ["Testes", "A pair of primary sex organs in the scrotum, which keeps them 2 to 2.5 °C below body temperature, the temperature needed for spermatogenesis."],
+      ["Testis anatomy", "Each testis has about 250 testicular lobules. Each lobule holds one to three seminiferous tubules, lined by male germ cells (spermatogonia) and Sertoli cells. The spaces between tubules hold interstitial (Leydig) cells that secrete androgens."],
+      ["Ducts", "Rete testis, vasa efferentia, epididymis, vas deferens, ejaculatory duct and urethra, which opens at the tip of the penis."],
+      ["Accessory glands", "Seminal vesicles, prostate and bulbourethral glands. Their secretions form the seminal plasma, rich in fructose, calcium and enzymes, which nourishes and helps the sperms move."],
+    ]),
+    concepts("Female reproductive system and the ovary", [
+      ["Ovaries", "The primary female sex organs. They produce the ovum and steroid hormones. The stroma has an outer cortex, where follicles at different stages of growth lie, and an inner medulla."],
+      ["Oviduct", "Infundibulum (with finger-like fimbriae that collect the ovum), ampulla and isthmus, which joins the uterus."],
+      ["Uterus", "Pear-shaped, with three layers: perimetrium (outer), myometrium (thick smooth muscle) and endometrium (inner glandular lining, which undergoes cyclic changes). It opens into the vagina through the cervix. Cervical canal and vagina form the birth canal."],
+      ["Mammary glands", "Each breast has 15 to 20 lobes with alveoli that secrete milk. Alveoli open into mammary tubules, which join to form a mammary duct; ducts join into a mammary ampulla connected to the lactiferous duct."],
+    ]),
+    concepts("Gametogenesis", [
+      ["Spermatogenesis", "Spermatogonia (2n) multiply by mitosis. Some become primary spermatocytes, which undergo meiosis I to form two secondary spermatocytes (n), and meiosis II to form four spermatids. Spermiogenesis turns spermatids into sperms; spermiation releases them into the lumen of the seminiferous tubule."],
+      ["Hormones in males", "GnRH from the hypothalamus acts on the anterior pituitary to secrete LH and FSH. LH acts on Leydig cells, which secrete androgens; androgens stimulate spermatogenesis. FSH acts on Sertoli cells, which help spermiogenesis."],
+      ["Sperm structure", "Head (nucleus capped by the acrosome, which holds hydrolytic enzymes), neck, middle piece (mitochondria for energy) and tail."],
+      ["Oogenesis", "Begins in the embryo: oogonia form primary oocytes, which start meiosis I and stop at prophase I inside follicles. Each ovary holds about 60,000 to 80,000 primary oocytes at puberty. At ovulation the secondary oocyte (arrested at metaphase II) is released along with the first polar body."],
+      ["Completion", "Meiosis II is completed only if a sperm enters the secondary oocyte, producing an ovum and the second polar body."],
+    ]),
+    concepts("Menstrual cycle", [
+      ["Duration and landmarks", "About 28 to 29 days. First menstruation at puberty is menarche; cycles stop at menopause, around 50 years. No cycles occur during pregnancy."],
+      ["Menstrual phase", "Days 1 to 5. Endometrium breaks down and is shed with blood when the corpus luteum degenerates without fertilisation."],
+      ["Follicular phase", "Primary follicles grow into Graafian follicles, the endometrium regenerates, and FSH and LH rise and stimulate oestrogen secretion."],
+      ["Ovulatory phase", "A mid-cycle surge of LH and FSH (LH surge) at about day 14 makes the Graafian follicle rupture and release the secondary oocyte."],
+      ["Luteal phase", "The ruptured follicle becomes the corpus luteum, which secretes large amounts of progesterone. This maintains the endometrium for implantation."],
+    ]),
+    concepts("Fertilisation, embryo development to blastocyst and implantation", [
+      ["Fertilisation", "Takes place in the ampullary-isthmic junction of the oviduct. The sperm's acrosomal enzymes help it penetrate the zona pellucida. Entry of one sperm changes the zona pellucida so no other sperm can enter. The sperm and ovum nuclei fuse to form a diploid zygote."],
+      ["Cleavage", "Mitotic divisions of the zygote as it moves down the isthmus to the uterus give 2, 4, 8 and 16 blastomeres. The embryo with 8 to 16 blastomeres is the morula."],
+      ["Blastocyst", "The morula keeps dividing and becomes a blastocyst, with an outer layer of trophoblast and an inner cell mass, which later forms the embryo."],
+      ["Implantation", "The trophoblast attaches to the endometrium and the blastocyst becomes embedded in it. This leads to pregnancy."],
+    ]),
+    concepts("Pregnancy, placenta, parturition and lactation (elementary)", [
+      ["Placenta", "Chorionic villi from the trophoblast interlock with uterine tissue to form the placenta, joined to the embryo by the umbilical cord. It supplies oxygen and nutrients and removes carbon dioxide and wastes. It is also an endocrine tissue that secretes hCG, hPL, oestrogens, progestogens and relaxin."],
+      ["Embryonic development", "The inner cell mass forms ectoderm, mesoderm and endoderm. The heart forms in about a month, limbs and digits by the end of the second month, and most organ systems by 12 weeks. Gestation lasts about nine months."],
+      ["Parturition", "Signals from the fully developed foetus and the placenta cause mild uterine contractions (the foetal ejection reflex), which trigger release of oxytocin from the maternal pituitary. Oxytocin strengthens uterine contractions, a positive feedback that expels the baby."],
+      ["Lactation", "Mammary glands secrete milk after childbirth. The milk of the first few days is colostrum, rich in antibodies that give the newborn resistance."],
+    ]),
+    table("Spermatogenesis and oogenesis compared", ["Feature", "Spermatogenesis", "Oogenesis"], [
+      ["Starts", "At puberty", "In the embryo"],
+      ["Place", "Seminiferous tubules of the testis", "Ovary"],
+      ["Products from one primary cell", "4 functional sperms", "1 ovum and polar bodies"],
+      ["Meiosis stops", "Does not stop", "Prophase I until puberty; metaphase II until sperm entry"],
+      ["Hormone control", "LH on Leydig cells, FSH on Sertoli cells", "FSH and LH"],
+    ]),
+    mistakes("Common mistakes", [
+      "Saying the ovum is released at ovulation. A secondary oocyte (arrested at metaphase II) is released.",
+      "Mixing up the cells: Leydig cells (between tubules) make androgens; Sertoli cells (inside tubules) nourish germ cells.",
+      "Counting 4 ova from one primary oocyte. One ovum and polar bodies result.",
+      "Forgetting that the corpus luteum, not the Graafian follicle, secretes the large amount of progesterone.",
+    ]),
+  ],
+  cards: [
+    c("Male system", "Why are the testes in the scrotum?", "Spermatogenesis needs a temperature 2 to 2.5 °C lower than normal body temperature."),
+    c("Male system", "Leydig cells vs Sertoli cells?", "Leydig (interstitial) cells secrete androgens. Sertoli cells in the seminiferous tubules nourish germ cells and help spermiogenesis."),
+    c("Male system", "Parts of a sperm and their jobs.", "Head (nucleus + acrosome with enzymes), neck, middle piece (mitochondria for energy), tail (movement)."),
+    c("Male system", "Name the male accessory glands.", "Seminal vesicles, prostate and bulbourethral glands."),
+    c("Female system", "Parts of the oviduct in order from ovary to uterus.", "Infundibulum (with fimbriae), ampulla, isthmus."),
+    c("Female system", "Layers of the uterine wall.", "Perimetrium (outer), myometrium (middle muscle), endometrium (inner lining, cyclic changes)."),
+    c("Gametogenesis", "Which hormone acts on Leydig cells and which on Sertoli cells?", "LH acts on Leydig cells (androgens). FSH acts on Sertoli cells (helps spermiogenesis)."),
+    c("Gametogenesis", "At what stage is a primary oocyte arrested?", "Prophase I of meiosis I, from the embryonic stage until puberty."),
+    c("Gametogenesis", "What is released at ovulation?", "A secondary oocyte, arrested at metaphase II, with the first polar body."),
+    c("Menstrual cycle", "What causes ovulation?", "A sharp mid-cycle surge of LH (with FSH) at about day 14."),
+    c("Menstrual cycle", "Why does menstruation occur?", "The corpus luteum degenerates without fertilisation, progesterone falls and the endometrium breaks down."),
+    c("Menstrual cycle", "Which structure secretes progesterone after ovulation?", "The corpus luteum, formed from the ruptured Graafian follicle."),
+    c("Embryo and pregnancy", "Where does fertilisation occur?", "In the ampullary-isthmic junction of the oviduct."),
+    c("Embryo and pregnancy", "Morula vs blastocyst.", "Morula: solid embryo of 8 to 16 blastomeres. Blastocyst: has outer trophoblast and an inner cell mass."),
+    c("Embryo and pregnancy", "Hormones made by the placenta.", "hCG, hPL, oestrogens, progestogens and relaxin (hCG, hPL and relaxin only in pregnancy)."),
+    c("Embryo and pregnancy", "What is colostrum?", "The first milk of the first few days of lactation, rich in antibodies."),
+  ],
+  questions: [
+    q("Male system", 1, "Cells in the interstitial spaces of the testis that secrete androgens are", ["Sertoli cells", "Leydig cells", "Spermatogonia", "Primary spermatocytes"], 1, "Leydig cells (interstitial cells) synthesise and secrete androgens when stimulated by LH.", "They lie outside the seminiferous tubules."),
+    q("Male system", 1, "Cells in the seminiferous tubules that provide nutrition to germ cells are", ["Leydig cells", "Sertoli cells", "Theca cells", "Granulosa cells"], 1, "Sertoli cells nourish the developing germ cells and respond to FSH.", "They lie inside the tubule walls."),
+    q("Male system", 1, "The scrotum maintains testes at a temperature that is", ["Equal to body temperature", "2 to 2.5 °C higher than body temperature", "2 to 2.5 °C lower than body temperature", "Fluctuating by 10 °C"], 2, "Spermatogenesis needs a slightly lower temperature than the body core.", "Think why the testes sit outside the abdomen."),
+    q("Gametogenesis", 1, "The enzyme-containing cap of a sperm head is the", ["Acrosome", "Middle piece", "Neck", "Flagellum"], 0, "The acrosome holds hydrolytic enzymes that help the sperm penetrate the egg coverings.", "Its enzymes dissolve the coverings."),
+    q("Gametogenesis", 2, "At ovulation, the cell released from the Graafian follicle is a", ["Primary oocyte", "Secondary oocyte", "Ovum", "Oogonium"], 1, "It is a secondary oocyte, arrested at metaphase II. Meiosis II finishes only after sperm entry.", "Meiosis II is not yet complete."),
+    q("Gametogenesis", 2, "Approximately how many primary oocytes does each ovary have at puberty?", ["2 to 4 million", "60,000 to 80,000", "400", "1 to 2 lakh crore"], 1, "Millions are present at birth, but only 60,000 to 80,000 remain at puberty.", "Most degenerate before puberty."),
+    q("Menstrual cycle", 2, "Ovulation is induced by", ["A surge of progesterone", "A surge of LH", "A fall in oestrogen", "A rise in relaxin"], 1, "The mid-cycle LH surge causes the Graafian follicle to rupture.", "The mid-cycle hormonal spike."),
+    q("Menstrual cycle", 2, "The corpus luteum secretes mainly", ["FSH", "LH", "Progesterone", "hCG"], 2, "Progesterone from the corpus luteum maintains the endometrium in the luteal phase.", "It maintains the uterine lining."),
+    q("Embryo and pregnancy", 2, "Fertilisation in humans normally occurs in the", ["Uterus", "Ampullary-isthmic junction of the oviduct", "Vagina", "Cervix"], 1, "The sperm and the ovum meet at the ampullary-isthmic junction.", "A part of the fallopian tube."),
+    q("Embryo and pregnancy", 2, "A morula contains", ["2 to 4 blastomeres", "8 to 16 blastomeres", "Over 1000 blastomeres", "A single cell"], 1, "Cleavage gives 2, 4, 8 and 16 blastomeres; the embryo with 8 to 16 is the morula.", "A solid ball of cells."),
+    q("Embryo and pregnancy", 2, "The layer of the blastocyst that attaches to the endometrium is the", ["Inner cell mass", "Trophoblast", "Zona pellucida", "Corona radiata"], 1, "Trophoblast cells attach to the endometrium in implantation and later form chorionic villi.", "The outer layer."),
+    q("Embryo and pregnancy", 2, "Which hormones are produced by the placenta only during pregnancy?", ["FSH, LH, oestrogen", "hCG, hPL, relaxin", "Testosterone, inhibin, oxytocin", "Insulin, glucagon, thyroxine"], 1, "hCG, hPL and relaxin are made only during pregnancy.", "Think pregnancy-specific hormones."),
+    q("Embryo and pregnancy", 2, "The hormone that causes strong uterine contractions during childbirth is", ["Prolactin", "Oxytocin", "Progesterone", "Relaxin only"], 1, "Oxytocin, released from the maternal pituitary, strengthens contractions in a positive feedback loop.", "Released by the posterior pituitary."),
+    q("Gametogenesis", 3, "How many sperms and ova result from 100 primary spermatocytes and 100 primary oocytes respectively?", ["400 sperms, 100 ova", "100 sperms, 400 ova", "200 sperms, 200 ova", "400 sperms, 400 ova"], 0, "Each primary spermatocyte gives 4 sperms; each primary oocyte gives one ovum.", "Count products from each meiosis."),
+    q("Embryo and pregnancy", 3, "Colostrum is important for the newborn because it", ["Is rich in fat only", "Contains antibodies that give resistance to infections", "Replaces the placenta", "Contains hCG"], 1, "Colostrum, the first milk, is rich in antibodies.", "Immunity for the baby."),
+  ],
+  challenge: [
+    ar("Male system", "The testes are located outside the abdominal cavity in humans.", "Spermatogenesis requires a temperature lower than normal body temperature.", 0, "The scrotum keeps the testes 2 to 2.5 °C cooler, which is needed for sperm production.", "Why not inside the abdomen?"),
+    ar("Menstrual cycle", "Menstruation does not occur during pregnancy.", "The corpus luteum and the placenta keep secreting progesterone, so the endometrium is maintained.", 0, "Progesterone prevents breakdown of the uterine lining, so menstruation stops.", "What keeps the endometrium intact?"),
+    ar("Gametogenesis", "The ovum is formed only after a sperm enters the secondary oocyte.", "Meiosis II of the secondary oocyte is completed only after sperm entry.", 0, "The secondary oocyte stays arrested at metaphase II until fertilisation triggers completion.", "When does the second meiotic division finish?"),
+    x("Menstrual cycle", 2, "A blood test on about day 14 of a regular cycle shows a very high LH level. What is expected to follow soon?", ["Menstruation", "Ovulation", "Implantation", "Parturition"], 1, "A mid-cycle LH surge induces rupture of the Graafian follicle and ovulation.", "Mid-cycle hormonal surge."),
+    x("Gametogenesis", 2, "Which statement about hormonal control of spermatogenesis is correct?", ["LH acts on Sertoli cells and FSH on Leydig cells", "LH acts on Leydig cells and FSH on Sertoli cells", "Both act only on Leydig cells", "GnRH acts directly on the testis"], 1, "LH stimulates androgen secretion from Leydig cells; FSH acts on Sertoli cells and helps spermiogenesis.", "Match each hormone to its target cell."),
+    x("Embryo and pregnancy", 3, "Identify the missing stages in: zygote, ___, morula, ___, implantation.", ["Gastrula, blastocyst", "Cleavage, blastocyst", "Blastocyst, cleavage", "Cleavage, gastrula"], 1, "The zygote undergoes cleavage to form the morula; the morula becomes the blastocyst, which implants.", "Zygote divides, then hollows."),
+  ],
+};

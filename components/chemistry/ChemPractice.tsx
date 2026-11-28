@@ -7,6 +7,7 @@ import Icon from "@/components/Icon";
 import { celebrate, playSound } from "@/lib/fx";
 import { DifficultyMeter } from "@/components/ui";
 import { markDone } from "@/lib/progressClient";
+import type { StudySubject } from "@/lib/access";
 
 const LEVELS = ["Easy", "Medium", "Hard"];
 
@@ -38,8 +39,8 @@ function pick(bank: ChemQuestion[], diff: number, seen: string[]) {
   return { q, seen: fresh.length ? [...seen, q.id] : [q.id], restarted: !fresh.length && seen.length > 0 };
 }
 
-export default function ChemPractice({ chapterKey, bank, title, challenge = false, predict = false }: { chapterKey: string; bank: ChemQuestion[]; title: string; challenge?: boolean; predict?: boolean }) {
-  const navKey = `chem:${predict ? "predict" : challenge ? "challenge" : "practice"}:${chapterKey}`;
+export default function ChemPractice({ chapterKey, bank, title, challenge = false, predict = false, subject = "chemistry" }: { chapterKey: string; bank: ChemQuestion[]; title: string; challenge?: boolean; predict?: boolean; subject?: StudySubject }) {
+  const navKey = `${subject === "chemistry" ? "chem" : subject}:${predict ? "predict" : challenge ? "challenge" : "practice"}:${chapterKey}`;
   // Resume exactly where the student left off if they navigated away and came back.
   const [s, setS] = useState<PState>(() => readNav<PState>(navKey, INITIAL));
   const ref = useRef(s);
@@ -71,7 +72,7 @@ export default function ChemPractice({ chapterKey, bank, title, challenge = fals
       const m = move(1);
       upd({ correct: true, phase: "done", diff: m.nd, change: m.msg });
       celebrate();
-      markDone("chemistry", "q", q.id);
+      markDone(subject, "q", q.id);
     } else if (phase === "ask") {
       upd({ phase: "retry", hint: true });
       playSound("wrong");
