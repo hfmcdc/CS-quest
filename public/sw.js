@@ -49,3 +49,28 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.startsWith("/_next/static/")) return e.respondWith(cacheFirst(req));
   if (/\.(?:woff2?|png|jpe?g|svg|ico|webp|avif)$/i.test(url.pathname)) return e.respondWith(staleWhileRevalidate(req));
 });
+
+/* ---- Study reminders (Web Push). The server sends the text; nothing here runs on a timer. ---- */
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { /* ignore malformed payloads */ }
+  const title = typeof d.title === "string" && d.title ? d.title.slice(0, 80) : "Quest MC";
+  const body = typeof d.body === "string" ? d.body.slice(0, 200) : "";
+  e.waitUntil(self.registration.showNotification(title, {
+    body,
+    tag: typeof d.tag === "string" ? d.tag : "qmc-reminder",   // same tag = replaces, never stacks
+    icon: "/icon-192.png",
+    badge: "/icon-192.png",
+    data: { url: typeof d.url === "string" && d.url.startsWith("/") ? d.url : "/" },
+    silent: false,
+  }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || "/", self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    for (const c of list) { if (c.url.startsWith(self.location.origin) && "focus" in c) return c.focus(); }
+    return self.clients.openWindow(target);
+  }));
+});

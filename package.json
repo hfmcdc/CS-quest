@@ -9,19 +9,22 @@
     "typecheck": "tsc --noEmit",
     "verify:maths": "npx --yes tsx scripts/verify-maths.ts && npx --yes tsx scripts/verify-maths-chapters.ts",
     "verify:physics": "npx --yes tsx scripts/verify-physics.ts",
-    "verify:chemistry": "npx --yes tsx scripts/verify-chemistry.ts"
+    "verify:chemistry": "npx --yes tsx scripts/verify-chemistry.ts",
+    "vapid": "npx --yes web-push generate-vapid-keys"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.45.4",
     "next": "14.2.15",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "@types/node": "20.14.12",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",
+    "@types/web-push": "^3.6.3",
     "autoprefixer": "10.4.20",
     "postcss": "8.4.47",
     "tailwindcss": "3.4.13",

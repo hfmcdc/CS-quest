@@ -12,7 +12,7 @@ import { resolveAccess, withCookies } from "@/lib/supabase/middleware";
  *   admin                -> everything
  */
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|sw.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)"],
 };
 
 const json = (body: object, status: number) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -25,6 +25,9 @@ export async function middleware(request: NextRequest) {
   if (!supabaseConfigured()) {
     return new NextResponse("CS Quest: Supabase environment variables are missing. See SETUP.md.", { status: 503 });
   }
+
+  // The reminder scheduler (Supabase pg_cron) has no login. The route itself rejects anything without the CRON_SECRET.
+  if (pathname.startsWith("/api/cron/")) return NextResponse.next();
 
   const { info, failed, getResponse } = await resolveAccess(request);
   const pass = () => getResponse();

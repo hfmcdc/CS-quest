@@ -13,6 +13,34 @@ interface UserRow {
   currentStreak: number; longestStreak: number;
 }
 
+function ExamDateCard() {
+  const [date, setDate] = useState("");
+  const [saved, setSaved] = useState<string | null | undefined>(undefined);
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    fetch("/api/admin/settings", { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => { setSaved(j.examDate); setDate(j.examDate ?? ""); }).catch(() => setMsg("Could not load the exam date."));
+  }, []);
+  const put = async (examDate: string | null) => {
+    setMsg("");
+    const r = await fetch("/api/admin/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ examDate }) });
+    if (!r.ok) { setMsg("Could not save. Enter a valid date."); return; }
+    setSaved(examDate); setDate(examDate ?? ""); setMsg(examDate ? "Saved. Morning reminders now show the countdown." : "Cleared. Morning reminders will skip the countdown.");
+  };
+  return (
+    <section className="card mb-6 p-6" aria-labelledby="exam-title">
+      <h2 id="exam-title" className="text-lg font-semibold text-white">CBSE Class 12 Board Exam date</h2>
+      <p className="mt-1 text-sm text-slate-400">Used for the countdown in the 8:00 AM reminder. Enter the first exam date only once CBSE has confirmed it. Leave it empty and the countdown is left out.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Exam date" className="rounded-lg border border-white/15 bg-transparent px-3 py-2 text-white" />
+        <button type="button" className="btn-primary" disabled={!date || date === saved} onClick={() => put(date)}>Save</button>
+        {saved && <button type="button" className="btn-ghost" onClick={() => put(null)}>Clear</button>}
+      </div>
+      {saved === null && <p className="mt-2 text-xs text-amber-300">No date set. The countdown is hidden for students.</p>}
+      {msg && <p role="status" className="mt-2 text-sm text-slate-300">{msg}</p>}
+    </section>
+  );
+}
+
 export default function AdminDashboard() {
   const [users, setUsers] = useState<UserRow[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -41,6 +69,8 @@ export default function AdminDashboard() {
     <main className="page-enter mx-auto max-w-6xl px-5 py-10 sm:py-14">
       <PageHeader title="Admin" icon={<Icon name="compass" size={24} />}>See how everyone is studying, and block or restore access.</PageHeader>
       {error && <p role="alert" className="card mb-4 p-4 text-rose-300">{error}</p>}
+
+      <ExamDateCard />
 
       <section className="card p-6" aria-labelledby="users-title">
         <div className="mb-4 flex items-center justify-between gap-3">

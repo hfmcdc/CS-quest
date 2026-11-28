@@ -1,0 +1,73 @@
+"use client";
+
+/** Browser-side push helpers. Nothing here runs until the student taps a button; the permission prompt is never shown automatically. */
+export const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
+
+export type PushSupport = "ok" | "unsupported" | "not-configured" | "ios-needs-install";
+
+export function deviceTimezone(): string {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata"; } catch { return "Asia/Kolkata"; }
+}
+
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () => window.matchMedia?.("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
+
+export function pushSupport(): PushSupport {
+  if (typeof window === "undefined") return "unsupported";
+  if (!VAPID_PUBLIC_KEY) return "not-configured";
+  const capable = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  if (!capable) return isIOS() && !isStandalone() ? "ios-needs-install" : "unsupported";
+  return "ok";
+}
+
+function keyBytes(b64: string): Uint8Array {
+  const pad = "=".repeat((4 - (b64.length % 4)) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+}
+
+async function registration() {
+  await navigator.serviceWorker.register("/sw.js");
+  return navigator.serviceWorker.ready;
+}
+
+export async function currentSubscription(): Promise<PushSubscription | null> {
+  if (pushSupport() !== "ok") return null;
+  try { return await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription() ?? null; } catch { return null; }
+}
+
+async function send(sub: PushSubscription) {
+  const j = sub.toJSON();
+  const r = await fetch("/api/reminders/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: j.endpoint, keys: j.keys }) });
+  if (!r.ok) throw new Error("save-failed");
+}
+
+export type EnableResult = "enabled" | "denied" | "dismissed" | "unsupported" | "error";
+
+/** Asks permission (must be called from a tap), subscribes, and saves the subscription on the server. */
+export async function enablePush(): Promise<EnableResult> {
+  if (pushSupport() !== "ok") return "unsupported";
+  try {
+    const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+    if (perm === "denied") return "denied";
+    if (perm !== "granted") return "dismissed";
+    const reg = await registration();
+    const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC_KEY) as BufferSource }));
+    await send(sub);
+    return "enabled";
+  } catch { return "error"; }
+}
+
+export async function disablePush(): Promise<void> {
+  const sub = await currentSubscription();
+  if (!sub) return;
+  try { await fetch("/api/reminders/subscribe", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }); } catch { /* server cleans dead endpoints itself */ }
+  try { await sub.unsubscribe(); } catch { /* ignore */ }
+}
+
+/** Re-saves an existing subscription (browsers can rotate them). Silent: never prompts. */
+export async function resyncPush(): Promise<void> {
+  if (pushSupport() !== "ok" || Notification.permission !== "granted") return;
+  const sub = await currentSubscription();
+  if (sub) { try { await send(sub); } catch { /* try again next visit */ } }
+}

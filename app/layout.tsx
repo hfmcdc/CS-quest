@@ -6,12 +6,15 @@ import AppPrefetcher from "@/components/AppPrefetcher";
 import AppNav from "@/components/AppNav";
 import ActivityTracker from "@/components/ActivityTracker";
 import FocusMode from "@/components/FocusMode";
+import ReminderManager from "@/components/ReminderManager";
 import { HALLOWEEN_ENABLED, HALLOWEEN_END_AT } from "@/lib/seasonal";
 import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: "Quest MC | CBSE Class XII Practice",
   description: "Choose Computer Science, Maths, Chemistry or Physics practice for CBSE Class XII.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Quest MC", statusBarStyle: "black-translucent" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: THEME_COLOR.light }, { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark }] };
 
@@ -40,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FocusMode />
         <AppPrefetcher />
         <ActivityTracker />
+        <ReminderManager />
       </body>
     </html>
   );

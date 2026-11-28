@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon, { type IconName } from "@/components/Icon";
 import { PageHeader } from "@/components/ui";
+import ReminderSettings from "@/components/settings/ReminderSettings";
 import MusicToggle from "@/components/MusicToggle";
 import SoundToggle from "@/components/SoundToggle";
 import { createClient } from "@/lib/supabase/client";
@@ -116,6 +117,8 @@ export default function SettingsPage() {
           <Volume label="Effects volume" read={soundVolume} write={setSoundVolume} onDone={() => playSound("tap")} />
         </div>
       </section>
+
+      <ReminderSettings />
 
       <section className="card mb-5 p-5 sm:p-6" aria-labelledby="account-h">
         <h2 id="account-h" className="text-lg font-semibold text-white">Account</h2>
