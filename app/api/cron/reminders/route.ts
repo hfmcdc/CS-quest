@@ -2,6 +2,7 @@ import { timingSafeEqual } from "crypto";
 import webpush from "web-push";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { dispatchDueBroadcasts } from "@/lib/broadcastSend";
 import { buildReminder, type ReminderKind, type ReminderVariant } from "@/lib/reminders";
 
 export const dynamic = "force-dynamic";
@@ -76,10 +77,13 @@ async function run(req: Request) {
 
   for (let i = 0; i < due.length; i += 10) await Promise.all(due.slice(i, i + 10).map((d) => handle(d).catch(() => { stats.failed++; })));
 
+  // Announcements whose scheduled time has arrived.
+  const broadcast = await dispatchDueBroadcasts(db).catch(() => null);
+
   // Roughly once a day, drop month-old history.
   if (new Date().getUTCHours() === 3 && new Date().getUTCMinutes() < 15) await db.rpc("prune_reminder_data");
 
-  return json({ ok: true, ...stats });
+  return json({ ok: true, ...stats, broadcast });
 }
 
 export const GET = run;

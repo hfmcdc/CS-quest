@@ -61,9 +61,9 @@ Tunable numbers: `IDLE_MS`, `FLUSH_MS`, `MIN_DAY_SECONDS` in `lib/access.ts`; th
 - Blocking takes effect on the next page load or within 30 s for someone actively studying (Next.js may serve already-visited screens from its in-browser cache until then).
 
 ## 6. Study reminders (optional, free)
-Morning (8:00 AM) and evening (5:00 PM) reminders, in each student's own timezone. Students opt in from **Settings**.
+Morning (8:00 AM) and evening (5:00 PM) reminders, in each student's own timezone. Both are **on by default** and each student can switch either off in **Settings**. Browsers never allow a site to enable push silently, so each student taps **Turn on notifications** once (the app offers it); until then they see the reminder inside the app.
 
-1. **Database:** SQL Editor -> run `supabase/update-reminders.sql` once.
+1. **Database:** SQL Editor -> run `supabase/update-reminders.sql`, then `supabase/update-reminders-2.sql` (default-on and announcements), once each.
 2. **Keys:** run `npm run vapid` (or `npx web-push generate-vapid-keys`). Add these in **Vercel -> Settings -> Environment Variables** and redeploy:
    - `NEXT_PUBLIC_VAPID_PUBLIC_KEY` = the public key
    - `VAPID_PRIVATE_KEY` = the private key (secret)
@@ -94,3 +94,9 @@ How the rules are met:
 | iPhone | Push works only after "Add to Home Screen" (iOS 16.4+); otherwise the in-app banner is used |
 
 Known limits: the daily goal uses the same per-day study totals as the streak, which are bucketed by India (IST) day, so students outside India may see the goal check shifted by their offset. Scheduling windows are 90 minutes wide, so a delayed tick still delivers once.
+
+## 7. Announcements (updates and maintenance)
+**Admin -> Send an announcement.** Type a title (60 characters) and message (200), then **Send now** or **Schedule** a time. Students with notifications on get a push; everyone else sees a card inside Quest MC until they dismiss it (shown for 7 days). Scheduled announcements go out at the next 15-minute scheduler run after the chosen time. A scheduled one can be cancelled until it is sent. Needs the same setup as reminders (step 6) plus `update-reminders-2.sql`.
+
+## 8. The notification pop-up
+On every visit (full page load, after the loading splash) a signed-in student who has not allowed notifications sees a dialog: **Allow notifications / Not now**. Allow opens the browser's own prompt. Once allowed, the dialog never appears again and the device is kept subscribed automatically. If they decline or close it, it appears again on their next visit. If the browser has Quest MC **blocked**, the dialog explains how to unblock it (no website can re-open a blocked browser prompt). If a student switches notifications off on purpose in Settings, the dialog stays away on that device. On iPhone it explains Add to Home Screen.

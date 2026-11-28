@@ -42,6 +42,11 @@ async function send(sub: PushSubscription) {
   if (!r.ok) throw new Error("save-failed");
 }
 
+/** Remembers that the student deliberately turned notifications off on this device, so Quest MC never turns them back on or nags. */
+const OPT_OUT_KEY = "qmc:pushOptOut";
+export const pushOptedOut = () => { try { return localStorage.getItem(OPT_OUT_KEY) === "1"; } catch { return false; } };
+const setOptOut = (v: boolean) => { try { if (v) localStorage.setItem(OPT_OUT_KEY, "1"); else localStorage.removeItem(OPT_OUT_KEY); } catch { /* ignore */ } };
+
 export type EnableResult = "enabled" | "denied" | "dismissed" | "unsupported" | "error";
 
 /** Asks permission (must be called from a tap), subscribes, and saves the subscription on the server. */
@@ -51,6 +56,7 @@ export async function enablePush(): Promise<EnableResult> {
     const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
     if (perm === "denied") return "denied";
     if (perm !== "granted") return "dismissed";
+    setOptOut(false);
     const reg = await registration();
     const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC_KEY) as BufferSource }));
     await send(sub);
@@ -59,6 +65,7 @@ export async function enablePush(): Promise<EnableResult> {
 }
 
 export async function disablePush(): Promise<void> {
+  setOptOut(true);
   const sub = await currentSubscription();
   if (!sub) return;
   try { await fetch("/api/reminders/subscribe", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }); } catch { /* server cleans dead endpoints itself */ }
@@ -67,7 +74,17 @@ export async function disablePush(): Promise<void> {
 
 /** Re-saves an existing subscription (browsers can rotate them). Silent: never prompts. */
 export async function resyncPush(): Promise<void> {
-  if (pushSupport() !== "ok" || Notification.permission !== "granted") return;
+  if (pushSupport() !== "ok" || Notification.permission !== "granted" || pushOptedOut()) return;
   const sub = await currentSubscription();
   if (sub) { try { await send(sub); } catch { /* try again next visit */ } }
+  else await enablePush();   // permission was already granted, so this never shows a prompt; it just restores a lost subscription
+}
+
+/** Resolves once the full-screen loading splash has finished (or after a safe maximum), so a dialog never opens behind it. */
+export function afterSplash(maxMs = 12_000): Promise<void> {
+  return new Promise((resolve) => {
+    const t0 = Date.now();
+    const tick = () => (!document.documentElement.hasAttribute("data-splash") || Date.now() - t0 > maxMs ? resolve() : setTimeout(tick, 250));
+    tick();
+  });
 }

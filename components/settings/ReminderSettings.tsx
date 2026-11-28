@@ -72,7 +72,7 @@ export default function ReminderSettings() {
   return (
     <section className="card mb-5 p-5 sm:p-6" aria-labelledby="reminders-h">
       <h2 id="reminders-h" className="flex items-center gap-2 text-lg font-semibold text-white"><Icon name="bell" size={20} />Study reminders</h2>
-      <p className="mt-1 text-sm text-slate-400">Optional and gentle: at most one short note in the morning and one in the evening. Off by default.</p>
+      <p className="mt-1 text-sm text-slate-400">Gentle and short: at most one note in the morning and one in the evening. They are on by default, and you can turn either off any time.</p>
 
       {!prefs && !err && <p className="mt-4 text-sm text-slate-400">Loading…</p>}
       {prefs && (
