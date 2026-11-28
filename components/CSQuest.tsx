@@ -11,6 +11,7 @@ import Icon from "@/components/Icon";
 import { celebrate, playSound } from "@/lib/fx";
 import BetaBanner, { IG_URL } from "@/components/BetaBanner";
 import { BackLink, DifficultyMeter, PageHeader } from "@/components/ui";
+import { markDone } from "@/lib/progressClient";
 
 
 function Instagram() {
@@ -81,7 +82,7 @@ function Practice({ topic, onExit }: { topic: Topic; onExit: () => void }) {
   const submit = () => {
     const r = evaluate(q, input);
     setFx((n) => n + 1);
-    if (r === "correct") { setOutcome(r); setPhase("done"); move(1); celebrate(); }
+    if (r === "correct") { setOutcome(r); setPhase("done"); move(1); celebrate(); markDone("computer", "q", q.id); }
     else if (phase === "ask") { setPhase("retry"); setHint(true); playSound("wrong"); }
     else { setOutcome("incorrect"); setPhase("done"); move(-1); playSound("wrong"); }
   };

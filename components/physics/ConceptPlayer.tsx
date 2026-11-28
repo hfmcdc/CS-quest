@@ -8,6 +8,7 @@ import { range, shuffled } from "@/lib/physics/shuffle";
 import type { ConceptQ } from "@/lib/physics/types";
 import Rich from "./PhysMath";
 import { EndCard, Feedback, SegProgress, type SegState } from "./shared";
+import { markDone } from "@/lib/progressClient";
 
 /** Feature 2A — Conceptual questions: MCQs and assertion–reason items are checked; written answers show a model answer and a self-check list. */
 
@@ -61,7 +62,7 @@ export default function ConceptPlayer({ questions, slug }: { questions: ConceptQ
     const correct = order[shown] === q.answer;
     setPicked(shown);
     mark(correct ? "ok" : "bad");
-    if (correct) celebrate(); else playSound("wrong");
+    if (correct) { celebrate(); markDone("physics", "q", q.id); } else playSound("wrong");
   };
 
   const reveal = () => {

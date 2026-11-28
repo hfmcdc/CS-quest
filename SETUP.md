@@ -25,6 +25,10 @@ One-time setup, about 15 minutes. Everything is free-tier.
 Copy `.env.example` to `.env.local` and fill in the two values, then add the same two in
 **Vercel -> Project -> Settings -> Environment Variables** and redeploy. Without them the site shows a 503 (it fails closed on purpose).
 
+## 3b. Completion tracking (percentages on Home, Learn and Progress)
+In Supabase -> **SQL Editor**, run `supabase/update-progress.sql` once. (It is also at the end of `schema.sql`, so a fresh install already has it.)
+If you skip it, everything still works and the dashboards show study time instead of percentages.
+
 ## 4. Run
 ```bash
 npm install

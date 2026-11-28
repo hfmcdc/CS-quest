@@ -9,6 +9,7 @@ import { shuffled } from "@/lib/physics/shuffle";
 import type { PhysNumQ } from "@/lib/physics/types";
 import Rich, { Tex } from "./PhysMath";
 import { EndCard, Feedback, SegProgress, type SegState } from "./shared";
+import { markDone } from "@/lib/progressClient";
 
 /**
  * Numerical problems (Practice → Numerical, and Advanced Numericals).
@@ -84,7 +85,7 @@ export default function NumericalPlayer({ questions, slug, levelLabels, filterab
     setAttempts(n);
     const ansOk = ans.status === "correct";
     const eqOk = eq.status !== "incorrect";
-    if (ansOk && eqOk) { setPhase("solved"); mark("ok"); celebrate(); return; }
+    if (ansOk && eqOk) { setPhase("solved"); mark("ok"); celebrate(); markDone("physics", "q", q.id); return; }
     playSound("wrong");
     if (n >= 2) { setPhase("revealed"); mark(ansOk || eqOk ? "part" : "bad"); } else { setPhase("retry"); setHint(true); }
   };
@@ -115,7 +116,7 @@ export default function NumericalPlayer({ questions, slug, levelLabels, filterab
       <form className="card ph-q a-rise" key={q.id} data-qid={q.id} data-phase={phase} onSubmit={submit} noValidate>
         <div className="ph-qmeta">
           <span className="chip chip-ac">{q.tag}</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: ".5rem", fontSize: ".8rem", color: "#c7cde2" }} aria-label={`Level: ${levelLabels[q.level - 1]}`}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: ".5rem", fontSize: ".8rem", color: "rgb(var(--slate-300))" }} aria-label={`Level: ${levelLabels[q.level - 1]}`}>
             <span className="meter" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={n <= q.level ? "on" : ""} />)}</span>
             {levelLabels[q.level - 1]}
           </span>

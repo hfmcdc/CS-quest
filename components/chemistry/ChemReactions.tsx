@@ -6,6 +6,7 @@ import { readNav, writeNav } from "@/lib/navState";
 import Icon from "@/components/Icon";
 import { celebrate, playSound } from "@/lib/fx";
 import { LEVELS } from "@/components/ui";
+import { markStage } from "@/lib/progressClient";
 
 interface RState { order: string[]; i: number; stage: number; pick: number; tries: number; log: { chosen: string; right: boolean }[]; fin: boolean; hint: boolean; settled: boolean }
 
@@ -29,7 +30,7 @@ export default function ChemReactions({ chapterKey, bank, title }: { chapterKey:
 
   const check = () => {
     if (s.pick < 0) return;
-    if (s.pick === st.answer) { upd({ settled: true, log: [...s.log, { chosen: st.options[st.answer], right: s.tries === 0 }] }); celebrate(); }
+    if (s.pick === st.answer) { upd({ settled: true, log: [...s.log, { chosen: st.options[st.answer], right: s.tries === 0 }] }); celebrate(); markStage("chemistry", q.id, s.stage, q.stages.length); }
     else if (s.tries === 0) { upd({ tries: 1, hint: true }); playSound("wrong"); }
     else { upd({ settled: true, pick: st.answer, log: [...s.log, { chosen: st.options[st.answer], right: false }] }); playSound("wrong"); }
   };

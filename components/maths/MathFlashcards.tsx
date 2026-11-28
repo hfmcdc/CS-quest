@@ -9,6 +9,7 @@ import { Rich } from "@/components/maths/MathText";
 import Icon from "@/components/Icon";
 import { BackLink } from "@/components/ui";
 import { celebrate } from "@/lib/fx";
+import { useCardProgress } from "@/lib/useProgress";
 
 type Filter = MathTopicId | "all";
 
@@ -41,6 +42,7 @@ export default function MathFlashcards({ initial, onBack, onMain }: { initial: F
   useEffect(() => { start(pool); }, [pool, start]);
 
   const card = deck[idx];
+  useCardProgress("maths", card?.id, flipped);
 
   const go = useCallback((n: number) => {
     setFlipped(false);

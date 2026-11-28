@@ -5,6 +5,7 @@ import type { ChemCard } from "@/lib/chemistry/types";
 import { readNav, writeNav } from "@/lib/navState";
 import Icon from "@/components/Icon";
 import { celebrate } from "@/lib/fx";
+import { useCardProgress } from "@/lib/useProgress";
 
 interface DeckState { ids: string[]; idx: number; known: string[]; missed: string[]; finished: boolean; tag: string }
 
@@ -32,6 +33,7 @@ export default function ChemFlashcards({ chapterKey, cards }: { chapterKey: stri
 
   const total = s.ids.length;
   const card = byId.get(s.ids[s.idx]);
+  useCardProgress("chemistry", card?.id, flipped);
 
   const go = (n: number) => { setFlipped(false); setS((c) => ({ ...c, idx: Math.min(c.ids.length - 1, Math.max(0, c.idx + n)) })); };
   const mark = (gotIt: boolean) => {

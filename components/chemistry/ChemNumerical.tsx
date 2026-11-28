@@ -8,6 +8,7 @@ import Rich from "@/components/physics/PhysMath";
 import Icon from "@/components/Icon";
 import { celebrate, playSound } from "@/lib/fx";
 import { LEVELS } from "@/components/ui";
+import { markDone } from "@/lib/progressClient";
 
 type Stage = "formula" | "answer" | "done";
 interface NState { order: string[]; i: number; stage: Stage; pick: number; fTries: number; fOk: boolean | null; input: string; aTries: number; ok: boolean | null; msg: string; hint: boolean; shown: boolean }
@@ -36,7 +37,7 @@ export default function ChemNumerical({ chapterKey, bank, title }: { chapterKey:
   const checkAnswer = () => {
     if (!s.input.trim()) return;
     const r = checkChemAnswer(s.input, q.ans);
-    if (r.status === "correct") { upd({ stage: "done", ok: true, msg: r.message }); celebrate(); return; }
+    if (r.status === "correct") { upd({ stage: "done", ok: true, msg: r.message }); celebrate(); markDone("chemistry", "q", q.id); return; }
     // Unit or format problems do not use up the retry.
     if (r.status === "unit-missing" || r.status === "unit-wrong" || r.status === "unreadable") { upd({ msg: r.message }); playSound("wrong"); return; }
     if (s.aTries === 0) { upd({ aTries: 1, hint: true, msg: r.message }); playSound("wrong"); }

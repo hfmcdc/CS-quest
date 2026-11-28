@@ -7,6 +7,7 @@ import { readNav, writeNav } from "@/lib/navState";
 import Icon from "@/components/Icon";
 import { celebrate, playSound } from "@/lib/fx";
 import { LEVELS } from "@/components/ui";
+import { markDone } from "@/lib/progressClient";
 
 interface CState { order: string[]; i: number; input: string; phase: "ask" | "retry" | "done"; ok: boolean | null; self: boolean; hint: boolean; note: string }
 
@@ -29,7 +30,7 @@ export default function ChemConcept({ chapterKey, bank, title, variant = "concep
   const submit = () => {
     if (!s.input.trim()) return;
     const r = matchConcept(s.input, q.groups, q.reject);
-    if (r.status === "correct") { upd({ ok: true, phase: "done", note: "" }); celebrate(); return; }
+    if (r.status === "correct") { upd({ ok: true, phase: "done", note: "" }); celebrate(); markDone("chemistry", "q", q.id); return; }
     const note = r.status === "partial" ? "You have part of it, but an important idea is missing." : "That does not match what I was looking for.";
     if (s.phase === "ask") { upd({ phase: "retry", hint: true, note }); playSound("wrong"); }
     else { upd({ ok: false, phase: "done", note: "" }); playSound("wrong"); }
@@ -61,7 +62,7 @@ export default function ChemConcept({ chapterKey, bank, title, variant = "concep
               {!s.ok && !s.self && (
                 <div className="mb-1">
                   <p className="mb-2 text-xs text-slate-400">Answers are checked by keyword matching, so a correct answer in different words can be missed. Compare with the model answer.</p>
-                  <button onClick={() => { upd({ self: true }); celebrate(); }} className="btn-ghost min-h-[2.75rem]">My answer says the same thing</button>
+                  <button onClick={() => { upd({ self: true }); celebrate(); markDone("chemistry", "q", q.id); }} className="btn-ghost min-h-[2.75rem]">My answer says the same thing</button>
                 </div>
               )}
             </div>

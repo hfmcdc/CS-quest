@@ -8,6 +8,7 @@ import type { Topic } from "@/lib/types";
 import { BackLink } from "@/components/ui";
 import { celebrate } from "@/lib/fx";
 import Icon from "@/components/Icon";
+import { useCardProgress } from "@/lib/useProgress";
 
 type TopicFilter = Topic | "all";
 
@@ -43,6 +44,7 @@ export default function Flashcards({ onExit }: { onExit: () => void }) {
   useEffect(() => { start(pool); }, [pool, start]);
 
   const card = deck[idx];
+  useCardProgress("computer", card?.id, flipped);
   const isCommand = kind === "commands";
 
   const go = useCallback((n: number) => {

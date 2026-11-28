@@ -9,6 +9,7 @@ import type { PhysEqQ } from "@/lib/physics/types";
 import Rich, { Tex } from "./PhysMath";
 import { EndCard, Feedback, LoadError, SegProgress, Skeleton, type SegState } from "./shared";
 import { usePhysContent } from "./usePhysContent";
+import { markDone } from "@/lib/progressClient";
 
 /** Feature 3 — Equation identification: a situation, four equations (no names), tap one, get instant feedback and an explanation. */
 export default function EquationQuiz({ slug }: { slug: string }) {
@@ -38,7 +39,7 @@ function Quiz({ slug, questions }: { slug: string; questions: PhysEqQ[] }) {
     const correct = order[shownIdx] === q.answer;
     setPicked(shownIdx);
     setResults((r) => r.map((x, k) => (k === i ? (correct ? "ok" : "bad") : x)));
-    if (correct) celebrate(); else playSound("wrong");
+    if (correct) { celebrate(); markDone("physics", "q", q.id); } else playSound("wrong");
   };
   const next = () => {
     if (i + 1 >= deck.length) { setDone(true); celebrate(true); return; }

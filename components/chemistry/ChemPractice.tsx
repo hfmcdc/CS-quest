@@ -6,6 +6,7 @@ import { readNav, writeNav } from "@/lib/navState";
 import Icon from "@/components/Icon";
 import { celebrate, playSound } from "@/lib/fx";
 import { DifficultyMeter } from "@/components/ui";
+import { markDone } from "@/lib/progressClient";
 
 const LEVELS = ["Easy", "Medium", "Hard"];
 
@@ -70,6 +71,7 @@ export default function ChemPractice({ chapterKey, bank, title, challenge = fals
       const m = move(1);
       upd({ correct: true, phase: "done", diff: m.nd, change: m.msg });
       celebrate();
+      markDone("chemistry", "q", q.id);
     } else if (phase === "ask") {
       upd({ phase: "retry", hint: true });
       playSound("wrong");

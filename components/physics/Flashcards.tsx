@@ -9,6 +9,7 @@ import type { PhysCard } from "@/lib/physics/types";
 import Rich, { Tex } from "./PhysMath";
 import { LoadError, SegProgress, Skeleton, type SegState } from "./shared";
 import { usePhysContent } from "./usePhysContent";
+import { useCardProgress } from "@/lib/useProgress";
 
 /** Feature 1 — Formula flashcards: tap to flip, previous / next / shuffle, with the equation, symbols and SI units on the back. */
 export default function Flashcards({ slug }: { slug: string }) {
@@ -48,6 +49,7 @@ function Deck({ cards, slug }: { cards: PhysCard[]; slug: string }) {
   };
 
   const card = cards[order[i]];
+  useCardProgress("physics", card?.id, flipped);
   const states: SegState[] = order.map((_, idx) => (seen.has(idx) && idx !== i ? "seen" : ""));
 
   return (
