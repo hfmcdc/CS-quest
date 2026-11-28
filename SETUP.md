@@ -100,3 +100,6 @@ Known limits: the daily goal uses the same per-day study totals as the streak, w
 
 ## 8. The notification pop-up
 On every visit (full page load, after the loading splash) a signed-in student who has not allowed notifications sees a dialog: **Allow notifications / Not now**. Allow opens the browser's own prompt. Once allowed, the dialog never appears again and the device is kept subscribed automatically. If they decline or close it, it appears again on their next visit. If the browser has Quest MC **blocked**, the dialog explains how to unblock it (no website can re-open a blocked browser prompt). If a student switches notifications off on purpose in Settings, the dialog stays away on that device. On iPhone it explains Add to Home Screen.
+
+## 9. The notification bell
+A bell sits in the top bar (phone) and in the sidebar (desktop). A red badge shows how many notifications are new. Tapping it opens a small list (like YouTube's) with admin announcements (last 30 days) and the student's own reminders (last 7 days); opening it clears the badge. Nothing pops up over the page any more. Run `supabase/update-reminders-3.sql` once for it (after `update-reminders-2.sql`).

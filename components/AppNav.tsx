@@ -9,6 +9,7 @@ import Wordmark from "@/components/Wordmark";
 import SoundToggle from "@/components/SoundToggle";
 import MusicToggle from "@/components/MusicToggle";
 import ThemeToggle from "@/components/ThemeToggle";
+import NotificationBell from "@/components/NotificationBell";
 import { useCached } from "@/lib/userCache";
 import DailyQuote from "@/components/DailyQuote";
 import { FOCUS_TOGGLE_EVENT } from "@/components/FocusMode";
@@ -69,6 +70,7 @@ export default function AppNav() {
         <div className="side-quote mt-auto"><Icon name="spark" size={20} className="mx-auto mb-1.5 text-amber-300" /><DailyQuote /></div>
         <div className="mt-3 flex flex-col gap-2">
           {canFocus && <button type="button" onClick={toggleFocus} className="side-btn"><Icon name="target" size={18} />Focus mode</button>}
+          <NotificationBell labelled />
           <ThemeToggle labelled />
           <div className="flex items-center gap-1 px-1"><MusicToggle /><SoundToggle /></div>
         </div>
@@ -80,6 +82,7 @@ export default function AppNav() {
           <Link href="/" prefetch={false} aria-label="Quest MC home" className="text-cyan-200"><Brand size={30} /></Link>
           <div className="flex items-center">
             {isAdmin && <Link href="/admin" prefetch={false} className="btn-ghost mr-1 !min-h-9 !px-3 text-xs">Admin</Link>}
+            <NotificationBell />
             {canFocus && (
               <button type="button" onClick={toggleFocus} aria-label="Start focus mode" className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-white/[0.06]">
                 <Icon name="target" size={20} />

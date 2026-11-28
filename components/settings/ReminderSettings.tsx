@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import { MIN_DAY_SECONDS } from "@/lib/access";
 import { countdownText } from "@/lib/reminders";
-import { currentSubscription, deviceTimezone, disablePush, enablePush, pushSupport, type PushSupport } from "@/lib/pushClient";
+import { currentSubscription, deviceTimezone, disablePush, enableHelp, enablePush, pushSupport, type PushSupport } from "@/lib/pushClient";
 
 interface Prefs { morning: boolean; evening: boolean; timezone: string; examDate: string | null }
 type Perm = "default" | "granted" | "denied" | "none";
@@ -61,7 +61,7 @@ export default function ReminderSettings() {
     if (res === "enabled") setMsg("Browser notifications are on for this device.");
     else if (res === "denied") setErr("Notifications are blocked for this site. You can allow them in your browser's site settings.");
     else if (res === "dismissed") setMsg("No problem. You'll still see reminders inside Quest MC.");
-    else setErr("Could not turn on notifications on this device. You'll still see reminders inside Quest MC.");
+    else setErr(enableHelp(res));
     setBusy(false);
   };
   const turnOffNotifications = async () => { setBusy(true); await disablePush(); await refreshDevice(); setMsg("Browser notifications are off for this device."); setBusy(false); };

@@ -47,7 +47,17 @@ const OPT_OUT_KEY = "qmc:pushOptOut";
 export const pushOptedOut = () => { try { return localStorage.getItem(OPT_OUT_KEY) === "1"; } catch { return false; } };
 const setOptOut = (v: boolean) => { try { if (v) localStorage.setItem(OPT_OUT_KEY, "1"); else localStorage.removeItem(OPT_OUT_KEY); } catch { /* ignore */ } };
 
-export type EnableResult = "enabled" | "denied" | "dismissed" | "unsupported" | "error";
+export type EnableResult = "enabled" | "denied" | "dismissed" | "unsupported" | "push-service" | "error";
+
+const isBrave = () => !!(navigator as unknown as { brave?: unknown }).brave;
+/** Plain-language help for a failed enable, so the student knows what to change. */
+export function enableHelp(res: EnableResult): string {
+  if (res === "push-service") return isBrave()
+    ? "Brave blocks push messages by default. Open brave://settings/privacy, turn on \"Use Google Services for push messaging\", restart Brave, then try again."
+    : "Your browser's push service could not be reached. Check your internet connection, or try Chrome or Edge.";
+  if (res === "unsupported") return "This browser can't show notifications. You'll still see reminders inside Quest MC.";
+  return "Could not turn on notifications on this device. You'll still see reminders inside Quest MC.";
+}
 
 /** Asks permission (must be called from a tap), subscribes, and saves the subscription on the server. */
 export async function enablePush(): Promise<EnableResult> {
@@ -61,7 +71,10 @@ export async function enablePush(): Promise<EnableResult> {
     const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC_KEY) as BufferSource }));
     await send(sub);
     return "enabled";
-  } catch { return "error"; }
+  } catch (e) {
+    const err = e as { name?: string; message?: string };
+    return err?.name === "AbortError" || /push service|registration failed/i.test(err?.message ?? "") ? "push-service" : "error";
+  }
 }
 
 export async function disablePush(): Promise<void> {

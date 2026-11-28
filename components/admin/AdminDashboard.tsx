@@ -40,7 +40,7 @@ function BroadcastCard() {
       const j = await r.json();
       if (!r.ok) { setBad(true); setMsg(j.error ?? "Could not send."); }
       else {
-        setMsg(j.warning ?? (j.status === "sent" ? `Sent to ${j.sent} device${j.sent === 1 ? "" : "s"}. Everyone else sees it inside the app.` : "Scheduled. It goes out within 15 minutes of the chosen time."));
+        setMsg(j.warning ?? (j.status === "sent" ? `Sent to ${j.sent} device${j.sent === 1 ? "" : "s"}. It also appears under every student's bell.` : "Scheduled. It goes out within 15 minutes of the chosen time."));
         setTitle(""); setBody(""); setAt(""); load();
       }
     } catch { setBad(true); setMsg("Network problem. Try again."); }
@@ -54,7 +54,7 @@ function BroadcastCard() {
   return (
     <section className="card mb-6 p-6" aria-labelledby="bc-title">
       <h2 id="bc-title" className="text-lg font-semibold text-white">Send an announcement</h2>
-      <p className="mt-1 text-sm text-slate-400">For updates or maintenance. Students with notifications on get a push; everyone else sees it inside Quest MC until they dismiss it.</p>
+      <p className="mt-1 text-sm text-slate-400">For updates or maintenance. Students with notifications on get a push, and every student sees it under the bell in the top bar.</p>
       <div className="mt-3 grid gap-2">
         <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} placeholder="Title (e.g. Maintenance tonight)" aria-label="Announcement title" className="rounded-lg border border-white/15 bg-transparent px-3 py-2 text-white" />
         <textarea value={body} maxLength={200} rows={3} onChange={(e) => setBody(e.target.value)} placeholder="Message (up to 200 characters)" aria-label="Announcement message" className="rounded-lg border border-white/15 bg-transparent px-3 py-2 text-white" />
