@@ -70,9 +70,8 @@ export default function ReminderSettings() {
   const preview = countdownText(prefs?.examDate ? Math.round((Date.parse(prefs.examDate) - Date.parse(new Date().toLocaleDateString("en-CA"))) / 86_400_000) : null);
 
   return (
-    <section className="card mb-5 p-5 sm:p-6" aria-labelledby="reminders-h">
-      <h2 id="reminders-h" className="flex items-center gap-2 text-lg font-semibold text-white"><Icon name="bell" size={20} />Study reminders</h2>
-      <p className="mt-1 hidden text-sm text-slate-400 md:block">Gentle and short: at most one note in the morning and one in the evening. They are on by default, and you can turn either off any time.</p>
+    <section className="card mb-4 p-4 sm:p-5" aria-labelledby="reminders-h">
+      <h2 id="reminders-h" className="flex items-center gap-2 text-base font-semibold text-white"><Icon name="bell" size={18} />Reminders</h2>
 
       {!prefs && !err && <p className="mt-4 text-sm text-slate-400">Loading…</p>}
       {prefs && (

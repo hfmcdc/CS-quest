@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import ThemeToggle from "@/components/ThemeToggle";
 import { useCached } from "@/lib/userCache";
-import { useAvatar } from "@/lib/avatar";
 import DailyQuote from "@/components/DailyQuote";
+import LaptopClock from "@/components/LaptopClock";
 import { SUBJECTS } from "@/lib/subjects";
 import { MIN_DAY_SECONDS, type StudySubject } from "@/lib/access";
 import { fmtDuration } from "@/lib/format";
@@ -34,10 +33,8 @@ function Meter({ pct, fallback }: { pct: number | null; fallback: string }) {
 export default function HomeDashboard() {
   const { data } = useCached<Payload>("stats", "/api/stats");
   const progress = useCached<{ subjects: ProgressMap }>("progress", "/api/progress").data?.subjects ?? null;
-  const photo = useAvatar(useCached<{ avatar?: string | null }>("me", "/api/me").data?.avatar);
 
   const stats = data?.stats;
-  const initial = (data?.name ?? data?.email ?? "S").trim().charAt(0).toUpperCase();
   const firstName = data?.name?.trim().split(/\s+/)[0] ?? null;
   const last = stats?.lastSubject ? SUBJECTS.find((s) => s.id === (stats.lastSubject as StudySubject)) : undefined;
   const pct = (id: string) => (progress ? progress[id as StudySubject]?.pct ?? 0 : null);
@@ -46,34 +43,24 @@ export default function HomeDashboard() {
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
-      {/* Phone: greeting, the student's name, then today's quote */}
-      <header className="mb-6 md:hidden">
+      {/* Greeting, the student's name, then today's quote */}
+      <header className="relative mb-6 md:mb-8">
+        <LaptopClock studiedSeconds={stats?.todaySeconds ?? null} />
         <h1>
           <span className="block text-lg font-medium text-slate-400">{firstName ? greeting().replace(".", ",") : greeting()}</span>
           {firstName && (
             <span className="mt-0.5 flex items-center gap-2">
-              <span className="bg-gradient-to-r from-[rgb(var(--ac))] to-teal-400 bg-clip-text text-[2.5rem] font-extrabold leading-tight tracking-tight text-transparent">{firstName}</span>
+              <span className="bg-gradient-to-r from-[rgb(var(--ac))] to-teal-400 bg-clip-text text-[2.5rem] font-extrabold md:text-5xl leading-tight tracking-tight text-transparent">{firstName}</span>
               <Icon name="spark" size={22} className="text-amber-300" />
             </span>
           )}
         </h1>
         <span aria-hidden className="mt-2 block h-1 w-14 rounded-full bg-gradient-to-r from-[rgb(var(--ac))] to-teal-400" />
-        <figure className="relative mt-5 overflow-hidden rounded-2xl border border-[rgb(var(--ac)/.28)] bg-[rgb(var(--ac)/.08)] px-5 py-4">
+        <figure className="relative mt-5 overflow-hidden md:max-w-xl rounded-2xl border border-[rgb(var(--ac)/.28)] bg-[rgb(var(--ac)/.08)] px-5 py-4">
           <span aria-hidden className="pointer-events-none absolute -top-2 left-3 select-none font-serif text-7xl leading-none text-[rgb(var(--ac)/.35)]">&ldquo;</span>
           <blockquote className="relative pl-7 text-base font-medium italic leading-relaxed text-slate-100"><DailyQuote /></blockquote>
           <figcaption className="mt-2 pl-7 text-xs text-slate-400">Quote of the day</figcaption>
         </figure>
-      </header>
-
-      <header className="mb-7 hidden items-start justify-between gap-4 md:flex">
-        <div>
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">{greeting()}</h1>
-          <p className="mt-2 text-lg text-slate-400">A little progress every day adds up.</p>
-        </div>
-        <div className="hidden items-center gap-2 md:flex">
-          <ThemeToggle />
-          <Link href="/settings" prefetch={false} aria-label="Settings" className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[rgb(var(--ac))] text-sm font-semibold text-[color:var(--on-ac)]">{photo ? <img src={photo} alt="" referrerPolicy="no-referrer" className="h-full w-full rounded-full object-cover" /> : initial}</Link>
-        </div>
       </header>
 
       {last ? (
@@ -126,10 +113,6 @@ export default function HomeDashboard() {
         </aside>
       </div>
 
-      <p className="card mt-7 hidden items-center justify-center gap-3 px-5 py-4 text-center text-slate-300 md:flex">
-        <Icon name="trophy" size={22} className="shrink-0 text-amber-300" />
-        <DailyQuote className="font-medium" />
-      </p>
     </main>
   );
 }

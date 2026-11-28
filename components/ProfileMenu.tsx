@@ -13,7 +13,7 @@ import { POPOVER_EVENT, announcePopover } from "@/lib/popover";
  * Phone top bar: the student's picture. Tap it to see name, email, Change photo and Sign out.
  * It closes by itself when you tap anywhere else, scroll, press Escape, open the bell or change screen.
  */
-export default function ProfileMenu() {
+export default function ProfileMenu({ placement = "bar" }: { placement?: "bar" | "rail" }) {
   const me = useCached<{ name: string | null; email: string | null; avatar?: string | null }>("me", "/api/me").data;
   const photo = useAvatar(me?.avatar);
   const path = usePathname();
@@ -56,11 +56,17 @@ export default function ProfileMenu() {
     </span>
   );
 
+  useEffect(() => {
+    if (!open || placement !== "rail") return;
+    document.documentElement.setAttribute("data-rail-open", "1");
+    return () => document.documentElement.removeAttribute("data-rail-open");
+  }, [open, placement]);
+
   const menu = open && typeof document !== "undefined" && createPortal(
     <>
       <div className="fixed inset-0 z-[69]" onPointerDown={() => setOpen(false)} onTouchMove={() => setOpen(false)} aria-hidden />
       <div ref={panel} role="dialog" aria-label="Your profile"
-        className="card fixed right-3 z-[70] w-[min(20rem,calc(100vw-1.5rem))] p-4 shadow-xl top-[calc(3.6rem+env(safe-area-inset-top,0px))]">
+        className={`card fixed z-[70] w-[min(20rem,calc(100vw-1.5rem))] p-4 shadow-xl ${placement === "rail" ? "bottom-4 left-[16rem]" : "right-3 top-[calc(3.6rem+env(safe-area-inset-top,0px))]"}`}>
         <div className="flex items-center gap-3">
           {pic("h-14 w-14 text-xl")}
           <span className="min-w-0">
@@ -83,10 +89,20 @@ export default function ProfileMenu() {
     <>
       {/* The picker lives outside the popup so it survives the popup closing */}
       <input ref={file} type="file" accept="image/*" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
-      <button type="button" onClick={toggle} aria-label="Your profile" aria-haspopup="dialog" aria-expanded={open}
-        className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full">
-        {pic("h-8 w-8 text-sm ring-2 ring-white/15")}
-      </button>
+      {placement === "rail" ? (
+        <button type="button" onClick={toggle} aria-label="Your profile" aria-haspopup="dialog" aria-expanded={open} className="side-btn !h-14">
+          <span className="-ml-0.5">{pic("h-9 w-9 text-sm ring-2 ring-white/15")}</span>
+          <span className="side-label min-w-0 text-left leading-tight">
+            <span className="block truncate text-sm font-medium text-white">{me?.name ?? "Student"}</span>
+            <span className="block truncate text-xs text-slate-400">{me?.email ?? ""}</span>
+          </span>
+        </button>
+      ) : (
+        <button type="button" onClick={toggle} aria-label="Your profile" aria-haspopup="dialog" aria-expanded={open}
+          className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full">
+          {pic("h-8 w-8 text-sm ring-2 ring-white/15")}
+        </button>
+      )}
       {menu}
     </>
   );

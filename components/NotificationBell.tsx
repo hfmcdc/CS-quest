@@ -37,6 +37,13 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
     return () => { document.removeEventListener("visibilitychange", onVis); window.clearInterval(id); };
   }, [load]);
 
+  // While the list is open the laptop rail stays unfolded beside it.
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.setAttribute("data-rail-open", "1");
+    return () => document.documentElement.removeAttribute("data-rail-open");
+  }, [open]);
+
   // Closes on Escape, on any scroll outside the list, and when the profile menu opens (tapping elsewhere is handled by the backdrop).
   useEffect(() => {
     if (!open) return;
@@ -110,7 +117,11 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
     <>
       {labelled ? (
         <button type="button" onClick={toggle} aria-label={label} aria-haspopup="dialog" aria-expanded={open} className="side-btn">
-          <Icon name="bell" size={18} />Notifications{badge}
+          <span className="relative inline-flex">
+            <Icon name="bell" size={22} />
+            {unread > 0 && <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-[#0b1222]" />}
+          </span>
+          <span className="side-label">Notifications</span>{badge}
         </button>
       ) : (
         <button type="button" onClick={toggle} aria-label={label} aria-haspopup="dialog" aria-expanded={open}
