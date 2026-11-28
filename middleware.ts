@@ -6,7 +6,7 @@ import { resolveAccess, withCookies } from "@/lib/supabase/middleware";
  * The gate. Runs on the server before ANY page or API route is served (Vercel runs it ahead of the static cache),
  * so access is enforced here and in the database, never only in the browser.
  *
- *   anonymous / pending  -> only /premium (the code page) and the sign-in routes
+ *   anonymous / pending  -> only /signup (Google sign-up) and the sign-in routes
  *   blocked              -> only /blocked
  *   active               -> the whole app (not /admin)
  *   admin                -> everything
@@ -33,20 +33,20 @@ export async function middleware(request: NextRequest) {
 
   if (failed) return isApi ? deny(503, "Access check unavailable") : new NextResponse("Access check unavailable. Please try again in a moment.", { status: 503 });
 
-  // Sign-in plumbing and the two self-checking endpoints are reachable by any visitor (each validates the user itself).
-  if (pathname.startsWith("/auth/") || pathname === "/api/me" || pathname === "/api/redeem") return pass();
+  // Sign-in plumbing and the self-checking /api/me endpoint is reachable by any visitor (each validates the user itself).
+  if (pathname.startsWith("/auth/") || pathname === "/api/me") return pass();
 
   const { state } = info;
 
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/admin")) {
     if (state === "admin") return pass();
-    return isApi ? deny(403, "Forbidden") : go(state === "active" ? "/" : state === "blocked" ? "/blocked" : "/premium");
+    return isApi ? deny(403, "Forbidden") : go(state === "active" ? "/" : state === "blocked" ? "/blocked" : "/signup");
   }
 
   if (state === "admin") return pass();
 
   if (state === "active") {
-    return pathname === "/premium" || pathname === "/blocked" ? go("/") : pass();
+    return pathname === "/signup" || pathname === "/blocked" ? go("/") : pass();
   }
 
   if (state === "blocked") {
@@ -54,7 +54,7 @@ export async function middleware(request: NextRequest) {
     return isApi ? deny(403, "Access paused") : go("/blocked");
   }
 
-  // anonymous or pending (signed in, no code redeemed yet)
-  if (pathname === "/premium") return pass();
-  return isApi ? deny(state === "anonymous" ? 401 : 403, "Access code required") : go("/premium");
+  // anonymous (not signed in yet)
+  if (pathname === "/signup") return pass();
+  return isApi ? deny(state === "anonymous" ? 401 : 403, "Sign in required") : go("/signup");
 }

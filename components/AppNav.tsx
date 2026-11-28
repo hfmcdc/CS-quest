@@ -24,7 +24,7 @@ const TABS: { href: string; label: string; icon: IconName; match: (p: string) =>
   { href: "/settings", label: "Settings", icon: "settings", match: (p) => p === "/settings" },
 ];
 
-const GATE_PAGES = ["/premium", "/blocked"];
+const GATE_PAGES = ["/signup", "/blocked"];
 const toggleFocus = () => window.dispatchEvent(new Event(FOCUS_TOGGLE_EVENT));
 
 /** The logo exactly as designed. The ring only separates its dark tile from a dark sidebar; the logo itself is untouched. */

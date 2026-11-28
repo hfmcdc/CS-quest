@@ -76,7 +76,7 @@ export default function SettingsPage() {
     try { setCustomAvatar(await fileToAvatar(f)); } catch (e) { setPicErr(e instanceof Error ? e.message : "Could not use this image."); }
     if (fileRef.current) fileRef.current.value = "";
   };
-  const signOut = async () => { clearUserCache(); await createClient().auth.signOut(); window.location.assign("/premium"); };
+  const signOut = async () => { clearUserCache(); await createClient().auth.signOut(); window.location.assign("/signup"); };
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-10">

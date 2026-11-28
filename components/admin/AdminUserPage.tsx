@@ -28,9 +28,8 @@ export default function AdminUserPage({ id }: { id: string }) {
 
   useEffect(() => { load(); }, [load]);
 
-  const change = async (action: "block" | "restore" | "revoke") => {
+  const change = async (action: "block" | "restore") => {
     if (action === "block" && !window.confirm("Block this user? They lose access immediately.")) return;
-    if (action === "revoke" && !window.confirm("Revoke access? They lose access immediately and need a NEW code to use CS Quest again.")) return;
     setBusy(true);
     const err = await setUserStatus(id, action);
     if (err) setError(err); else await load();
@@ -50,14 +49,13 @@ export default function AdminUserPage({ id }: { id: string }) {
             <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
               <div><dt className="text-slate-500">Access</dt><dd className="mt-1"><StatusChip status={u.status} reason={u.reason} isAdmin={u.isAdmin} /></dd></div>
               <div><dt className="text-slate-500">Last active</dt><dd className="mt-1 text-slate-200">{timeAgo(u.lastActiveAt)}</dd></div>
-              <div><dt className="text-slate-500">Code redeemed</dt><dd className="mt-1 text-slate-200">{u.redeemedAt ? fmtDateTime(u.redeemedAt) : "Not yet"}</dd></div>
+              <div><dt className="text-slate-500">Signed up</dt><dd className="mt-1 text-slate-200">{fmtDateTime(u.createdAt)}</dd></div>
             </dl>
             {!u.isAdmin && (
               <div className="flex flex-wrap gap-3">
                 {u.status === "blocked"
                   ? <button type="button" disabled={busy} onClick={() => change("restore")} className="btn-primary">Restore access</button>
                   : <button type="button" disabled={busy} onClick={() => change("block")} className="btn-ghost">Block access</button>}
-                {u.status !== "pending" && <button type="button" disabled={busy} onClick={() => change("revoke")} className="btn-ghost">Revoke (needs new code)</button>}
               </div>
             )}
           </div>

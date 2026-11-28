@@ -36,21 +36,18 @@ npm run dev
 ```
 
 ## 5. Check it works
-1. Open the site signed out: you land on the **Premium ₹999** page. Every other URL (`/computer`, `/api/...`) redirects there.
+1. Open the site signed out: you land on the **Sign up** page. Every other URL (`/computer`, `/api/...`) redirects there.
 2. Sign in with `abhinavsmallan447@gmail.com`: you reach the app, and an **Admin** button appears in the top bar.
-3. In **Admin -> Generate code**, copy the code. In a private window sign in with a second Google account and redeem it.
-4. Reuse the same code from a third account: it must be rejected. A code older than 24 hours must also be rejected.
+3. In a private window sign in with a second Google account: you go straight into the app, no code needed.
+4. (Existing database only) run `supabase/update-no-code.sql` once in the SQL Editor.
 5. Study for a minute in any subject, leave the tab idle for 60 seconds, and check **Stats**: time stops counting while idle.
 6. In Admin, **Block** the friend: their very next page load goes to the "access paused" screen, and any open study tab is sent there within 30 seconds.
 
 ## How the rules work
 | Rule | Where it is enforced |
 | --- | --- |
-| Only people with a redeemed code (or the admin) can open any page or API | `middleware.ts`, on the server, before anything is served |
-| A code works once and expires 24 h after creation | `redeem_code()` in the database, one atomic statement |
-| Wrong-code guessing is limited | 8 wrong attempts lock code entry for 15 minutes |
-| Only the admin can make codes, list users, block or restore | Every `admin_*` database function checks `is_admin()` |
-| Revoke: cut access so the person needs a NEW code to return | `admin_set_status(..., 'revoke')`: status goes back to "needs code"; study history is kept |
+| Only signed-in people can open any page or API | `middleware.ts`, on the server, before anything is served |
+| Only the admin can list users, block or restore | Every `admin_*` database function checks `is_admin()` |
 | 15 days without genuine activity blocks the user | `block_inactive()`, applied on every access check and every admin list |
 | Study time counts only while really studying | `components/ActivityTracker.tsx` (visible tab + interaction in the last 60 s) and a wall-clock cap in `record_activity()` |
 | A genuine day | At least 5 minutes of active study that India (IST) day |

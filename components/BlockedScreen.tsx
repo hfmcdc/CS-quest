@@ -13,7 +13,7 @@ export default function BlockedScreen() {
     fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((j) => setReason(j?.reason ?? null)).catch(() => {});
   }, []);
 
-  const signOut = async () => { clearUserCache(); await createClient().auth.signOut(); window.location.assign("/premium"); };
+  const signOut = async () => { clearUserCache(); await createClient().auth.signOut(); window.location.assign("/signup"); };
 
   return (
     <main className="page-enter mx-auto flex min-h-screen max-w-xl flex-col justify-center px-5 py-16">

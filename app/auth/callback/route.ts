@@ -11,5 +11,5 @@ export async function GET(request: Request) {
     const { error } = await createClient().auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(`${origin}/`);
   }
-  return NextResponse.redirect(`${origin}/premium?auth=failed`);
+  return NextResponse.redirect(`${origin}/signup?auth=failed`);
 }

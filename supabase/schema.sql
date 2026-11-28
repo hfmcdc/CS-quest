@@ -20,7 +20,7 @@ create table if not exists public.profiles (
   email              text not null,
   full_name          text,
   avatar_url         text,
-  status             text not null default 'pending' check (status in ('pending', 'active', 'blocked')),
+  status             text not null default 'active' check (status in ('pending', 'active', 'blocked')),
   blocked_reason     text check (blocked_reason in ('admin', 'inactive')),
   access_started_at  timestamptz,           -- start of the 15-day inactivity clock (redeem or restore time)
   redeemed_at        timestamptz,
@@ -58,10 +58,11 @@ revoke all on public.admins, public.profiles, public.access_codes, public.activi
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, email, full_name, avatar_url)
+  insert into public.profiles (id, email, full_name, avatar_url, status, access_started_at)
   values (new.id, lower(new.email),
           coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name'),
-          new.raw_user_meta_data ->> 'avatar_url')
+          coalesce(new.raw_user_meta_data ->> 'avatar_url', new.raw_user_meta_data ->> 'picture'),
+          'active', now())
   on conflict (id) do nothing;
   return new;
 end $$;
@@ -364,3 +365,5 @@ $$;
 
 revoke all on function public.record_progress(jsonb), public.my_progress_items() from public, anon, authenticated;
 grant execute on function public.record_progress(jsonb), public.my_progress_items() to authenticated;
+
+-- NOTE: the access-code step was removed. For an existing database also run supabase/update-no-code.sql.

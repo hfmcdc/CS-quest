@@ -7,7 +7,7 @@ import { CHEM_CHAPTERS, chemChapterHref, loadChemContent } from "@/lib/chemistry
 import { PHYS_CHAPTERS, loadPhysContent, physChapterHref } from "@/lib/physics/chapters";
 import type { PhysFeature } from "@/lib/physics/types";
 
-const GATE_PAGES = ["/premium", "/blocked"];
+const GATE_PAGES = ["/signup", "/blocked"];
 type Conn = { saveData?: boolean; effectiveType?: string };
 const idle = (fn: () => void, timeout = 2500) => {
   const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };

@@ -76,8 +76,7 @@ Physics lives in its own modules and does not touch the other subjects.
 **Checking the question bank:** `npm run verify:physics` re-solves every numerical answer from its accepted equation, tests the checker with correct and deliberately wrong inputs, and checks that every TeX command is supported by the renderer. Run it after editing any question.
 
 ## Access control and activity tracking
-- **Gate:** every page and API route is protected on the server by `middleware.ts`. Visitors without access land on `/premium` (a prank "Premium ₹999" page that collects no money) and can sign in with Google and redeem a one-time access code there.
-- **Codes:** the admin generates codes at `/admin`. Each works once and expires 24 hours after creation.
+- **Gate:** every page and API route is protected on the server by `middleware.ts`. Visitors who are not signed in land on `/signup` and continue with Google; no code is needed. The admin can still block or restore users at `/admin`.
 - **Admin:** `/admin` lists users with streaks, study time and access status, and can block or restore anyone. Users with no genuine activity for 15 days are blocked automatically.
 - **Tracking:** `components/ActivityTracker.tsx` counts study time only while a subject is open, the tab is visible and there was an interaction in the last 60 s. Students see their own numbers at `/stats`.
 - **Backend:** Supabase (Google auth + Postgres). All rules live in `supabase/schema.sql`. Setup steps and security notes: `SETUP.md`.
