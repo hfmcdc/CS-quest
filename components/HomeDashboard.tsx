@@ -4,6 +4,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { useCached } from "@/lib/userCache";
 import DailyQuote from "@/components/DailyQuote";
+import CountUp from "@/components/CountUp";
 import LaptopClock from "@/components/LaptopClock";
 import { SUBJECTS } from "@/lib/subjects";
 import { MIN_DAY_SECONDS, type StudySubject } from "@/lib/access";
@@ -24,7 +25,7 @@ function Meter({ pct, fallback }: { pct: number | null; fallback: string }) {
   return (
     <span className="flex items-center gap-3">
       <span className="pbar flex-1" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></span>
-      <span className="w-10 shrink-0 text-right text-sm font-medium tabular-nums text-slate-300">{pct}%</span>
+      <span className="w-10 shrink-0 text-right text-sm font-medium tabular-nums text-slate-300"><CountUp value={pct} />%</span>
     </span>
   );
 }
@@ -44,14 +45,14 @@ export default function HomeDashboard() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
       {/* Greeting, the student's name, then today's quote */}
-      <header className="relative mb-6 md:mb-8">
+      <header className="stagger relative mb-6 md:mb-8">
         <LaptopClock studiedSeconds={stats?.todaySeconds ?? null} />
         <h1>
           <span className="block text-lg font-medium text-slate-400">{firstName ? greeting().replace(".", ",") : greeting()}</span>
           {firstName && (
             <span className="mt-0.5 flex items-center gap-2">
-              <span className="bg-gradient-to-r from-[rgb(var(--ac))] to-teal-400 bg-clip-text text-[2.5rem] font-extrabold md:text-5xl leading-tight tracking-tight text-transparent">{firstName}</span>
-              <Icon name="spark" size={22} className="text-amber-300" />
+              <span className="bg-gradient-to-r name-shine from-[rgb(var(--ac))] to-teal-400 bg-clip-text text-[2.5rem] font-extrabold md:text-5xl leading-tight tracking-tight text-transparent">{firstName}</span>
+              <Icon name="spark" size={22} className="a-twinkle text-amber-300" />
             </span>
           )}
         </h1>
@@ -64,7 +65,7 @@ export default function HomeDashboard() {
       </header>
 
       {last ? (
-        <Link href={last.href} prefetch={false} className={`card card-link fx-spot ${last.theme} mb-7 flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6`}>
+        <Link href={last.href} prefetch={false} className={`card card-link fx-spot ${last.theme} mb-7 a-rise-in [animation-delay:.2s] flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6`}>
           <span className="tile h-16 w-16 !rounded-full"><Icon name={last.icon} size={30} /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm text-slate-400">Continue learning</span>
@@ -74,7 +75,7 @@ export default function HomeDashboard() {
           <span className="btn-primary w-full sm:w-auto"><Icon name="play" size={16} />Resume</span>
         </Link>
       ) : (
-        <Link href="/learn" prefetch={false} className="card card-link fx-spot theme-phys mb-7 flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
+        <Link href="/learn" prefetch={false} className="card card-link fx-spot theme-phys mb-7 a-rise-in [animation-delay:.2s] flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
           <span className="tile h-16 w-16 !rounded-full"><Icon name="book" size={30} /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm text-slate-400">Get started</span>
@@ -101,13 +102,13 @@ export default function HomeDashboard() {
           </div>
         </section>
 
-        <aside aria-label="Today" className="card self-start p-5">
+        <aside aria-label="Today" className="card a-rise-in [animation-delay:.35s] self-start p-5">
           <p className="flex items-center gap-2 text-sm font-medium text-slate-300"><Icon name="target" size={18} className="text-slate-400" />Today</p>
           <p className="mt-3 text-3xl font-bold tracking-tight text-white">{stats ? fmtDuration(stats.todaySeconds) : "-"}</p>
           <p className="mt-1 text-sm text-slate-400">{stats?.todayQualifies ? "Daily goal reached" : `Daily goal: ${MIN_DAY_SECONDS / 60} min`}</p>
           <span className="pbar mt-3 block" role="progressbar" aria-label="Daily goal" aria-valuenow={goal} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${goal}%` }} /></span>
           <Link href="/stats" prefetch={false} className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-sm font-medium text-white">
-            <span className="flex items-center gap-2"><Icon name="flame" size={18} className="text-orange-300" />{stats ? `${stats.currentStreak}-day streak` : "Streak"}</span>
+            <span className="flex items-center gap-2"><Icon name="flame" size={18} className="a-flame text-orange-300" />{stats ? <span><CountUp value={stats.currentStreak} />-day streak</span> : "Streak"}</span>
             <Icon name="chevron" size={16} className="text-slate-500" />
           </Link>
         </aside>

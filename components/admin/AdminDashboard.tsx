@@ -137,7 +137,7 @@ export default function AdminDashboard() {
   };
 
   const shown = (users ?? []).filter((u) => `${u.name ?? ""} ${u.email}`.toLowerCase().includes(q.trim().toLowerCase()));
-  const only = (t: typeof tab) => (tab === t ? "" : "hidden"); // one tool at a time, on every screen size
+  const only = (t: typeof tab) => (tab === t ? "a-fade" : "hidden"); // one tool at a time, on every screen size
 
   return (
     <main className="page-enter mx-auto max-w-3xl px-5 py-6 sm:py-10">
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
         )}
         {users && users.length > 0 && shown.length === 0 && <p className="text-slate-400">No one matches “{q}”.</p>}
         {users && shown.length > 0 && (
-          <ul className="divide-y divide-white/10">
+          <ul className="stagger divide-y divide-white/10">
             {shown.map((u) => (
               <li key={u.id} className="py-3">
                 <Link href={`/admin/users/${u.id}`} prefetch={false} className="flex items-start justify-between gap-3">

@@ -118,7 +118,7 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
       {labelled ? (
         <button type="button" onClick={toggle} aria-label={label} aria-haspopup="dialog" aria-expanded={open} className="side-btn">
           <span className="relative inline-flex">
-            <Icon name="bell" size={22} />
+            <Icon name="bell" size={22} className={unread > 0 ? "a-ring" : ""} />
             {unread > 0 && <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-[#0b1222]" />}
           </span>
           <span className="side-label">Notifications</span>{badge}
@@ -126,7 +126,7 @@ export default function NotificationBell({ labelled = false }: { labelled?: bool
       ) : (
         <button type="button" onClick={toggle} aria-label={label} aria-haspopup="dialog" aria-expanded={open}
           className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-white/[0.06] hover:text-white">
-          <Icon name="bell" size={20} />{badge}
+          <Icon name="bell" size={20} className={unread > 0 ? "a-ring" : ""} />{badge}
         </button>
       )}
       {panel}

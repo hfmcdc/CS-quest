@@ -39,7 +39,7 @@ export default function SettingsPage() {
   const { pref, ready, choose } = useTheme();
 
   return (
-    <main className="mx-auto max-w-2xl px-5 py-8 sm:px-8 sm:py-10">
+    <main className="stagger mx-auto max-w-2xl px-5 py-8 sm:px-8 sm:py-10">
       <PageHeader title="Settings" icon={<Icon name="settings" size={24} />} />
 
       <section className="card mb-4 p-4 sm:p-5" aria-labelledby="appearance-h">

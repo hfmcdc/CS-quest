@@ -110,12 +110,41 @@ fieldset label.opt-wrong { border-color: rgb(var(--rose-400) / .75) !important; 
 /* Route transition (app/template.tsx re-mounts on every navigation). */
 .page-enter { animation: rise .38s var(--ease) both }
 
-/* Staggered entrance: put .stagger on a parent; direct children rise in sequence. `both` keeps them visible when motion is off. */
-.stagger > * { animation: rise .55s var(--ease) both }
+/* Staggered entrance: put .stagger on a parent; direct children rise in sequence. `backwards` (not `both`) so hover effects still work once they have arrived. */
+.stagger > * { animation: rise .55s var(--ease) backwards }
 .stagger > :nth-child(1) { animation-delay: .02s } .stagger > :nth-child(2) { animation-delay: .08s }
 .stagger > :nth-child(3) { animation-delay: .14s } .stagger > :nth-child(4) { animation-delay: .2s }
 .stagger > :nth-child(5) { animation-delay: .26s } .stagger > :nth-child(6) { animation-delay: .32s }
 .stagger > :nth-child(n+7) { animation-delay: .38s }
+
+/* ---- More motion (all of it is switched off by the prefers-reduced-motion rule below) ---- */
+@keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes flame { 0%,100% { transform: scale(1) rotate(-4deg) } 50% { transform: scale(1.14) rotate(4deg) } }
+@keyframes twinkle { 0%,100% { transform: scale(1) rotate(0) } 50% { transform: scale(1.25) rotate(18deg) } }
+@keyframes ring { 0%,50%,100% { transform: rotate(0) } 8% { transform: rotate(14deg) } 16% { transform: rotate(-12deg) } 24% { transform: rotate(9deg) } 32% { transform: rotate(-6deg) } 40% { transform: rotate(3deg) } }
+@keyframes shine { from { background-position: 0% 50% } to { background-position: 100% 50% } }
+.a-rise-in { animation: rise .55s var(--ease) backwards }
+.a-flame { animation: flame 1.6s ease-in-out infinite; transform-origin: 50% 90% }
+.a-twinkle { animation: twinkle 2.6s ease-in-out infinite }
+.a-ring { animation: ring 5s ease-in-out infinite; transform-origin: 50% 0 }
+.name-shine { background-size: 220% 100%; animation: shine 5s ease-in-out infinite alternate }
+/* Progress bars grow from empty when they appear */
+.pbar > i { transform-origin: left center; animation: grow .9s var(--ease) .15s backwards }
+/* Pop-ups (profile, notifications) scale in from the side they open from */
+[role="dialog"].card { animation: pop-in .18s var(--ease) both; transform-origin: top right }
+@media (min-width: 768px) { [role="dialog"].card { transform-origin: bottom left } }
+/* The page you are on bounces its icon in */
+.tab-bar a[aria-current="page"] svg, .tab-bar a[aria-current="page"] > span, .side-link[aria-current="page"] svg { animation: pop .45s var(--ease) }
+/* Primary buttons lift on hover and press in on tap */
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 28px -14px rgb(var(--ac) / .85) }
+.btn-primary:active:not(:disabled) { transform: scale(.97) }
+/* Logo tilts when you point at it */
+svg[aria-label="Quest MC logo"] { transition: transform .35s var(--ease) }
+a:hover svg[aria-label="Quest MC logo"] { transform: rotate(-8deg) scale(1.08) }
+/* The sidebar's active page slides in */
+.side-link { position: relative }
+.side-link[aria-current="page"]::before { content: ""; position: absolute; left: -.8rem; top: 22%; bottom: 22%; width: 4px; border-radius: 0 4px 4px 0; background: #8fb2ff; animation: rise .35s var(--ease) both }
 
 /* Smooth expand / collapse for <details> content (grid-rows trick, no height measuring). */
 details > .collapse { display: grid; animation: reveal .3s var(--ease) both }

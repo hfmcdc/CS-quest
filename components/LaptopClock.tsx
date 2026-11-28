@@ -24,7 +24,7 @@ export default function LaptopClock({ studiedSeconds }: { studiedSeconds: number
   return (
     <div className="absolute right-0 top-0 hidden text-right md:block" aria-label="Current time">
       <p className="flex items-baseline justify-end gap-1.5 tabular-nums">
-        <span className="text-4xl font-semibold tracking-tight text-white">{clock}</span>
+        <span key={clock} className="a-fade text-4xl font-semibold tracking-tight text-white">{clock}</span>
         <span className="text-sm font-medium text-slate-400">{ampm}</span>
       </p>
       <p className="mt-0.5 text-sm text-slate-400">{date}</p>
