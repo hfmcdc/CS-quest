@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { clearUserCache } from "@/lib/userCache";
 import { createClient } from "@/lib/supabase/client";
 
 type Who = { email: string | null } | null;
@@ -23,7 +24,7 @@ export default function RedeemPanel() {
     if (error) { setBusy(false); setMsg("Could not start Google sign-in. Try again."); }
   };
 
-  const signOut = async () => { await createClient().auth.signOut(); setWho(null); setMsg(""); setCode(""); };
+  const signOut = async () => { clearUserCache(); await createClient().auth.signOut(); setWho(null); setMsg(""); setCode(""); };
 
   const redeem = async (e: React.FormEvent) => {
     e.preventDefault();

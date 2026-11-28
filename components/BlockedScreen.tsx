@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import { ADMIN_HANDLE, ADMIN_INSTAGRAM, INACTIVITY_DAYS } from "@/lib/access";
+import { clearUserCache } from "@/lib/userCache";
 import { createClient } from "@/lib/supabase/client";
 
 export default function BlockedScreen() {
@@ -12,7 +13,7 @@ export default function BlockedScreen() {
     fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((j) => setReason(j?.reason ?? null)).catch(() => {});
   }, []);
 
-  const signOut = async () => { await createClient().auth.signOut(); window.location.assign("/premium"); };
+  const signOut = async () => { clearUserCache(); await createClient().auth.signOut(); window.location.assign("/premium"); };
 
   return (
     <main className="page-enter mx-auto flex min-h-screen max-w-xl flex-col justify-center px-5 py-16">

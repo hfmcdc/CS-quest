@@ -8,6 +8,7 @@
 import { musicReact } from "@/lib/music";
 
 const SOUND_KEY = "qmc:sound";
+const SOUND_VOL_KEY = "qmc:sound-vol";
 export type Sfx = "correct" | "wrong" | "done" | "tap";
 
 export function soundOn(): boolean {
@@ -15,6 +16,15 @@ export function soundOn(): boolean {
 }
 export function setSound(on: boolean): void {
   try { localStorage.setItem(SOUND_KEY, on ? "1" : "0"); } catch { /* ignore */ }
+  window.dispatchEvent(new Event("qmc-sound"));
+}
+
+/** Sound-effects volume, 0..1 (default 1). Remembered between visits. */
+export function soundVolume(): number {
+  try { const v = parseFloat(localStorage.getItem(SOUND_VOL_KEY) ?? ""); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 1; } catch { return 1; }
+}
+export function setSoundVolume(v: number): void {
+  try { localStorage.setItem(SOUND_VOL_KEY, String(Math.min(1, Math.max(0, v)))); } catch { /* ignore */ }
   window.dispatchEvent(new Event("qmc-sound"));
 }
 
@@ -28,7 +38,7 @@ function tone(freq: number, at: number, dur: number, type: OscillatorType, vol: 
   o.frequency.setValueAtTime(freq, t);
   if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(Math.max(vol * soundVolume() ** 2, 0.0001), t + 0.02);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(ctx.destination);
   o.start(t); o.stop(t + dur + 0.05);
@@ -37,7 +47,7 @@ function tone(freq: number, at: number, dur: number, type: OscillatorType, vol: 
 export function playSound(kind: Sfx): void {
   if (typeof window === "undefined") return;
   if (kind !== "tap") musicReact(kind); // the background music follows how the learner is doing (works even if effects are muted)
-  if (!soundOn()) return;
+  if (!soundOn() || soundVolume() === 0) return;
   try {
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;

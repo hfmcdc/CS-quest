@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon, { type IconName } from "@/components/Icon";
 import { PageHeader } from "@/components/ui";
 import MusicToggle from "@/components/MusicToggle";
 import SoundToggle from "@/components/SoundToggle";
 import { createClient } from "@/lib/supabase/client";
+import { useCached, clearUserCache } from "@/lib/userCache";
+import { customAvatar, fileToAvatar, setCustomAvatar, useAvatar } from "@/lib/avatar";
+import { musicVolume, setMusicVolume } from "@/lib/music";
+import { playSound, setSoundVolume, soundVolume } from "@/lib/fx";
 import { useTheme } from "@/lib/useTheme";
 import { MIN_DAY_SECONDS, IDLE_MS, INACTIVITY_DAYS } from "@/lib/access";
 import type { ThemePref } from "@/lib/theme";
@@ -39,15 +43,40 @@ const OPTIONS: { id: ThemePref; label: string; note: string; icon: IconName }[] 
   { id: "system", label: "System default", note: "Match this device automatically.", icon: "monitor" },
 ];
 
+/** A volume slider. Remembers its value; `onDone` fires when the thumb is released (used to play a sample). */
+function Volume({ label, read, write, onDone }: { label: string; read: () => number; write: (v: number) => void; onDone?: () => void }) {
+  const [v, setV] = useState(100);
+  useEffect(() => { setV(Math.round(read() * 100)); }, [read]);
+  return (
+    <label className="flex items-center gap-3 text-sm text-slate-300">
+      <Icon name={v === 0 ? "mute" : "sound"} size={18} className="shrink-0 text-slate-400" />
+      <span className="w-32 shrink-0">{label}</span>
+      <input type="range" min={0} max={100} step={1} value={v} aria-label={label}
+        onChange={(e) => { const n = Number(e.target.value); setV(n); write(n / 100); }}
+        onPointerUp={onDone} onKeyUp={onDone}
+        className="h-2 min-w-0 flex-1 cursor-pointer accent-[rgb(var(--ac))]" />
+      <span className="w-10 shrink-0 text-right tabular-nums text-slate-400">{v}%</span>
+    </label>
+  );
+}
+
 export default function SettingsPage() {
   const { pref, ready, choose } = useTheme();
-  const [me, setMe] = useState<{ name: string | null; email: string | null } | null>(null);
+  const me = useCached<{ name: string | null; email: string | null; avatar?: string | null }>("me", "/api/me").data;
+  const photo = useAvatar(me?.avatar);
+  const [picked, setPicked] = useState(false);
+  const [picErr, setPicErr] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { setPicked(customAvatar() !== null); }, [photo]);
+  const initial = (me?.name ?? me?.email ?? "S").trim().charAt(0).toUpperCase();
 
-  useEffect(() => {
-    fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((j) => setMe({ name: j?.name ?? null, email: j?.email ?? null })).catch(() => {});
-  }, []);
-
-  const signOut = async () => { await createClient().auth.signOut(); window.location.assign("/premium"); };
+  const onFile = async (f: File | undefined) => {
+    if (!f) return;
+    setPicErr("");
+    try { setCustomAvatar(await fileToAvatar(f)); } catch (e) { setPicErr(e instanceof Error ? e.message : "Could not use this image."); }
+    if (fileRef.current) fileRef.current.value = "";
+  };
+  const signOut = async () => { clearUserCache(); await createClient().auth.signOut(); window.location.assign("/premium"); };
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-10">
@@ -82,13 +111,32 @@ export default function SettingsPage() {
           <span className="flex items-center gap-2"><MusicToggle />Background music</span>
           <span className="flex items-center gap-2"><SoundToggle />Sound effects</span>
         </div>
+        <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+          <Volume label="Music volume" read={musicVolume} write={setMusicVolume} />
+          <Volume label="Effects volume" read={soundVolume} write={setSoundVolume} onDone={() => playSound("tap")} />
+        </div>
       </section>
 
       <section className="card mb-5 p-5 sm:p-6" aria-labelledby="account-h">
         <h2 id="account-h" className="text-lg font-semibold text-white">Account</h2>
-        <p className="mt-2 text-slate-300">{me?.name ?? "Student"}</p>
-        <p className="text-sm text-slate-400">{me?.email ?? ""}</p>
-        <button type="button" onClick={signOut} className="btn-ghost mt-4">Sign out</button>
+        <div className="mt-4 flex items-center gap-4">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[rgb(var(--ac))] text-2xl font-semibold text-[color:var(--on-ac)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {photo ? <img src={photo} alt="Your profile picture" referrerPolicy="no-referrer" className="h-full w-full object-cover" /> : initial}
+          </span>
+          <span className="min-w-0">
+            <p className="truncate text-slate-200">{me?.name ?? "Student"}</p>
+            <p className="truncate text-sm text-slate-400">{me?.email ?? ""}</p>
+          </span>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
+          <button type="button" onClick={() => fileRef.current?.click()} className="btn-ghost">Change photo</button>
+          {picked && <button type="button" onClick={() => setCustomAvatar(null)} className="btn-ghost">Use Google photo</button>}
+        </div>
+        {picErr && <p role="alert" className="mt-2 text-sm text-rose-300">{picErr}</p>}
+        <p className="mt-2 text-xs text-slate-500">Your Google account photo is used by default. A photo you choose is saved on this device only.</p>
+        <button type="button" onClick={signOut} className="btn-ghost mt-5">Sign out</button>
       </section>
 
       <section className="card p-5 sm:p-6" aria-labelledby="rules-h">

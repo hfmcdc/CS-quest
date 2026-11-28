@@ -9,5 +9,5 @@ export async function GET() {
   if (!user) return ok({ state: "anonymous" });
   const { data, error } = await supabase.rpc("my_access_state");
   if (error || !data) return fail("Unavailable", 503);
-  return ok({ ...(data as object), email: user.email ?? null, name: user.user_metadata?.full_name ?? user.user_metadata?.name ?? null });
+  return ok({ ...(data as object), email: user.email ?? null, name: user.user_metadata?.full_name ?? user.user_metadata?.name ?? null, avatar: user.user_metadata?.avatar_url ?? user.user_metadata?.picture ?? null });
 }

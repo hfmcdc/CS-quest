@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "@/components/Icon";
 import Logo from "@/components/Logo";
@@ -9,6 +9,8 @@ import Wordmark from "@/components/Wordmark";
 import SoundToggle from "@/components/SoundToggle";
 import MusicToggle from "@/components/MusicToggle";
 import ThemeToggle from "@/components/ThemeToggle";
+import { useCached } from "@/lib/userCache";
+import DailyQuote from "@/components/DailyQuote";
 import { FOCUS_TOGGLE_EVENT } from "@/components/FocusMode";
 import { moodForPath, setMusicMood } from "@/lib/music";
 import { subjectFromPath } from "@/lib/access";
@@ -41,11 +43,7 @@ export default function AppNav() {
   const path = usePathname() || "/";
   useEffect(() => { setMusicMood(moodForPath(path)); }, [path]); // each subject gets its own music
   const hidden = GATE_PAGES.includes(path); // the prank / code page and the blocked screen have no app chrome
-  const [isAdmin, setIsAdmin] = useState(false);
-  useEffect(() => {
-    if (hidden) return;
-    fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((j) => setIsAdmin(j?.state === "admin")).catch(() => {});
-  }, [hidden]);
+  const isAdmin = useCached<{ state?: string }>("me", "/api/me").data?.state === "admin";
   if (hidden) return null;
 
   const canFocus = subjectFromPath(path) !== null; // study screens only
@@ -68,7 +66,7 @@ export default function AppNav() {
             </Link>
           )}
         </nav>
-        <div className="side-quote mt-auto"><Icon name="spark" size={20} className="mx-auto mb-1.5 text-amber-300" />You don&rsquo;t have to do it all. Just start.</div>
+        <div className="side-quote mt-auto"><Icon name="spark" size={20} className="mx-auto mb-1.5 text-amber-300" /><DailyQuote /></div>
         <div className="mt-3 flex flex-col gap-2">
           {canFocus && <button type="button" onClick={toggleFocus} className="side-btn"><Icon name="target" size={18} />Focus mode</button>}
           <ThemeToggle labelled />

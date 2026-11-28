@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/ui";
 import Icon from "@/components/Icon";
 import StatsView from "@/components/stats/StatsView";
-import { createClient } from "@/lib/supabase/client";
+import { useCached } from "@/lib/userCache";
 import { MIN_DAY_SECONDS, STUDY_SUBJECTS, SUBJECT_LABEL, SUBJECT_THEME } from "@/lib/access";
 import type { ProgressMap } from "@/lib/progressTypes";
 import { timeAgo } from "@/lib/format";
@@ -13,19 +12,9 @@ import type { Stats } from "@/lib/stats";
 interface Payload { name: string | null; email: string | null; lastActiveAt: string | null; stats: Stats }
 
 export default function StatsPage() {
-  const [data, setData] = useState<Payload | null>(null);
-  const [error, setError] = useState("");
-  const [progress, setProgress] = useState<ProgressMap | null>(null);
-
-  useEffect(() => {
-    fetch("/api/stats", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setData)
-      .catch(() => setError("Could not load your stats. Refresh to try again."));
-    fetch("/api/progress", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => j?.subjects && setProgress(j.subjects)).catch(() => {});
-  }, []);
-
-  const signOut = async () => { await createClient().auth.signOut(); window.location.assign("/premium"); };
+  const { data, failed } = useCached<Payload>("stats", "/api/stats");
+  const progress = useCached<{ subjects: ProgressMap }>("progress", "/api/progress").data?.subjects ?? null;
+  const error = failed ? "Could not load your stats. Refresh to try again." : "";
 
   return (
     <main className="page-enter mx-auto max-w-5xl px-5 py-10 sm:py-14">
@@ -56,7 +45,6 @@ export default function StatsPage() {
         Study time counts only while you are actively working inside a subject. It pauses after 60 seconds without a tap, click or scroll,
         and when the tab is in the background. A day needs at least {MIN_DAY_SECONDS / 60} minutes to count towards your streak.
       </p>
-      <button type="button" onClick={signOut} className="btn-ghost mt-6">Sign out</button>
     </main>
   );
 }

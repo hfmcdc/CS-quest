@@ -15,6 +15,7 @@
  * Every function is safe to call anywhere; failures are swallowed so music can never break a quiz.
  */
 const MUSIC_KEY = "qmc:music";
+const VOL_KEY = "qmc:music-vol";
 const LOOKAHEAD = 0.15;   // seconds scheduled ahead
 const MASTER = 0.6;       // slightly louder; sound effects stay on top
 const BASE_ENERGY = 0.15; // where energy settles when nothing is happening
@@ -105,6 +106,16 @@ export function musicOn(): boolean {
     const saved = localStorage.getItem(MUSIC_KEY);
     return saved === null || saved === "1";
   } catch { return true; }
+}
+/** Music volume, 0..1 (default 1 = the original loudness). Remembered between visits. */
+export function musicVolume(): number {
+  try { const v = parseFloat(localStorage.getItem(VOL_KEY) ?? ""); return Number.isFinite(v) ? clamp01(v) : 1; } catch { return 1; }
+}
+export function setMusicVolume(v: number): void {
+  const vol = clamp01(v);
+  try { localStorage.setItem(VOL_KEY, String(vol)); } catch { /* ignore */ }
+  if (ctx && master && playing) master.gain.setTargetAtTime(Math.max(MASTER * vol * vol, 0.0001), ctx.currentTime, 0.05); // squared = feels even to the ear
+  window.dispatchEvent(new Event("qmc-music-vol"));
 }
 function remember(on: boolean) {
   try { localStorage.setItem(MUSIC_KEY, on ? "1" : "0"); } catch { /* ignore */ }
@@ -237,7 +248,7 @@ function start() {
     if (ctx.state === "suspended") void ctx.resume();
     master!.gain.cancelScheduledValues(ctx.currentTime);
     master!.gain.setValueAtTime(0.0001, ctx.currentTime);
-    master!.gain.exponentialRampToValueAtTime(MASTER, ctx.currentTime + 2); // fade in
+    master!.gain.exponentialRampToValueAtTime(Math.max(MASTER * musicVolume() ** 2, 0.0001), ctx.currentTime + 2); // fade in
     nextTime = ctx.currentTime + 0.1; step = 0; playing = true;
     timer = setInterval(tick, 50);
   } catch { /* audio unavailable: stay silent */ }

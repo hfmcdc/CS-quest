@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
 import ThemeToggle from "@/components/ThemeToggle";
+import { useCached } from "@/lib/userCache";
+import { useAvatar } from "@/lib/avatar";
+import DailyQuote from "@/components/DailyQuote";
 import { SUBJECTS } from "@/lib/subjects";
 import { MIN_DAY_SECONDS, type StudySubject } from "@/lib/access";
 import { fmtDuration } from "@/lib/format";
@@ -30,13 +32,9 @@ function Meter({ pct, fallback }: { pct: number | null; fallback: string }) {
 
 /** Home: a one-tap "continue" card, every subject with its progress, and today's numbers. Stats load after first paint, so the subjects are usable at once. */
 export default function HomeDashboard() {
-  const [data, setData] = useState<Payload | null>(null);
-  const [progress, setProgress] = useState<ProgressMap | null>(null);
-
-  useEffect(() => {
-    fetch("/api/stats", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => j && setData(j)).catch(() => {});
-    fetch("/api/progress", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => j?.subjects && setProgress(j.subjects)).catch(() => {});
-  }, []);
+  const { data } = useCached<Payload>("stats", "/api/stats");
+  const progress = useCached<{ subjects: ProgressMap }>("progress", "/api/progress").data?.subjects ?? null;
+  const photo = useAvatar(useCached<{ avatar?: string | null }>("me", "/api/me").data?.avatar);
 
   const stats = data?.stats;
   const initial = (data?.name ?? data?.email ?? "S").trim().charAt(0).toUpperCase();
@@ -54,7 +52,7 @@ export default function HomeDashboard() {
         </div>
         <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          <Link href="/settings" prefetch={false} aria-label="Settings" className="flex h-10 w-10 items-center justify-center rounded-full bg-[rgb(var(--ac))] text-sm font-semibold text-[color:var(--on-ac)]">{initial}</Link>
+          <Link href="/settings" prefetch={false} aria-label="Settings" className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[rgb(var(--ac))] text-sm font-semibold text-[color:var(--on-ac)]">{photo ? <img src={photo} alt="" referrerPolicy="no-referrer" className="h-full w-full rounded-full object-cover" /> : initial}</Link>
         </div>
       </header>
 
@@ -110,7 +108,7 @@ export default function HomeDashboard() {
 
       <p className="card mt-7 flex items-center justify-center gap-3 px-5 py-4 text-center text-slate-300">
         <Icon name="trophy" size={22} className="shrink-0 text-amber-300" />
-        <span>You don&rsquo;t have to do it all. <strong className="font-semibold text-[rgb(var(--ac))]">Just start.</strong></span>
+        <DailyQuote className="font-medium" />
       </p>
     </main>
   );
