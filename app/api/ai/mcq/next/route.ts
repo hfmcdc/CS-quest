@@ -3,13 +3,15 @@ import { ok, fail } from "@/lib/api";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { generateBatch } from "@/lib/ai/generate";
 import { aiChapter, isAISubject } from "@/lib/ai/syllabus";
-import { loadChapterState, pickNext, publicItem, requireStudent } from "@/lib/ai/practice";
+import { loadChapterState, openCount, pickNext, publicItem, requireStudent } from "@/lib/ai/practice";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-/** Next AI question for the signed-in student. ?subject=biology&chapter=evolution
- *  Order: saved question at the student's level -> new batch (daily limits apply) -> nearest saved level. */
+/** Next AI question. ?subject=biology&chapter=evolution
+ *  FAST: a saved question is returned straight away (own level first, then the nearest).
+ *  Only if the student has NOTHING unanswered left does it write a new batch while they wait.
+ *  "refill: true" tells the screen to ask for new questions in the background. */
 export async function GET(request: NextRequest) {
   const who = await requireStudent();
   if ("error" in who) return who.error;
@@ -24,19 +26,19 @@ export async function GET(request: NextRequest) {
   let state = await loadChapterState(db, who.userId, subject, chapter);
   if (!state) return fail("Something went wrong", 500);
 
-  let next = pickNext(state, true);
+  let next = pickNext(state, true) ?? pickNext(state, false);
   let note: string | undefined;
   if (!next) {
     const made = await generateBatch(who.userId, subject, chapter, state.level);
     if (made.ok) {
       state = (await loadChapterState(db, who.userId, subject, chapter)) ?? state;
-      next = pickNext(state, true);
+      next = pickNext(state, true) ?? pickNext(state, false);
     } else {
       note = ["user_limit", "app_limit", "busy"].includes(made.problem) ? made.problem : "error";
     }
   }
-  if (!next) next = pickNext(state, false); // nothing new at this level: use the nearest saved one
-
   if (!next) return ok({ status: "none", level: state.level, reason: note ?? "no_questions" });
-  return ok({ status: "ready", level: state.level, item: publicItem(next) });
+
+  const left = openCount(state, state.level) - (next.difficulty === state.level ? 1 : 0);
+  return ok({ status: "ready", level: state.level, item: publicItem(next), refill: left < 2 });
 }
