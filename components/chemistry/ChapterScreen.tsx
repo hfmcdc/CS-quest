@@ -13,12 +13,9 @@ import ChemReactions from "@/components/chemistry/ChemReactions";
 import ModeTabs from "@/components/ModeTabs";
 import BetaBanner from "@/components/BetaBanner";
 import { BackLink } from "@/components/ui";
-import AIPractice from "@/components/AIPractice";
-import { useCached } from "@/lib/userCache";
-import { AI_PRACTICE_FOR_STUDENTS } from "@/lib/ai/flags";
 import type { IconName } from "@/components/Icon";
 
-type Mode = ChemFeature | "ai";
+type Mode = ChemFeature;
 const ALL_MODES: Record<ChemFeature, { label: string; icon: IconName; blurb: string }> = {
   revise: { label: "Revise", icon: "book", blurb: "Key ideas, reactions and common mistakes" },
   cards: { label: "Flashcards", icon: "cards", blurb: "Flip cards for formulas, definitions and reactions" },
@@ -42,11 +39,8 @@ function Skeleton() {
 export default function ChapterScreen({ slug }: { slug: string }) {
   const meta = chemChapter(slug)!;
   const modeKey = `chem:mode:${slug}`;
-  const isAdmin = useCached<{ state?: string }>("me", "/api/me").data?.state === "admin";
-  const showAI = AI_PRACTICE_FOR_STUDENTS || isAdmin;
-  const MODES: { id: Mode; label: string; icon: IconName; blurb: string }[] = meta.features.map((id) => ({ id, ...ALL_MODES[id], ...(id === "predict" && meta.branch === "organic" ? { label: "Identify product", blurb: "Predict the major product, with step-by-step reasoning" } : {}) }));
-  if (showAI) MODES.push({ id: "ai", label: "AI MCQ", icon: "target", blurb: "AI-made questions that get harder as you improve. Not counted in your progress." });
-  const [mode, setModeState] = useState<Mode>(() => { const m = readNav<Mode>(modeKey, meta.features[0]); return m === "ai" || (meta.features as Mode[]).includes(m) ? m : meta.features[0]; });
+  const MODES = meta.features.map((id) => ({ id, ...ALL_MODES[id], ...(id === "predict" && meta.branch === "organic" ? { label: "Identify product", blurb: "Predict the major product, with step-by-step reasoning" } : {}) }));
+  const [mode, setModeState] = useState<Mode>(() => { const m = readNav<Mode>(modeKey, meta.features[0]); return meta.features.includes(m) ? m : meta.features[0]; });
   // Synchronous cache hit means no spinner when returning to a chapter that was already opened or prefetched.
   const [content, setContent] = useState<ChemChapterContent | undefined>(() => cachedChemContent(slug));
   const [failed, setFailed] = useState(false);
@@ -59,7 +53,7 @@ export default function ChapterScreen({ slug }: { slug: string }) {
   }, [slug, content]);
 
   const setMode = (m: Mode) => { setModeState(m); writeNav(modeKey, m); };
-  const current = MODES.find((m) => m.id === mode) ?? MODES[0];
+  const current = MODES.find((m) => m.id === mode)!;
 
   return (
     <>
@@ -80,7 +74,6 @@ export default function ChapterScreen({ slug }: { slug: string }) {
       {failed && <p className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-200" role="alert">Could not load this chapter. Check your connection and refresh the page.</p>}
       {!content && !failed && <Skeleton />}
       <div key={mode} className="a-fade">
-        {showAI && mode === "ai" && <AIPractice subject="chemistry" chapter={slug} />}
         {content && mode === "revise" && <ChemNotes sections={content.sections} />}
         {content && mode === "cards" && <ChemFlashcards chapterKey={slug} cards={content.cards} />}
         {content && mode === "challenge" && <ChemPractice chapterKey={slug} bank={content.challenge} title={meta.short} challenge />}
