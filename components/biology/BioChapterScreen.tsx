@@ -10,6 +10,9 @@ import ChemFlashcards from "@/components/chemistry/ChemFlashcards";
 import ModeTabs from "@/components/ModeTabs";
 import BetaBanner from "@/components/BetaBanner";
 import { BackLink } from "@/components/ui";
+import AIPractice from "@/components/AIPractice";
+import { useCached } from "@/lib/userCache";
+import { AI_PRACTICE_FOR_STUDENTS } from "@/lib/ai/flags";
 import type { IconName } from "@/components/Icon";
 
 const ALL_MODES: Record<BioFeature, { label: string; icon: IconName; blurb: string }> = {
@@ -30,8 +33,11 @@ function Skeleton() {
 export default function BioChapterScreen({ slug }: { slug: string }) {
   const meta = bioChapter(slug)!;
   const modeKey = `bio:mode:${slug}`;
-  const MODES = meta.features.map((id) => ({ id, ...ALL_MODES[id] }));
-  const [mode, setModeState] = useState<BioFeature>(() => { const m = readNav<BioFeature>(modeKey, meta.features[0]); return meta.features.includes(m) ? m : meta.features[0]; });
+  const isAdmin = useCached<{ state?: string }>("me", "/api/me").data?.state === "admin";
+  const showAI = AI_PRACTICE_FOR_STUDENTS || isAdmin;
+  const MODES: { id: BioFeature | "ai"; label: string; icon: IconName; blurb: string }[] = meta.features.map((id) => ({ id, ...ALL_MODES[id] }));
+  if (showAI) MODES.push({ id: "ai", label: "AI MCQ", icon: "target", blurb: "AI-made questions that get harder as you improve. Not counted in your progress." });
+  const [mode, setModeState] = useState<BioFeature | "ai">(() => { const m = readNav<BioFeature | "ai">(modeKey, meta.features[0]); return m === "ai" || meta.features.includes(m) ? m : meta.features[0]; });
   // A synchronous cache hit means no spinner when returning to a chapter that was already opened or prefetched.
   const [content, setContent] = useState<BioChapterContent | undefined>(() => cachedBioContent(slug));
   const [failed, setFailed] = useState(false);
@@ -43,8 +49,8 @@ export default function BioChapterScreen({ slug }: { slug: string }) {
     return () => { live = false; };
   }, [slug, content]);
 
-  const setMode = (m: BioFeature) => { setModeState(m); writeNav(modeKey, m); };
-  const current = MODES.find((m) => m.id === mode)!;
+  const setMode = (m: BioFeature | "ai") => { setModeState(m); writeNav(modeKey, m); };
+  const current = MODES.find((m) => m.id === mode) ?? MODES[0];
 
   return (
     <>
@@ -68,6 +74,7 @@ export default function BioChapterScreen({ slug }: { slug: string }) {
         {content && mode === "revise" && <ChemNotes sections={content.sections} />}
         {content && mode === "cards" && <ChemFlashcards chapterKey={slug} cards={content.cards} subject="biology" />}
         {content && mode === "practice" && <ChemPractice chapterKey={slug} bank={content.questions} title={meta.short} subject="biology" />}
+        {showAI && mode === "ai" && <AIPractice subject="biology" chapter={slug} />}
         {content && mode === "challenge" && <ChemPractice chapterKey={slug} bank={content.challenge} title={meta.short} challenge subject="biology" />}
       </div>
     </main>

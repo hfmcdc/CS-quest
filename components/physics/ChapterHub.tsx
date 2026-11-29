@@ -6,6 +6,7 @@ import { PHYS_COUNTS } from "@/lib/physics/counts.generated";
 import { physChapter, physFeatureHref, weightLabel, weightNote } from "@/lib/physics/chapters";
 import { FEATURES } from "@/lib/physics/features";
 import type { PhysFeature } from "@/lib/physics/types";
+import PhysicsAICard from "@/components/physics/PhysicsAICard";
 
 function countText(slug: string, f: PhysFeature): string {
   const c = PHYS_COUNTS[slug];
@@ -45,6 +46,7 @@ export default function ChapterHub({ slug }: { slug: string }) {
             </Link>
           ))}
         </section>
+        <PhysicsAICard slug={slug} />
       </main>
     </>
   );
