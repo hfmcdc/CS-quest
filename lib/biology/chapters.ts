@@ -1,4 +1,4 @@
-import type { BioChapterContent, BioChapterMeta, BioUnit } from "./types";
+import type { BioCard, BioChapterContent, BioChapterMeta, BioQuestion, BioUnit } from "./types";
 
 /**
  * Biology chapter registry: the 13 chapters of the CBSE Class XII Biology (044) syllabus for 2026-27, in syllabus order.
@@ -113,6 +113,34 @@ export function bioUnits(): { unit: BioUnit; chapters: BioChapterMeta[] }[] {
   return out;
 }
 
+// ---- past-year questions ----
+/**
+ * Past-year board questions live one file per exam year in ./pyq (y2026.ts, y2025.ts, ...). Each file exports
+ * PYQ (questions by chapter slug) and PYQ_CARDS (flashcards by chapter slug). A year with no file yet is skipped,
+ * so adding a year is a new-file-only change. They are merged in here, so `npm run verify:biology` still checks
+ * only the hand-written chapter content.
+ */
+const PYQ_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
+interface PyqFile { PYQ: Record<string, BioQuestion[]>; PYQ_CARDS: Record<string, BioCard[]> }
+
+async function withPyq(slug: string, c: BioChapterContent): Promise<BioChapterContent> {
+  const files = await Promise.all(PYQ_YEARS.map((y) => import(`./pyq/y${y}`).then((m) => m as PyqFile).catch(() => null)));
+  const qs: BioQuestion[] = [];
+  const cards: BioCard[] = [];
+  for (const f of files) {
+    if (!f) continue;
+    qs.push(...(f.PYQ[slug] ?? []));
+    cards.push(...(f.PYQ_CARDS[slug] ?? []));
+  }
+  if (!qs.length && !cards.length) return c;
+  return {
+    ...c,
+    questions: [...c.questions, ...qs.filter((q) => !q.challenge)],
+    challenge: [...c.challenge, ...qs.filter((q) => q.challenge)],
+    cards: [...c.cards, ...cards],
+  };
+}
+
 // ---- on-demand content cache (memory only; the browser/service worker caches the JS chunk) ----
 const loaded = new Map<string, BioChapterContent>();
 const inflight = new Map<string, Promise<BioChapterContent>>();
@@ -130,6 +158,7 @@ export function loadBioContent(slug: string): Promise<BioChapterContent> {
   if (!meta) return Promise.reject(new Error(`Unknown biology chapter ${slug}`));
   const p = meta
     .load()
+    .then((c) => withPyq(slug, c))
     .then((c) => { loaded.set(slug, c); inflight.delete(slug); return c; })
     .catch((e) => { inflight.delete(slug); throw e; });
   inflight.set(slug, p);

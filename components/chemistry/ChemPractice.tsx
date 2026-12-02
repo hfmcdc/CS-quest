@@ -97,9 +97,14 @@ export default function ChemPractice({ chapterKey, bank, title, challenge = fals
         <div className="mb-4 flex flex-wrap gap-2">
           <span className="chip chip-ac">{title} · {q.tag}</span>
           <span className="chip">{challenge ? "Challenge" : LEVELS[q.level - 1]}</span>
+          {q.pyq && <span className="chip">PYQ {q.pyq.year}</span>}
         </div>
         {restarted && <p className="mb-3 rounded-xl bg-white/5 p-3 text-xs text-slate-300">You have seen every question in this chapter, so the bank is repeating. More questions are on the way.</p>}
         <p className="mb-4 whitespace-pre-line text-lg font-medium leading-relaxed text-white">{q.text}</p>
+        {q.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={q.image} alt={q.imageAlt ?? "Figure for this question"} loading="lazy" className="mb-4 h-auto max-h-96 w-auto max-w-full rounded-xl bg-white p-2" />
+        )}
 
         <fieldset disabled={done} className="min-w-0 max-w-full space-y-2.5">
           <legend className="sr-only">Choose one answer</legend>
@@ -140,7 +145,13 @@ export default function ChemPractice({ chapterKey, bank, title, challenge = fals
           <button onClick={() => load(diff, s.seen)} className="btn-primary mt-5">Next question<Icon name="forward" size={18} /></button>
         )}
       </article>
-      <p className="mt-6 text-center text-xs text-slate-500">All questions are multiple choice. Nothing is saved after a refresh.</p>
+      {q.pyq && (
+        <p className="mt-6 text-center text-xs text-slate-500">
+          Past-year question: {q.pyq.label}. Source:{" "}
+          <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" className="underline">CBSE question papers</a>
+        </p>
+      )}
+      <p className={`${q.pyq ? "mt-2" : "mt-6"} text-center text-xs text-slate-500`}>All questions are multiple choice. Nothing is saved after a refresh.</p>
     </div>
   );
 }
