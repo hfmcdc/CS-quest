@@ -18,7 +18,7 @@ import CardSpotlight from "@/components/physics/CardSpotlight";
 import "@/app/physics.css"; // Physics styles (all selectors are namespaced, nothing here affects other subjects)
 
 const TABS: { href: string; label: string; icon: IconName; match: (p: string) => boolean }[] = [
-  { href: "/", label: "Home", icon: "home", match: (p) => p === "/" },
+  { href: "/", label: "Home", icon: "home", match: (p) => p === "/" || p === "/test" || p.startsWith("/test/") },
   { href: "/learn", label: "Learn", icon: "book", match: (p) => p === "/learn" || subjectFromPath(p) !== null },
   { href: "/stats", label: "Progress", icon: "chart", match: (p) => p === "/stats" },
   { href: "/settings", label: "Settings", icon: "settings", match: (p) => p === "/settings" },
