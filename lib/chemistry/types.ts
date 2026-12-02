@@ -21,11 +21,6 @@ export interface ChemQuestion {
   steps?: string[];
   /** Plain-ASCII equation(s), e.g. "CH3COOH + NaHCO3 -> CH3COONa + CO2 + H2O". Used only by verify:chemistry to check atom balance. */
   balance?: string[];
-  /** Past-year board question: shown with a "PYQ <year>" chip and a source line. */
-  pyq?: { year: number; label: string };
-  /** Optional figure (a path under /public) and its text description, for diagram-based questions. */
-  image?: string;
-  imageAlt?: string;
 }
 
 /** Feature 2: typed short answer, matched against groups of acceptable phrasings. */
