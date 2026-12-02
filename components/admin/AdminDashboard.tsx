@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui";
 import Icon from "@/components/Icon";
 import { StatusChip, setUserStatus } from "@/components/admin/common";
 import { fmtDuration, timeAgo } from "@/lib/format";
+import IntegrityPanel from "@/components/admin/IntegrityPanel";
 
 interface UserRow {
   id: string; email: string; name: string | null; status: string; reason: string | null; isAdmin: boolean;
@@ -114,7 +115,7 @@ export default function AdminDashboard() {
   const [users, setUsers] = useState<UserRow[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<"users" | "announce" | "exam">("users"); // phones show one tool at a time
+  const [tab, setTab] = useState<"users" | "tests" | "announce" | "exam">("users"); // phones show one tool at a time
   const [q, setQ] = useState("");
 
   const load = useCallback(async () => {
@@ -144,13 +145,14 @@ export default function AdminDashboard() {
       <PageHeader title="Admin" icon={<Icon name="compass" size={24} />} />
       {error && <p role="alert" className="card mb-4 p-4 text-rose-300">{error}</p>}
 
-      <div role="tablist" aria-label="Admin tools" className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-white/10 p-1">
-        {([["users", `Users${users ? ` (${users.length})` : ""}`], ["announce", "Announce"], ["exam", "Exam date"]] as const).map(([id, label]) => (
+      <div role="tablist" aria-label="Admin tools" className="mb-4 grid grid-cols-4 gap-1 rounded-xl border border-white/10 p-1">
+        {([["users", `Users${users ? ` (${users.length})` : ""}`], ["tests", "Tests"], ["announce", "Announce"], ["exam", "Exam date"]] as const).map(([id, label]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
             className={`min-h-11 rounded-lg text-sm font-medium ${tab === id ? "bg-[rgb(var(--ac))] text-[color:var(--on-ac)]" : "text-slate-300"}`}>{label}</button>
         ))}
       </div>
 
+      <div className={only("tests")}><IntegrityPanel /></div>
       <div className={only("announce")}><BroadcastCard /></div>
       <div className={only("exam")}><ExamDateCard /></div>
 
