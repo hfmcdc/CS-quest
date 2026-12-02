@@ -32,24 +32,6 @@ If you skip it, everything still works and the dashboards show study time instea
 ## 3c. Biology (existing database only)
 In Supabase -> **SQL Editor**, run `supabase/update-biology.sql` once. It adds `biology` as an allowed subject for study time and completion tracking. Skip it on a fresh install (`schema.sql` already includes it). Until it is run, Biology still works, but its study time and progress are not saved.
 
-## 3d. Chapter tests and test-integrity monitoring
-1. In Supabase -> **SQL Editor**, run `supabase/update-tests.sql` once. It adds the attempt and incident tables (locked down with RLS), the grading and integrity functions, and the 24-hour restriction to the access check.
-2. The test routes need the service-role key on the server (it is never sent to the browser). Make sure `SUPABASE_SERVICE_ROLE_KEY` is set in `.env.local` and in Vercel, then redeploy. Without it, **Test** shows "Tests are not set up yet" and everything else keeps working. The reason: student test functions can be run only by the server, so a student can never submit their own score, answer key, timer or incident.
-3. Add questions in `lib/tests/banks/<subject>.ts` (format in `lib/tests/banks/README.md`) and run `npm run verify:tests`. A chapter's test opens once it has 40 valid questions.
-
-How the rules work:
-| Rule | Where it is enforced |
-| --- | --- |
-| 40 questions, 35 minutes, deadline set at start | `test_start()`; only the database clock counts, the on-screen timer is display only |
-| Marking: exam-style +4 / -1, MCQ +1 / 0 | Stored per attempt at start; `_test_grade()` grades server-side |
-| One test at a time, no double submit | Unique index on active attempts; `test_submit()` returns the stored result on a repeat |
-| Answers never reach the browser during a test | Answer key is stored in the attempt; the client payload has none |
-| Tab switch (hidden over 3 s) ends the test, flagged for review | `test_report()` / `_test_violation()`; incident rows are append-only |
-| Second flagged test: 24h account restriction (admins exempt) | `my_access_state()` returns `blocked` / `integrity` until it expires on its own |
-| Admin reviews: valid, invalidate, lift or restrict, block | `admin_review_attempt()`, `admin_set_restriction()`, all check `is_admin()` |
-
-Honest limits: tab detection runs in the browser, so it is a deterrent and a record, not proof. A determined student can block the report, which is why the clock, grading and key stay on the server and every flag goes to you for a human decision. Phones can hide a page for innocent reasons (calls, notification shade), which is why absences under 3 seconds are ignored and every flag can be cleared by you. A student with a flagged test they did not cause can appeal to the admin.
-
 ## 4. Run
 ```bash
 npm install

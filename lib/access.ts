@@ -1,7 +1,7 @@
 /** Shared constants and types for the access-control + activity-tracking system. */
 
 export type AccessState = "anonymous" | "pending" | "active" | "blocked" | "admin";
-export interface AccessInfo { state: AccessState; reason?: "admin" | "inactive" | "integrity" | null; until?: string | null }
+export interface AccessInfo { state: AccessState; reason?: "admin" | "inactive" | null }
 
 export const STUDY_SUBJECTS = ["computer", "maths", "chemistry", "physics", "biology"] as const;
 export type StudySubject = (typeof STUDY_SUBJECTS)[number];

@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import Icon, { type IconName } from "@/components/Icon";
+import Icon from "@/components/Icon";
 import { useCached } from "@/lib/userCache";
 import DailyQuote from "@/components/DailyQuote";
 import CountUp from "@/components/CountUp";
 import LaptopClock from "@/components/LaptopClock";
 import { SUBJECTS } from "@/lib/subjects";
+import LaunchBadge from "@/components/biology/LaunchBadge";
 import { MIN_DAY_SECONDS, type StudySubject } from "@/lib/access";
 import { fmtDuration } from "@/lib/format";
-import { describeResume, readResume } from "@/lib/resume";
 import type { Stats } from "@/lib/stats";
+import type { ProgressMap } from "@/lib/progressTypes";
 
 interface Payload { name: string | null; email: string | null; stats: Stats }
 
@@ -20,41 +20,33 @@ const greeting = () => {
   return h < 12 ? "Good morning." : h < 18 ? "Good afternoon." : "Good evening.";
 };
 
-function Section({ href, icon, label, title, note, cta, theme, delay }: { href: string; icon: IconName; label: string; title: string; note: string; cta: string; theme: string; delay: string }) {
+/** A progress bar plus percentage, or the study time when completion data is not available. */
+function Meter({ pct, fallback }: { pct: number | null; fallback: string }) {
+  if (pct === null) return <span className="text-xs text-slate-400">{fallback}</span>;
   return (
-    <Link href={href} prefetch={false} className={`card card-link fx-spot ${theme} a-rise-in group min-h-[15rem] justify-between gap-8 p-6 sm:p-7 lg:min-h-[19rem]`} style={{ animationDelay: delay }}>
-      <span className="flex items-start justify-between">
-        <span className="tile h-14 w-14 !rounded-2xl"><Icon name={icon} size={28} /></span>
-        <span className="text-xs font-semibold uppercase tracking-[.2em] text-slate-400">{label}</span>
-      </span>
-      <span className="block">
-        <span className="block text-3xl font-semibold tracking-tight text-white sm:text-[2rem]">{title}</span>
-        <span className="mt-2 block max-w-[22rem] leading-relaxed text-slate-400">{note}</span>
-        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[rgb(var(--ac))]">{cta}<Icon name="forward" size={16} className="transition-transform group-hover:translate-x-1" /></span>
-      </span>
-    </Link>
+    <span className="flex items-center gap-3">
+      <span className="pbar flex-1" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></span>
+      <span className="w-10 shrink-0 text-right text-sm font-medium tabular-nums text-slate-300"><CountUp value={pct} />%</span>
+    </span>
   );
 }
 
-/** Home: three primary sections (Learn, Test, Resume) and a slim daily-goal strip. Stats load after first paint, so nothing blocks. */
+/** Home: a one-tap "continue" card, every subject with its progress, and today's numbers. Stats load after first paint, so the subjects are usable at once. */
 export default function HomeDashboard() {
   const { data } = useCached<Payload>("stats", "/api/stats");
+  const progress = useCached<{ subjects: ProgressMap }>("progress", "/api/progress").data?.subjects ?? null;
+
   const stats = data?.stats;
   const firstName = data?.name?.trim().split(/\s+/)[0] ?? null;
+  const last = stats?.lastSubject ? SUBJECTS.find((s) => s.id === (stats.lastSubject as StudySubject)) : undefined;
+  const pct = (id: string) => (progress ? progress[id as StudySubject]?.pct ?? 0 : null);
+  const studied = (id: string) => (stats ? `${fmtDuration(stats.subjects[id as StudySubject]?.all ?? 0)} studied` : "");
   const goal = stats ? Math.min(100, Math.round((stats.todaySeconds / MIN_DAY_SECONDS) * 100)) : 0;
 
-  // RESUME: the last study screen kept in this browser; falls back to the most recently studied subject.
-  const [point, setPoint] = useState<{ path: string } | null>(null);
-  useEffect(() => { setPoint(readResume()); }, []);
-  const fromPoint = point ? describeResume(point.path) : null;
-  const lastSubject = stats?.lastSubject ? SUBJECTS.find((s) => s.id === (stats.lastSubject as StudySubject)) : undefined;
-  const resume = fromPoint && point
-    ? { href: point.path, title: fromPoint.title, sub: fromPoint.sub, theme: SUBJECTS.find((s) => s.id === fromPoint.subject)?.theme ?? "theme-phys" }
-    : lastSubject ? { href: lastSubject.href, title: lastSubject.title, sub: "Pick up where you left off", theme: lastSubject.theme } : null;
-
   return (
-    <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
-      <header className="stagger relative mb-8 md:mb-12">
+    <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+      {/* Greeting, the student's name, then today's quote */}
+      <header className="stagger relative mb-6 md:mb-8">
         <LaptopClock studiedSeconds={stats?.todaySeconds ?? null} />
         <h1>
           <span className="block text-lg font-medium text-slate-400">{firstName ? greeting().replace(".", ",") : greeting()}</span>
@@ -73,26 +65,56 @@ export default function HomeDashboard() {
         </figure>
       </header>
 
-      <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
-        <Section href="/learn" icon="book" label="Learn" title="Learn" note="Subjects, chapters, study notes and flashcards." cta="Open subjects" theme="theme-phys" delay=".05s" />
-        <Section href="/test" icon="target" label="Test" title="Take a test" note="A timed, chapter-based assessment. 40 questions in 35 minutes." cta="Start a test" theme="theme-cs" delay=".12s" />
-        {resume ? (
-          <Section href={resume.href} icon="play" label="Resume" title={resume.title} note={resume.sub} cta="Continue" theme={resume.theme} delay=".19s" />
-        ) : (
-          <Section href="/learn" icon="play" label="Resume" title="Nothing yet" note="Start learning and your last session will wait for you here." cta="Choose a subject" theme="theme-maths" delay=".19s" />
-        )}
+      {last ? (
+        <Link href={last.href} prefetch={false} className={`card card-link fx-spot ${last.theme} mb-7 a-rise-in [animation-delay:.2s] flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6`}>
+          <span className="tile h-16 w-16 !rounded-full"><Icon name={last.icon} size={30} /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm text-slate-400">Continue learning</span>
+            <span className="mb-2 block text-2xl font-semibold text-white">{last.title}</span>
+            {progress && <Meter pct={pct(last.id)} fallback="" />}
+          </span>
+          <span className="btn-primary w-full sm:w-auto"><Icon name="play" size={16} />Resume</span>
+        </Link>
+      ) : (
+        <Link href="/learn" prefetch={false} className="card card-link fx-spot theme-phys mb-7 a-rise-in [animation-delay:.2s] flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
+          <span className="tile h-16 w-16 !rounded-full"><Icon name="book" size={30} /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm text-slate-400">Get started</span>
+            <span className="block text-2xl font-semibold text-white">Choose your first subject</span>
+          </span>
+          <span className="btn-primary w-full sm:w-auto">Browse subjects<Icon name="forward" size={16} /></span>
+        </Link>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-[1fr_17rem]">
+        <section aria-labelledby="subjects-h">
+          <h2 id="subjects-h" className="mb-3 text-xl font-semibold text-white">Your subjects</h2>
+          <div className="stagger grid gap-3 sm:grid-cols-2">
+            {SUBJECTS.map((s) => (
+              <Link key={s.href} href={s.href} prefetch={false} className={`card card-link fx-spot ${s.theme} flex-row items-center gap-4 p-4`}>
+                <span className="tile h-11 w-11 !rounded-xl !border-0"><Icon name={s.icon} size={22} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="mb-1.5 flex flex-wrap items-center gap-2 font-semibold text-white">{s.title}{s.id === "biology" && <LaunchBadge />}</span>
+                  <Meter pct={pct(s.id)} fallback={studied(s.id)} />
+                </span>
+                <Icon name="chevron" size={18} className="shrink-0 text-slate-500" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <aside aria-label="Today" className="card a-rise-in [animation-delay:.35s] self-start p-5">
+          <p className="flex items-center gap-2 text-sm font-medium text-slate-300"><Icon name="target" size={18} className="text-slate-400" />Today</p>
+          <p className="mt-3 text-3xl font-bold tracking-tight text-white">{stats ? fmtDuration(stats.todaySeconds) : "-"}</p>
+          <p className="mt-1 text-sm text-slate-400">{stats?.todayQualifies ? "Daily goal reached" : `Daily goal: ${MIN_DAY_SECONDS / 60} min`}</p>
+          <span className="pbar mt-3 block" role="progressbar" aria-label="Daily goal" aria-valuenow={goal} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${goal}%` }} /></span>
+          <Link href="/stats" prefetch={false} className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-sm font-medium text-white">
+            <span className="flex items-center gap-2"><Icon name="flame" size={18} className="a-flame text-orange-300" />{stats ? <span><CountUp value={stats.currentStreak} />-day streak</span> : "Streak"}</span>
+            <Icon name="chevron" size={16} className="text-slate-500" />
+          </Link>
+        </aside>
       </div>
 
-      <Link href="/stats" prefetch={false} className="card a-rise-in mt-6 flex items-center gap-4 p-4 [animation-delay:.3s] sm:px-6" aria-label="Today's progress and streak">
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline justify-between gap-3 text-sm">
-            <span className="font-medium text-slate-300">Today · {stats ? fmtDuration(stats.todaySeconds) : "-"}</span>
-            <span className="text-slate-400">{stats?.todayQualifies ? "Daily goal reached" : `Goal ${MIN_DAY_SECONDS / 60} min`}</span>
-          </span>
-          <span className="pbar mt-2 block" role="progressbar" aria-label="Daily goal" aria-valuenow={goal} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${goal}%` }} /></span>
-        </span>
-        <span className="flex shrink-0 items-center gap-2 text-sm font-medium text-white"><Icon name="flame" size={18} className="a-flame text-orange-300" />{stats ? <span><CountUp value={stats.currentStreak} />-day</span> : "Streak"}</span>
-      </Link>
     </main>
   );
 }
