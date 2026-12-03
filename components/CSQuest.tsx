@@ -10,7 +10,7 @@ import Flashcards from "@/components/Flashcards";
 import Icon from "@/components/Icon";
 import { celebrate, playSound } from "@/lib/fx";
 import BetaBanner, { IG_URL } from "@/components/BetaBanner";
-import { BackLink, DifficultyMeter, PageHeader, RowCard } from "@/components/ui";
+import { BackLink, DifficultyMeter, PageHeader } from "@/components/ui";
 import { markDone } from "@/lib/progressClient";
 
 
@@ -175,9 +175,15 @@ export default function CSQuest() {
     <BetaBanner />
     <main className="theme-cs mx-auto max-w-5xl px-4 py-10 sm:py-14">
       <PageHeader title="Computer Science" icon={<Icon name="code" size={24} />}>Practice for CBSE Class XII. Pick an area and start.</PageHeader>
-      <section className="stagger grid gap-2.5" aria-label="Practice areas">
+      <section className="stagger grid gap-4 md:grid-cols-3" aria-label="Practice areas">
         {TOPICS.map((t) => (
-          <RowCard key={t.id} onClick={() => setScreen(t.id)} icon={t.icon} title={t.title} sub={t.sub} />
+          <button key={t.id} onClick={() => setScreen(t.id)} className="card card-link group gap-1 p-6 text-left">
+            <span className="tile mb-3 text-2xl" aria-hidden="true">{t.icon}</span>
+            <h2 className="text-lg font-semibold text-white">{t.title}</h2>
+            <p className="mb-2 text-xs text-slate-500">{t.sub}</p>
+            <p className="mb-5 text-sm leading-relaxed text-slate-400">{t.desc}</p>
+            <span className="mt-auto flex items-center gap-2 text-sm font-medium text-[rgb(var(--ac))]">Start practice<Icon name="forward" size={16} /></span>
+          </button>
         ))}
       </section>
       <section className="a-rise mt-4" style={{ animationDelay: ".3s" }} aria-label="Flashcards">

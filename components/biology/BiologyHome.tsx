@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { bioChapterHref, bioUnits } from "@/lib/biology/chapters";
 import Icon from "@/components/Icon";
 import BetaBanner from "@/components/BetaBanner";
-import { BackLink, PageHeader, RowCard } from "@/components/ui";
+import { BackLink, PageHeader } from "@/components/ui";
 
 /** Chapter list, grouped by CBSE unit exactly as in the 2026–27 syllabus. Static (no client state) so it renders instantly. */
 export default function BiologyHome() {
@@ -17,9 +18,22 @@ export default function BiologyHome() {
             <span>Unit {unit.numeral}: {unit.title}</span>
             <span className="text-sm font-normal text-slate-500">{unit.marks} marks in the theory paper</span>
           </h2>
-          <div className="stagger grid gap-2.5">
+          <div className="stagger grid gap-4 md:grid-cols-2">
             {chapters.map((c) => (
-              <RowCard key={c.slug} href={bioChapterHref(c.slug)} title={c.title} chip={`Chapter ${c.number}`} />
+              <Link key={c.slug} href={bioChapterHref(c.slug)} className="card card-link gap-4 p-6">
+                <div className="flex items-center gap-3">
+                  <span className="tile"><Icon name="leaf" size={22} /></span>
+                  <div className="min-w-0">
+                    <p className="text-sm text-slate-500">Chapter {c.number}</p>
+                    <h3 className="text-lg font-semibold leading-snug text-white">{c.title}</h3>
+                  </div>
+                </div>
+                <p className="text-sm leading-relaxed text-slate-400">{c.desc}</p>
+                <ul className="flex flex-wrap gap-2" aria-label="Syllabus topics covered">
+                  {c.topics.map((t) => <li key={t} className="chip">{t}</li>)}
+                </ul>
+                <span className="mt-auto flex items-center gap-2 pt-1 text-sm font-medium text-[rgb(var(--ac))]">Open chapter<Icon name="forward" size={16} /></span>
+              </Link>
             ))}
           </div>
         </section>

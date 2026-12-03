@@ -38,6 +38,7 @@ export default function ResultView({ att }: { att: AttemptView }) {
               <div key={k as string} className="rounded-xl border border-white/10 p-3"><dt className="text-xs text-slate-400">{k}</dt><dd className={`text-xl font-semibold tabular-nums ${c}`}>{v}</dd></div>
             ))}
           </dl>
+          {att.format === "exam" && <p className="mt-3 text-xs text-slate-500">Marking: +{att.marksCorrect} correct, {att.marksWrong} wrong, 0 skipped.</p>}
         </section>
       )}
 

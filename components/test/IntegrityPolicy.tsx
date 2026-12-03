@@ -5,7 +5,7 @@ import { RESTRICTION_HOURS, SWITCH_GRACE_SECONDS, TEST_MINUTES } from "@/lib/tes
 export default function IntegrityPolicy({ compact = false }: { compact?: boolean }) {
   return (
     <section aria-labelledby="policy-h" className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-5">
-      <h2 id="policy-h" className="flex items-center gap-2 text-base font-semibold text-amber-200"><Icon name="warn" size={18} />Rules and test integrity policy</h2>
+      <h2 id="policy-h" className="flex items-center gap-2 text-base font-semibold text-amber-200"><Icon name="warn" size={18} />Test integrity policy</h2>
       <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-200">
         <li><strong className="text-white">Stay on this screen.</strong> Switching tabs, apps or windows during the test is prohibited and treated as cheating.</li>
         <li><strong className="text-white">First time:</strong> your test ends immediately and is submitted with the answers you have given so far. The attempt is flagged for the admin.</li>

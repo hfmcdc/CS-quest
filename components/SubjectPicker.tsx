@@ -14,15 +14,15 @@ export default function SubjectPicker() {
         <p className="mt-5 text-lg text-slate-400">Pick a subject and start practising.</p>
       </header>
 
-      <div className="stagger grid w-full gap-3 sm:grid-cols-2">
+      <div className="stagger grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SUBJECTS.map((s) => (
-          <Link key={s.href} href={s.href} prefetch={false} className={`card card-link fx-spot ${s.theme} min-h-[5.5rem] flex-row items-center gap-4 p-4 text-left`}>
-            <span className="tile h-12 w-12 !rounded-xl !border-0"><Icon name={s.icon} size={24} /></span>
-            <span className="min-w-0 flex-1">
-              <span className="flex flex-wrap items-center gap-2 font-semibold text-white">{s.title}{s.id === "biology" && <LaunchBadge />}</span>
-              <span className="block text-sm text-slate-400">{s.note}</span>
+          <Link key={s.href} href={s.href} prefetch={false} className={`card card-link fx-spot ${s.theme} min-h-56 gap-4 p-6`}>
+            <span className="tile h-12 w-12"><Icon name={s.icon} size={24} /></span>
+            <span className="flex flex-wrap items-center gap-2 text-xl font-semibold text-white">{s.title}{s.id === "biology" && <LaunchBadge />}</span>
+            <span className="text-sm leading-relaxed text-slate-400">{s.note}</span>
+            <span className="mt-auto flex items-center gap-2 pt-3 text-sm font-medium text-[rgb(var(--ac))]">
+              {s.cta}<Icon name="forward" size={16} />
             </span>
-            <Icon name="forward" size={18} className="shrink-0 text-slate-500" />
           </Link>
         ))}
       </div>

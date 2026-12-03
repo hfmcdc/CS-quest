@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { readNav, writeNav } from "@/lib/navState";
 import { MATH_TOPICS, topicMeta } from "@/lib/maths/topics";
+import { EXAMPLES } from "@/lib/maths/examples";
+import { topicCounts } from "@/lib/maths/session";
+import { MATH_CARDS } from "@/lib/maths/flashcards";
 import type { MathTopicId } from "@/lib/maths/types";
 import PracticeView from "@/components/maths/PracticeView";
 import { LearnView, RevisionView } from "@/components/maths/StudyViews";
@@ -10,7 +13,7 @@ import MathFlashcards from "@/components/maths/MathFlashcards";
 import Icon, { type IconName } from "@/components/Icon";
 import ModeTabs from "@/components/ModeTabs";
 import BetaBanner from "@/components/BetaBanner";
-import { BackLink, PageHeader, RowCard } from "@/components/ui";
+import { BackLink, PageHeader } from "@/components/ui";
 
 type ModeId = "revision" | "learn" | "practice" | "challenge";
 type Screen = { name: "home" } | { name: "topic"; topic: MathTopicId; mode: ModeId } | { name: "cards"; topic: MathTopicId | "all" };
@@ -22,6 +25,7 @@ const MODES: { id: ModeId; label: string; icon: IconName; blurb: string }[] = [
   { id: "challenge", label: "Challenge", icon: "flame", blurb: "Harder exam-style problems from the same syllabus" },
 ];
 
+const cardCount = (id: MathTopicId) => MATH_CARDS.filter((c) => c.topic === id).length;
 
 export default function MathsQuest({ onExit }: { onExit: () => void }) {
   const [screen, setScreen] = useState<Screen>(() => readNav<Screen>("maths:screen", { name: "home" }));
@@ -41,10 +45,32 @@ export default function MathsQuest({ onExit }: { onExit: () => void }) {
           <button type="button" onClick={() => setScreen({ name: "cards", topic: "all" })} className="btn-ghost !border-[rgb(var(--ac)/.4)] !text-[rgb(var(--ac))]"><Icon name="cards" size={16} />Formula flashcards</button>
         </div>
         <PageHeader title="Maths" icon={<Icon name="sigma" size={24} />}>All {MATH_TOPICS.length} parts of the CBSE Class XII syllabus. Pick a chapter, revise, learn the method, then practise.</PageHeader>
-        <section className="stagger grid gap-2.5" aria-label="Maths topics">
-          {MATH_TOPICS.map((t) => (
-            <RowCard key={t.id} onClick={() => setScreen({ name: "topic", topic: t.id, mode: "practice" })} icon={t.icon} title={t.title} sub={t.chapter} />
-          ))}
+        <section className="stagger grid gap-4 md:grid-cols-2" aria-label="Maths topics">
+          {MATH_TOPICS.map((t) => {
+            const c = topicCounts(t.id);
+            return (
+              <article key={t.id} className="card flex flex-col gap-4 p-6">
+                <div className="flex items-center gap-3">
+                  <span className="tile text-2xl" aria-hidden="true">{t.icon}</span>
+                  <div className="min-w-0">
+                    <p className="text-sm text-slate-500">{t.chapter}</p>
+                    <h2 className="text-lg font-semibold leading-snug text-white">{t.title}</h2>
+                  </div>
+                </div>
+                <p className="text-sm leading-relaxed text-slate-400">{t.desc}</p>
+                <p className="text-xs text-slate-500" aria-label="Available activities">
+                  {EXAMPLES[t.id].length} worked examples · {c.practice} questions + {c.variations} random variations · {c.challenge} challenge · {cardCount(t.id)} flashcards
+                </p>
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "practice" })} className="btn-primary">Start practice</button>
+                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "revision" })} className="btn-ghost">Revise</button>
+                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "learn" })} className="btn-ghost">Examples</button>
+                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "challenge" })} className="btn-ghost">Challenge</button>
+                  <button type="button" onClick={() => setScreen({ name: "cards", topic: t.id })} className="btn-ghost">Flashcards</button>
+                </div>
+              </article>
+            );
+          })}
         </section>
         <p className="mt-10 text-center text-xs text-slate-500">
           Coverage follows the standard NCERT/CBSE Class XII syllabus, chapter by chapter. Questions are written for practice and are not copied from the textbook exercises. Nothing is saved.

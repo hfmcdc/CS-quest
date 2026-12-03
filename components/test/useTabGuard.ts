@@ -25,24 +25,16 @@ export function useTabGuard(id: string, active: boolean, onResult: (r: GuardResu
   useEffect(() => {
     if (!active) return;
     let hiddenAt: number | null = null;
-    let hiddenReport: Promise<void> = Promise.resolve();
 
     const onChange = async () => {
       if (document.visibilityState === "hidden") {
-        if (hiddenAt !== null) return;
         hiddenAt = Date.now();
-        // Keep the server's hidden/visible reports in order. If the visible report
-        // wins the network race, the later hidden report can leave a stale timer.
-        hiddenReport = hiddenReport
-          .then(() => report(id, "hidden", 0))
-          .then(() => undefined)
-          .catch(() => { /* the visible report still carries the measured time */ });
+        report(id, "hidden", 0).catch(() => { /* the visible report still carries the measured time */ });
         return;
       }
       if (hiddenAt === null) return;
       const ms = Date.now() - hiddenAt;
       hiddenAt = null;
-      await hiddenReport;
       for (let attempt = 0; attempt < 4; attempt++) {
         try { cb.current(await report(id, "visible", ms)); return; }
         catch { await new Promise((res) => setTimeout(res, 800 * (attempt + 1))); }
