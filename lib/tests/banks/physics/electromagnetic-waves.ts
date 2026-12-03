@@ -24,7 +24,7 @@ export const QS = [
   Q("The intensity of an EM wave of electric amplitude E₀ is", "½ ε₀ c E₀²", "ε₀ c E₀", "½ E₀² / ε₀ c", "ε₀ E₀ / c"),
   Q("An EM wave of energy U falling on a surface carries momentum", "U / c", "U c", "U / c²", "U²/c"),
   Q("The speed of an EM wave in a medium of relative permittivity εr and relative permeability μr is", "c / √(μr εr)", "c √(μr εr)", "c μr εr", "c / (μr εr)"),
-  Q("The Ampere–Maxwell law is", "∮ B·dl = μ₀(Ic + ε₀ dΦE/dt)", "∮ B·dl = μ₀ Ic only", "∮ E·dl = −dΦB/dt", "∮ B·dA = μ₀ q"),
+  Q("A plane electromagnetic wave travels along +x with its electric field along +y. Its magnetic field is along", "+z", "−z", "+y", "+x", "The direction of propagation is E × B: ŷ × ẑ = x̂, so B is along +z."),
   Q("While a capacitor charges, the displacement current between the plates equals", "the conduction current in the connecting wires", "zero", "twice the conduction current", "the square of the conduction current"),
   Q("Who first produced and detected radio waves in the laboratory?", "Hertz", "Maxwell", "Faraday", "Oersted"),
   Q("The relation between the speed, frequency and wavelength of a wave is", "c = fλ", "c = f/λ", "c = λ/f", "c = f²λ"),
@@ -40,7 +40,7 @@ export const QS = [
   Q("The electric field amplitude of an EM wave is 3 V/m. The magnetic field amplitude is", "10⁻⁸ T", "10⁻⁶ T", "9 × 10⁸ T", "10⁻¹⁰ T"),
   Q("An EM wave of frequency 10⁶ Hz belongs to the", "radio wave region", "microwave region", "infrared region", "visible region"),
   Q("The speed of light in a medium of refractive index 1.5 is", "2 × 10⁸ m/s", "4.5 × 10⁸ m/s", "3 × 10⁸ m/s", "1.5 × 10⁸ m/s"),
-  Q("The Poynting vector of an EM wave points along", "the direction of propagation", "the electric field", "the magnetic field", "the direction opposite to propagation"),
+  Q("The electromagnetic radiation commonly used to photograph bone fractures is", "X-rays", "microwaves", "radio waves", "infrared rays"),
   Q("The frequency of an EM wave when it enters a different medium", "remains the same", "increases", "decreases", "becomes zero"),
   Q("Which of these has the shortest wavelength?", "gamma rays", "ultraviolet rays", "microwaves", "infrared rays"),
 ];

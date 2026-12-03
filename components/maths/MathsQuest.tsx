@@ -50,11 +50,11 @@ export default function MathsQuest({ onExit }: { onExit: () => void }) {
             const c = topicCounts(t.id);
             return (
               <article key={t.id} className="card flex flex-col gap-4 p-6">
-                <div className="flex items-center gap-3 text-left">
+                <div className="flex items-center gap-3">
                   <span className="tile text-2xl" aria-hidden="true">{t.icon}</span>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0">
                     <p className="text-sm text-slate-500">{t.chapter}</p>
-                    <h2 className="text-base font-medium leading-snug text-slate-100">{t.title}</h2>
+                    <h2 className="text-lg font-semibold leading-snug text-white">{t.title}</h2>
                   </div>
                 </div>
                 <p className="text-sm leading-relaxed text-slate-400">{t.desc}</p>

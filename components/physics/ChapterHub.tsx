@@ -37,10 +37,8 @@ export default function ChapterHub({ slug }: { slug: string }) {
         <section className="stagger ph-features" aria-label="Learning features">
           {FEATURES.map((f) => (
             <Link key={f.id} href={physFeatureHref(slug, f.id)} prefetch={false} className="card card-link fx-spot fx-edge ph-feat">
-              <span className="flex w-full items-center gap-3 text-left">
-                <span className="tile"><Icon name={f.icon} size={22} /></span>
-                <h3 className="min-w-0 flex-1">{f.title}</h3>
-              </span>
+              <span className="tile"><Icon name={f.icon} size={22} /></span>
+              <h3>{f.title}</h3>
               <p>{f.desc}</p>
               <span className="ph-count">{countText(slug, f.id)}</span>
               <span className="ph-go">Open<Icon name="forward" size={16} /></span>

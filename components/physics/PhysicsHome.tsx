@@ -31,11 +31,10 @@ export default function PhysicsHome() {
                   <Link key={c.slug} href={physChapterHref(c.slug)} prefetch={false} className="card card-link fx-spot fx-edge ph-ch">
                     <div className="ph-ch-head">
                       <span className="ph-num" aria-hidden="true">{c.number}</span>
-                      <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ minWidth: 0 }}>
                         <p className="ph-eyebrow" style={{ margin: 0 }}>Chapter {c.number}</p>
                         <h3>{c.title}</h3>
                       </div>
-                      <Icon name="chevron" size={18} className="shrink-0 text-slate-500" />
                     </div>
                     <p>{c.desc}</p>
                     <div className="ph-foot">

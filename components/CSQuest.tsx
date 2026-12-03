@@ -178,14 +178,9 @@ export default function CSQuest() {
       <section className="stagger grid gap-4 md:grid-cols-3" aria-label="Practice areas">
         {TOPICS.map((t) => (
           <button key={t.id} onClick={() => setScreen(t.id)} className="card card-link group gap-1 p-6 text-left">
-            <span className="mb-2 flex w-full items-center gap-3">
-              <span className="tile text-2xl" aria-hidden="true">{t.icon}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-base font-medium leading-snug text-slate-100">{t.title}</span>
-                <span className="block text-xs text-slate-500">{t.sub}</span>
-              </span>
-              <Icon name="chevron" size={18} className="shrink-0 text-slate-500" />
-            </span>
+            <span className="tile mb-3 text-2xl" aria-hidden="true">{t.icon}</span>
+            <h2 className="text-lg font-semibold text-white">{t.title}</h2>
+            <p className="mb-2 text-xs text-slate-500">{t.sub}</p>
             <p className="mb-5 text-sm leading-relaxed text-slate-400">{t.desc}</p>
             <span className="mt-auto flex items-center gap-2 text-sm font-medium text-[rgb(var(--ac))]">Start practice<Icon name="forward" size={16} /></span>
           </button>
@@ -195,7 +190,7 @@ export default function CSQuest() {
         <button onClick={() => setScreen("flash")} className="card card-link w-full flex-row items-center gap-4 p-5 text-left">
           <span className="tile"><Icon name="cards" size={22} /></span>
           <span className="flex-1">
-            <span className="block text-base font-medium text-slate-100">Flashcards</span>
+            <span className="block text-lg font-semibold text-white">Flashcards</span>
             <span className="block text-sm text-slate-400">Quick revision of theory and commands for all three topics.</span>
           </span>
           <Icon name="forward" size={18} className="text-slate-500" />

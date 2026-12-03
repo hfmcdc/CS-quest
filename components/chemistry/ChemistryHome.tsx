@@ -15,13 +15,12 @@ export default function ChemistryHome() {
       <section className="stagger grid gap-4 md:grid-cols-2" aria-label="Chemistry chapters">
         {CHEM_CHAPTERS.map((c) => (
           <Link key={c.slug} href={chemChapterHref(c.slug)} className="card card-link gap-4 p-6">
-            <div className="flex items-center gap-3 text-left">
+            <div className="flex items-center gap-3">
               <span className="tile"><Icon name="flask" size={22} /></span>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0">
                 <p className="text-sm text-slate-500">Chapter {c.number}</p>
-                <h2 className="text-base font-medium leading-snug text-slate-100">{c.title}</h2>
+                <h2 className="text-lg font-semibold leading-snug text-white">{c.title}</h2>
               </div>
-              <Icon name="chevron" size={18} className="shrink-0 text-slate-500" />
             </div>
             <p className="text-sm leading-relaxed text-slate-400">{c.desc}</p>
             <ul className="flex flex-wrap gap-2" aria-label="Topics covered">
