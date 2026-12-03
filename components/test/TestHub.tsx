@@ -146,9 +146,10 @@ export default function TestHub() {
               <IntegrityPolicy />
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/15 p-4 text-sm text-slate-200">
                 <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
-                <span>I have read the instructions and the integrity policy, and I will stay on this screen until I submit.</span>
+                <span><strong className="text-white">I agree to the conditions.</strong> I have read the instructions and rules above, and I will stay on this screen until I submit my test.</span>
               </label>
               <button type="button" className="btn-primary w-full sm:w-auto" disabled={!agree || busy} onClick={start}>{busy ? "Preparing your test…" : `Start test · ${TEST_MINUTES}:00`}</button>
+              {!agree && <p className="text-sm text-slate-400">Tick the box above to agree to the conditions. The Start button unlocks after that.</p>}
             </div>
           )}
         </>
