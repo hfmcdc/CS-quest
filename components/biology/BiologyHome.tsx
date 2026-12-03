@@ -18,22 +18,15 @@ export default function BiologyHome() {
             <span>Unit {unit.numeral}: {unit.title}</span>
             <span className="text-sm font-normal text-slate-500">{unit.marks} marks in the theory paper</span>
           </h2>
-          <div className="stagger grid gap-4 md:grid-cols-2">
+          <div className="stagger grid gap-2.5">
             {chapters.map((c) => (
-              <Link key={c.slug} href={bioChapterHref(c.slug)} className="card card-link gap-4 p-6">
-                <div className="flex items-center gap-3">
-                  <span className="tile"><Icon name="leaf" size={22} /></span>
-                  <div className="min-w-0">
-                    <p className="text-sm text-slate-500">Chapter {c.number}</p>
-                    <h3 className="text-lg font-semibold leading-snug text-white">{c.title}</h3>
-                  </div>
-                </div>
-                <p className="text-sm leading-relaxed text-slate-400">{c.desc}</p>
-                <ul className="flex flex-wrap gap-2" aria-label="Syllabus topics covered">
-                  {c.topics.map((t) => <li key={t} className="chip">{t}</li>)}
-                </ul>
-                <span className="mt-auto flex items-center gap-2 pt-1 text-sm font-medium text-[rgb(var(--ac))]">Open chapter<Icon name="forward" size={16} /></span>
-              </Link>
+              <Link key={c.slug} href={bioChapterHref(c.slug)} prefetch={false} className="card card-link w-full flex-row items-center gap-3 p-4 text-left">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium text-slate-100">{c.title}</span>
+                      <span className="block text-sm text-slate-400">Chapter {c.number}</span>
+                    </span>
+                    <Icon name="chevron" size={18} className="shrink-0 text-slate-500" />
+                  </Link>
             ))}
           </div>
         </section>
