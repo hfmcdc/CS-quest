@@ -1,8 +1,7 @@
-import Link from "next/link";
 import Icon from "@/components/Icon";
 import BetaBanner from "@/components/BetaBanner";
-import { BackLink, PageHeader } from "@/components/ui";
-import { PHYS_CHAPTERS, WEIGHT_GROUPS, physChapterHref, weightLabel } from "@/lib/physics/chapters";
+import { BackLink, PageHeader, RowCard } from "@/components/ui";
+import { PHYS_CHAPTERS, WEIGHT_GROUPS, physChapterHref } from "@/lib/physics/chapters";
 
 /** Physics chapter list: all 14 chapters, grouped by the official CBSE unit groups. Static, so it renders instantly and prefetches with the route. */
 export default function PhysicsHome() {
@@ -26,22 +25,9 @@ export default function PhysicsHome() {
                 <h2>{g.unitLabel}</h2>
                 <p>{chs.length > 1 ? `Chapters ${first}–${last} together: ${g.marks} marks` : `Chapter ${first}: ${g.marks} marks`}</p>
               </div>
-              <div className="stagger ph-grid">
+              <div className="stagger grid gap-2.5">
                 {chs.map((c) => (
-                  <Link key={c.slug} href={physChapterHref(c.slug)} prefetch={false} className="card card-link fx-spot fx-edge ph-ch">
-                    <div className="ph-ch-head">
-                      <span className="ph-num" aria-hidden="true">{c.number}</span>
-                      <div style={{ minWidth: 0 }}>
-                        <p className="ph-eyebrow" style={{ margin: 0 }}>Chapter {c.number}</p>
-                        <h3>{c.title}</h3>
-                      </div>
-                    </div>
-                    <p>{c.desc}</p>
-                    <div className="ph-foot">
-                      <span className="ph-weight" title="Marks are shared by the whole unit group, not per chapter">{weightLabel(c.number)}</span>
-                      <span className="ph-go">Open<Icon name="forward" size={16} /></span>
-                    </div>
-                  </Link>
+                  <RowCard key={c.slug} href={physChapterHref(c.slug)} title={c.title} chip={`Chapter ${c.number}`} />
                 ))}
               </div>
             </section>
