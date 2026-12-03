@@ -24,7 +24,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 const SHOW_SPLASH = `document.documentElement.setAttribute("data-splash","1")`;
 
 /** Focus mode starts automatically on a chapter screen. Set before first paint so the menus never flash on a direct visit. */
-const FOCUS = `if(/^\\/(physics|chemistry|biology)\\/[^\\/]+/.test(location.pathname))document.documentElement.setAttribute("data-focus","on")`;
+const FOCUS = `if(/^\\/(physics|chemistry|biology)\\/[^\\/]+/.test(location.pathname))document.documentElement.setAttribute("data-focus","on");if(/^\\/test\\/[^\\/]+/.test(location.pathname)){document.documentElement.setAttribute("data-focus","on");document.documentElement.setAttribute("data-testrun","on")}`;
 
 /** Seasonal theme: apply before first paint, then remove it exactly at the India-time cutoff. */
 const SEASON = HALLOWEEN_ENABLED

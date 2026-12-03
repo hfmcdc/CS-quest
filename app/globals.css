@@ -366,6 +366,10 @@ html[data-splash="1"] .side-bar { visibility: hidden }
 html[data-focus="on"] .app-chrome { display: none }
 html[data-focus="on"] .app-main { padding-left: 0 !important; padding-top: 3.25rem }
 html[data-focus="on"] body { padding-bottom: 0 }
+/* Running test: one fixed screen. No menu padding, no page scroll; the question area, timer and Next / Submit fit the screen. */
+html[data-testrun="on"], html[data-testrun="on"] body { height: 100%; overflow: hidden; padding: 0 !important }
+html[data-testrun="on"] .app-main { padding: 0 !important; min-height: 0; height: 100% }
+html[data-testrun="on"] .app-main > .page-enter { height: 100% }
 .focus-exit { position: fixed; top: calc(env(safe-area-inset-top) + .75rem); left: .75rem; z-index: 60 }
 
 /* Progress bars (Home, Learn, Progress). */

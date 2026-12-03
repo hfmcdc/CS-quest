@@ -58,8 +58,9 @@ export default function TestRunner({ id }: { id: string }) {
 
   // ---- distraction-free: hide the app menus while the test is on screen
   useEffect(() => {
-    document.documentElement.setAttribute("data-focus", "on");
-    return () => document.documentElement.setAttribute("data-focus", "off");
+    const d = document.documentElement;
+    d.setAttribute("data-focus", "on"); d.setAttribute("data-testrun", "on");
+    return () => { d.setAttribute("data-focus", "off"); d.removeAttribute("data-testrun"); };
   }, []);
 
   // ---- leaving by accident (close tab, back) asks first
@@ -201,9 +202,9 @@ export default function TestRunner({ id }: { id: string }) {
         <div className="pbar !h-1 !rounded-none" aria-hidden><i style={{ width: `${(counts.answered / Math.max(1, counts.total)) * 100}%` }} /></div>
       </header>
 
-      <main className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 gap-4 overflow-y-auto px-3 py-3 sm:px-6 sm:py-4 lg:grid-cols-[1fr_17rem]">
+      <main className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 gap-4 overflow-y-auto px-3 py-2 sm:px-6 sm:py-4 lg:grid-cols-[1fr_17rem]">
         <section aria-labelledby="q-h" className="min-w-0">
-          <div className="card p-4 sm:p-6">
+          <div className="card p-3 sm:p-6">
             <div className="flex items-center justify-between gap-2">
               <h1 id="q-h" className="text-sm font-semibold text-[rgb(var(--ac))]">Question {idx + 1}</h1>
               <div className="flex items-center gap-2">
@@ -212,14 +213,14 @@ export default function TestRunner({ id }: { id: string }) {
                   className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${marked.has(q.id) ? "border-amber-300/50 bg-amber-300/10 text-amber-200" : "border-white/15 text-slate-400"}`}>{marked.has(q.id) ? "Marked" : "Mark for review"}</button>
               </div>
             </div>
-            <div className="mt-2 text-base leading-snug text-white sm:text-lg sm:leading-relaxed lg:text-xl"><Rich text={q.q} /></div>
+            <div className="mt-1.5 text-[15px] leading-snug text-white sm:text-lg sm:leading-relaxed lg:text-xl"><Rich text={q.q} /></div>
             {q.show && <pre className="mt-3 max-h-40 overflow-auto rounded-xl border border-white/10 bg-black/20 p-3 text-xs leading-relaxed text-slate-100 sm:text-sm">{q.show}</pre>}
-            <div className="mt-3 grid gap-2" role="group" aria-label="Answer choices">
+            <div className="mt-2 grid gap-1.5 sm:mt-3 sm:gap-2" role="group" aria-label="Answer choices">
               {q.options.map((o, i) => {
                 const on = chosen === i;
                 return (
                   <button key={i} type="button" aria-pressed={on} onClick={() => choose(q.id, i)}
-                    className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition active:scale-[.99] sm:text-base ${on ? "border-[rgb(var(--ac))] bg-[rgb(var(--ac)/.14)]" : "border-white/15 hover:border-white/30"} ${q.mono ? "font-mono !text-sm" : ""}`}>
+                    className={`flex min-h-11 items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm transition active:scale-[.99] sm:text-base ${on ? "border-[rgb(var(--ac))] bg-[rgb(var(--ac)/.14)]" : "border-white/15 hover:border-white/30"} ${q.mono ? "font-mono !text-sm" : ""}`}>
                     <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${on ? "border-[rgb(var(--ac))] bg-[rgb(var(--ac))] text-[color:var(--on-ac)]" : "border-white/25 text-slate-300"}`}>{L[i]}</span>
                     <span className="min-w-0 flex-1 leading-snug text-slate-100"><Rich text={o} /></span>
                   </button>
