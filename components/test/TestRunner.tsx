@@ -45,10 +45,20 @@ export default function TestRunner({ id }: { id: string }) {
       .then(async (r) => (r.ok ? r.json() : Promise.reject(r.status === 404 ? "This test was not found." : (await r.json().catch(() => ({}))).error ?? "Could not load the test.")))
       .then((a: AttemptView) => {
         if (dead) return;
+        if (!a || !Array.isArray(a.questions) || a.questions.length === 0 || !a.questions.every((q) =>
+          q && typeof q.id === "string" && typeof q.q === "string" && Array.isArray(q.options) && q.options.length > 0,
+        )) {
+          setError("The test questions could not be loaded. Return to tests and start again.");
+          return;
+        }
         setAtt(a); setAnswers(a.answers ?? {});
         if (a.violation) { setViolation({ strike: a.violation.strike, restrictedUntil: a.violation.restrictedUntil }); return; }
         if (a.status !== "in_progress") { setFinal(a); return; }
         const left = Date.parse(a.expiresAt) - Date.parse(a.now);
+        if (!Number.isFinite(left)) {
+          setError("The test timer could not be loaded. Return to tests and start again.");
+          return;
+        }
         deadline.current = { perf: performance.now() + left, epoch: Date.now() + left };
         setRemaining(left);
       })
@@ -58,14 +68,21 @@ export default function TestRunner({ id }: { id: string }) {
 
   // ---- distraction-free: hide the app menus while the test is on screen
   useEffect(() => {
-    document.documentElement.setAttribute("data-focus", "on");
-    const prev = { html: document.documentElement.style.overscrollBehavior, body: document.body.style.overflow };
-    document.documentElement.style.overscrollBehavior = "none"; // no pull-to-refresh or bounce during the test
-    document.body.style.overflow = "hidden";                     // the page never scrolls; the layout below is fixed
+    const root = document.documentElement;
+    const prev = {
+      focus: root.getAttribute("data-focus"),
+      testScreen: root.getAttribute("data-test-screen"),
+      overscroll: root.style.overscrollBehavior,
+    };
+    root.setAttribute("data-focus", "on");
+    root.setAttribute("data-test-screen", "on");
+    root.style.overscrollBehavior = "none"; // no pull-to-refresh or bounce during the test
     return () => {
-      document.documentElement.setAttribute("data-focus", "off");
-      document.documentElement.style.overscrollBehavior = prev.html;
-      document.body.style.overflow = prev.body;
+      if (prev.focus === null) root.removeAttribute("data-focus");
+      else root.setAttribute("data-focus", prev.focus);
+      if (prev.testScreen === null) root.removeAttribute("data-test-screen");
+      else root.setAttribute("data-test-screen", prev.testScreen);
+      root.style.overscrollBehavior = prev.overscroll;
     };
   }, []);
 
@@ -153,6 +170,7 @@ export default function TestRunner({ id }: { id: string }) {
     const h = (e: KeyboardEvent) => {
       if (!att || (e.target as HTMLElement)?.tagName === "INPUT") return;
       const q = att.questions[idx];
+      if (!q) return;
       if (e.key === "ArrowRight") setIdx((i) => Math.min(att.questions.length - 1, i + 1));
       else if (e.key === "ArrowLeft") setIdx((i) => Math.max(0, i - 1));
       else { const n = "1234".indexOf(e.key); const m = "abcd".indexOf(e.key.toLowerCase()); const k = n >= 0 ? n : m; if (k >= 0 && k < q.options.length) choose(q.id, k); }
@@ -162,8 +180,9 @@ export default function TestRunner({ id }: { id: string }) {
   });
 
   const counts = useMemo(() => {
-    const total = att?.questions.length ?? 0;
-    const answered = att ? att.questions.filter((q) => answers[q.id] !== undefined).length : 0;
+    const questions = Array.isArray(att?.questions) ? att.questions : [];
+    const total = questions.length;
+    const answered = questions.filter((q) => answers[q.id] !== undefined).length;
     return { total, answered, unanswered: total - answered, markedCount: marked.size };
   }, [att, answers, marked]);
 
@@ -171,8 +190,10 @@ export default function TestRunner({ id }: { id: string }) {
   if (violation) return <ViolationScreen strike={violation.strike} restrictedUntil={violation.restrictedUntil} />;
   if (final) return <ResultView att={final} />;
   if (!att || remaining === null) return <main className="mx-auto max-w-xl px-5 py-16 text-slate-400">Loading your test…</main>;
+  if (!Array.isArray(att.questions) || att.questions.length === 0) return <main className="mx-auto max-w-xl px-5 py-16"><p role="alert" className="card p-5 text-rose-300">No questions were returned for this test. Return to tests and start again.</p><a href="/test" className="btn-ghost mt-4 inline-flex">Back to tests</a></main>;
 
   const q = att.questions[idx];
+  if (!q) return <main className="mx-auto max-w-xl px-5 py-16"><p role="alert" className="card p-5 text-rose-300">This question is unavailable. Return to tests and resume the attempt.</p><a href="/test" className="btn-ghost mt-4 inline-flex">Back to tests</a></main>;
   const chosen = answers[q.id];
   const low = remaining < 5 * 60_000, critical = remaining < 60_000;
   const timeTone = critical ? "text-rose-300 border-rose-400/50 bg-rose-400/10" : low ? "text-amber-300 border-amber-400/40 bg-amber-400/10" : "text-white border-white/15";
@@ -194,7 +215,7 @@ export default function TestRunner({ id }: { id: string }) {
   const Legend = <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400"><span>Filled = answered</span><span>● Marked for review</span></p>;
 
   return (
-    <div className={`${SUBJECT_THEME[att.subject]} fixed inset-0 flex flex-col overflow-hidden`}>
+    <div className={`${SUBJECT_THEME[att.subject]} flex h-[100dvh] flex-col overflow-hidden`}>
       <header className="z-30 shrink-0 border-b border-white/10" style={{ paddingTop: "env(safe-area-inset-top)", background: "var(--bg)" }}>
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:px-6">
           <div className="min-w-0 flex-1">
