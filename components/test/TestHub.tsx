@@ -8,14 +8,14 @@ import { BackLink, PageHeader } from "@/components/ui";
 import IntegrityPolicy from "@/components/test/IntegrityPolicy";
 import { SUBJECTS } from "@/lib/subjects";
 import { SUBJECT_THEME, type StudySubject } from "@/lib/access";
-import { FORMAT_INFO, TEST_FORMATS, TEST_MINUTES, TEST_QUESTIONS, type TestFormat } from "@/lib/tests/config";
+import { FORMAT_INFO, TEST_MINUTES, TEST_QUESTIONS, type TestFormat } from "@/lib/tests/config";
 import type { CatalogSubject } from "@/lib/tests/types";
 
-type Step = "subject" | "chapter" | "format" | "confirm";
+type Step = "subject" | "chapter" | "confirm";
 interface Catalog { subjects: CatalogSubject[]; activeAttemptId: string | null }
 
-const STEPS: Step[] = ["subject", "chapter", "format", "confirm"];
-const STEP_LABEL: Record<Step, string> = { subject: "Subject", chapter: "Chapter", format: "Format", confirm: "Start" };
+const STEPS: Step[] = ["subject", "chapter", "confirm"];
+const STEP_LABEL: Record<Step, string> = { subject: "Subject", chapter: "Chapter", confirm: "Start" };
 
 export default function TestHub() {
   const router = useRouter();
@@ -53,7 +53,7 @@ export default function TestHub() {
   return (
     <main className="page-enter mx-auto max-w-3xl px-5 py-6 sm:py-10">
       <PageHeader eyebrow="Test" title="Chapter test" icon={<Icon name="target" size={24} />}>
-        {TEST_QUESTIONS} questions in {TEST_MINUTES} minutes. Pick a subject, a chapter and a format.
+        {TEST_QUESTIONS} questions in {TEST_MINUTES} minutes. Pick a subject and a chapter.
       </PageHeader>
 
       {error && <p role="alert" className="card mb-4 p-4 text-rose-300">{error}</p>}
@@ -69,7 +69,7 @@ export default function TestHub() {
 
       {cat && (
         <>
-          <ol className="mb-5 grid grid-cols-4 gap-1.5" aria-label="Steps">
+          <ol className="mb-5 grid grid-cols-3 gap-1.5" aria-label="Steps">
             {STEPS.map((s, i) => (
               <li key={s} aria-current={s === step ? "step" : undefined} className={`rounded-lg px-2 py-1.5 text-center text-xs font-medium ${i <= STEPS.indexOf(step) ? "bg-[rgb(var(--ac)/.16)] text-[rgb(var(--ac))]" : "border border-white/10 text-slate-500"}`}>{STEP_LABEL[s]}</li>
             ))}
@@ -102,7 +102,7 @@ export default function TestHub() {
               <ul className="stagger grid gap-2.5">
                 {sub.chapters.map((c) => (
                   <li key={c.id}>
-                    <button type="button" disabled={!c.available} onClick={() => { setChapter(c.id); setStep("format"); }}
+                    <button type="button" disabled={!c.available} onClick={() => { setChapter(c.id); setFormat("mcq"); setAgree(false); setStep("confirm"); }}
                       className="card card-link w-full flex-row items-center gap-3 p-4 text-left disabled:opacity-50">
                       <span className="min-w-0 flex-1 font-medium text-slate-100">{c.title}</span>
                       <span className="chip shrink-0 border-white/15 text-slate-400">{c.available ? "Ready" : "Coming soon"}</span>
@@ -110,22 +110,6 @@ export default function TestHub() {
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
-
-          {step === "format" && sub && chap && (
-            <div className={SUBJECT_THEME[sub.id]}>
-              <h2 className="mb-1 text-lg font-semibold text-white">{chap.title}</h2>
-              <p className="mb-3 text-sm text-slate-400">{sub.label} · choose a format</p>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {TEST_FORMATS.map((f) => (
-                  <button key={f} type="button" onClick={() => { setFormat(f); setAgree(false); setStep("confirm"); }} className="card card-link fx-spot items-start gap-2 p-5 text-left">
-                    <span className="text-lg font-semibold text-white">{FORMAT_INFO[f].label}</span>
-                    <span className="text-sm leading-relaxed text-slate-400">{FORMAT_INFO[f].tagline}</span>
-                    <span className="chip chip-ac mt-1">{TEST_MINUTES} minutes</span>
-                  </button>
-                ))}
-              </div>
             </div>
           )}
 
@@ -138,7 +122,7 @@ export default function TestHub() {
                 <h3 className="mt-4 text-sm font-semibold text-white">Instructions</h3>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-300">
                   <li>{TEST_QUESTIONS} multiple-choice questions, one correct answer each. The {TEST_MINUTES}-minute countdown starts the moment you press Start.</li>
-                  <li>{format === "exam" ? "Marking: +4 for a correct answer, −1 for a wrong answer, 0 if left unanswered." : "Marking: 1 mark for a correct answer. No negative marking."}</li>
+                  <li>Marking: 1 mark for each correct answer. There is no negative marking, so a wrong or skipped answer scores 0.</li>
                   <li>Move between questions freely, change answers any time, and use the question map to jump.</li>
                   <li>Answers are saved as you go. At zero the test is submitted automatically.</li>
                 </ul>
@@ -146,9 +130,10 @@ export default function TestHub() {
               <IntegrityPolicy />
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/15 p-4 text-sm text-slate-200">
                 <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
-                <span>I have read the instructions and the integrity policy, and I will stay on this screen until I submit.</span>
+                <span><strong className="text-white">I agree to the conditions.</strong> I have read the instructions and rules above, and I will stay on this screen until I submit my test.</span>
               </label>
               <button type="button" className="btn-primary w-full sm:w-auto" disabled={!agree || busy} onClick={start}>{busy ? "Preparing your test…" : `Start test · ${TEST_MINUTES}:00`}</button>
+              {!agree && <p className="text-sm text-slate-400">Tick the box above to agree to the conditions. The Start button unlocks after that.</p>}
             </div>
           )}
         </>

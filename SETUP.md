@@ -41,7 +41,7 @@ How the rules work:
 | Rule | Where it is enforced |
 | --- | --- |
 | 40 questions, 35 minutes, deadline set at start | `test_start()`; only the database clock counts, the on-screen timer is display only |
-| Marking: exam-style +4 / -1, MCQ +1 / 0 | Stored per attempt at start; `_test_grade()` grades server-side |
+| Marking: 40 MCQs, 1 mark each, no negative marking | Stored per attempt at start; `_test_grade()` grades server-side |
 | One test at a time, no double submit | Unique index on active attempts; `test_submit()` returns the stored result on a repeat |
 | Answers never reach the browser during a test | Answer key is stored in the attempt; the client payload has none |
 | Tab switch (hidden over 3 s) ends the test, flagged for review | `test_report()` / `_test_violation()`; incident rows are append-only |

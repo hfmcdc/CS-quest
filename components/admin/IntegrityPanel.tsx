@@ -7,7 +7,7 @@ import { setUserStatus } from "@/components/admin/common";
 
 interface Incident {
   testId: string; userId: string; email: string; name: string | null;
-  subject: StudySubject; chapter: string; chapterTitle: string; format: "exam" | "mcq";
+  subject: StudySubject; chapter: string; chapterTitle: string; format: string;
   switches: number; status: "in_progress" | "submitted" | "expired" | "terminated";
   integrity: string; review: "none" | "pending" | "valid" | "invalidated"; note: string | null; reviewedAt: string | null;
   startedAt: string; submittedAt: string | null; score: number | null; maxScore: number;
