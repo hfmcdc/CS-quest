@@ -24,20 +24,11 @@ const TABS: { href: string; label: string; icon: IconName; match: (p: string) =>
   { href: "/settings", label: "Settings", icon: "settings", match: (p) => p === "/settings" },
 ];
 
-/** Laptop top bar: the same pages plus Tests, as its own link. */
-const DESK_TABS: { href: string; label: string; match: (p: string) => boolean }[] = [
-  { href: "/", label: "Home", match: (p) => p === "/" },
-  { href: "/learn", label: "Learn", match: (p) => p === "/learn" || subjectFromPath(p) !== null },
-  { href: "/test", label: "Tests", match: (p) => p === "/test" || p.startsWith("/test/") },
-  { href: "/stats", label: "Progress", match: (p) => p === "/stats" },
-  { href: "/settings", label: "Settings", match: (p) => p === "/settings" },
-];
-
 const GATE_PAGES = ["/signup", "/blocked"];
 const toggleFocus = () => window.dispatchEvent(new Event(FOCUS_TOGGLE_EVENT));
 
 /** Persistent app chrome, hidden as one piece by Focus mode (.app-chrome).
- *  Laptop: a sticky top bar. Phone: a slim top bar plus a four-tab bar. It lives in the root layout, so it never remounts while moving between screens. */
+ *  Desktop: a navy sidebar. Phone: a slim top bar plus a four-tab bar. It lives in the root layout, so it never remounts while moving between screens. */
 export default function AppNav() {
   const path = usePathname() || "/";
   useEffect(() => { setMusicMood(moodForPath(path)); }, [path]); // each subject gets its own music
@@ -50,32 +41,31 @@ export default function AppNav() {
     <div className="app-chrome">
       <CardSpotlight />
 
-      {/* Laptop: a sticky top bar with the logo, page links and the account tools. */}
-      <header className="top-bar force-dark hidden md:block">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-6">
-          <Link href="/" prefetch={false} aria-label="Quest MC home" className="flex shrink-0 items-center gap-2.5">
-            <span className="inline-flex shrink-0 rounded-[24%] ring-1 ring-white/15" style={{ lineHeight: 0 }}><Logo size={34} /></span>
-            <Wordmark className="text-lg text-white" />
-          </Link>
-          <nav aria-label="Main menu" className="flex items-center gap-1">
-            {DESK_TABS.map((t) => (
-              <Link key={t.href} href={t.href} prefetch={false} aria-current={t.match(path) ? "page" : undefined} className="top-link">{t.label}</Link>
-            ))}
-            {isAdmin && <Link href="/admin" prefetch={false} aria-current={path.startsWith("/admin") ? "page" : undefined} className="top-link">Admin</Link>}
-          </nav>
-          <div className="ml-auto flex items-center gap-1">
-            {canFocus && (
-              <button type="button" onClick={toggleFocus} aria-label="Start focus mode" className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 hover:bg-white/[0.08]">
-                <Icon name="target" size={20} />
-              </button>
-            )}
-            <NotificationBell />
-            <MusicToggle />
-            <SoundToggle />
-            <ProfileMenu />
-          </div>
+      {/* Laptop: a slim icon rail that opens when the pointer moves onto it and folds back to icons when it leaves. */}
+      <aside className="side-bar force-dark hidden md:flex" aria-label="Main">
+        <Link href="/" prefetch={false} aria-label="Quest MC home" className="side-btn mb-3 !h-12">
+          <span className="inline-flex shrink-0 rounded-[24%] ring-1 ring-white/15" style={{ lineHeight: 0, marginLeft: "-.1rem" }}><Logo size={38} /></span>
+          <span className="side-label"><Wordmark className="text-lg text-white" /></span>
+        </Link>
+        <nav aria-label="Main menu" className="flex flex-col gap-1.5">
+          {TABS.map((t) => (
+            <Link key={t.href} href={t.href} prefetch={false} aria-label={t.label} aria-current={t.match(path) ? "page" : undefined} className="side-link">
+              <Icon name={t.icon} size={22} /><span className="side-label">{t.label}</span>
+            </Link>
+          ))}
+          {isAdmin && (
+            <Link href="/admin" prefetch={false} aria-label="Admin" aria-current={path.startsWith("/admin") ? "page" : undefined} className="side-link">
+              <Icon name="compass" size={22} /><span className="side-label">Admin</span>
+            </Link>
+          )}
+        </nav>
+        <div className="mt-auto flex flex-col gap-1">
+          {canFocus && <button type="button" onClick={toggleFocus} aria-label="Focus mode" className="side-btn"><Icon name="target" size={22} /><span className="side-label">Focus mode</span></button>}
+          <NotificationBell labelled />
+          <div className="side-icons"><MusicToggle /><SoundToggle /></div>
+          <ProfileMenu placement="rail" />
         </div>
-      </header>
+      </aside>
 
       {/* Phone top bar */}
       <header className="nav-bar md:hidden">
