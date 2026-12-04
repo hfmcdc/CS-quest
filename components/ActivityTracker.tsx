@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { isGuestNow } from "@/lib/guest";
 import { FLUSH_MS, IDLE_MS, STUDY_SUBJECTS, subjectFromPath, type StudySubject } from "@/lib/access";
 
 /**
@@ -41,7 +40,6 @@ export default function ActivityTracker() {
     }, 1000);
 
     const flush = (useBeacon = false) => {
-      if (isGuestNow()) { pending.current = {}; return; } // visitors who are not signed in earn no study time
       const body: Partial<Record<StudySubject, number>> = {};
       for (const s of STUDY_SUBJECTS) {
         const sec = Math.floor((pending.current[s] ?? 0) / 1000);

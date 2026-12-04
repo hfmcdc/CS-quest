@@ -7,8 +7,7 @@ import { biologyLocked, isBiologyPath } from "@/lib/launch";
  * The gate. Runs on the server before ANY page or API route is served (Vercel runs it ahead of the static cache),
  * so access is enforced here and in the database, never only in the browser.
  *
- *   anonymous / pending  -> a guest: may look at the home, Learn, Test and subject lists; every screen that holds learning content
- *                           or a test is shown as a blurred "Sign in to unlock" page (/locked). All data (API) stays closed.
+ *   anonymous / pending  -> only /signup (Google sign-up) and the sign-in routes
  *   blocked              -> only /blocked
  *   active               -> the whole app (not /admin)
  *   admin                -> everything
@@ -16,9 +15,6 @@ import { biologyLocked, isBiologyPath } from "@/lib/launch";
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)"],
 };
-
-/** Pages a visitor can look at without signing in: the lists only. */
-const GUEST_OPEN = new Set(["/", "/learn", "/test", "/computer", "/maths", "/chemistry", "/physics", "/biology"]);
 
 const json = (body: object, status: number) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -69,10 +65,7 @@ export async function middleware(request: NextRequest) {
     return isApi ? deny(403, "Access paused") : go("/blocked");
   }
 
-  // anonymous / pending (a guest): the data stays closed, the lists are open, the content is locked.
+  // anonymous (not signed in yet)
   if (pathname === "/signup") return pass();
-  if (isApi) return deny(state === "anonymous" ? 401 : 403, "Sign in required");
-  if (GUEST_OPEN.has(pathname) || pathname === "/locked") return pass();
-  // Anything else a guest opens (a chapter, a feature, a test, progress, settings...) shows the blurred unlock page; the address stays the same.
-  return withCookies(getResponse(), NextResponse.rewrite(new URL("/locked", request.url)));
+  return isApi ? deny(state === "anonymous" ? 401 : 403, "Sign in required") : go("/signup");
 }
