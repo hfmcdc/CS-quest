@@ -12,6 +12,7 @@ import { celebrate, playSound } from "@/lib/fx";
 import BetaBanner, { IG_URL } from "@/components/BetaBanner";
 import { BackLink, DifficultyMeter, PageHeader } from "@/components/ui";
 import { markDone } from "@/lib/progressClient";
+import { guard, useIsGuest } from "@/lib/guest";
 
 
 function Instagram() {
@@ -168,8 +169,10 @@ function Practice({ topic, onExit }: { topic: Topic; onExit: () => void }) {
 export default function CSQuest() {
   const [screen, setScreen] = useState<"home" | "flash" | Topic>(() => readNav<"home" | "flash" | Topic>("cs:screen", "home"));
   useEffect(() => { writeNav("cs:screen", screen); }, [screen]);
-  if (screen === "flash") return <><BetaBanner /><Flashcards onExit={() => setScreen("home")} /></>;
-  if (screen !== "home") return <><BetaBanner /><Practice key={screen} topic={screen} onExit={() => setScreen("home")} /></>;
+  const guest = useIsGuest();
+  const view = guest ? "home" : screen; // a visitor who is not signed in only ever sees this list
+  if (view === "flash") return <><BetaBanner /><Flashcards onExit={() => setScreen("home")} /></>;
+  if (view !== "home") return <><BetaBanner /><Practice key={view} topic={view} onExit={() => setScreen("home")} /></>;
   return (
     <>
     <BetaBanner />
@@ -177,7 +180,7 @@ export default function CSQuest() {
       <PageHeader title="Computer Science" icon={<Icon name="code" size={24} />}>Practice for CBSE Class XII. Pick an area and start.</PageHeader>
       <section className="stagger grid gap-4 md:grid-cols-3" aria-label="Practice areas">
         {TOPICS.map((t) => (
-          <button key={t.id} onClick={() => setScreen(t.id)} className="card card-link group gap-1 p-6 text-left">
+          <button key={t.id} onClick={() => guard(() => setScreen(t.id))} className="card card-link group gap-1 p-6 text-left">
             <span className="tile mb-3 text-2xl" aria-hidden="true">{t.icon}</span>
             <h2 className="text-lg font-semibold text-white">{t.title}</h2>
             <p className="mb-2 text-xs text-slate-500">{t.sub}</p>
@@ -187,7 +190,7 @@ export default function CSQuest() {
         ))}
       </section>
       <section className="a-rise mt-4" style={{ animationDelay: ".3s" }} aria-label="Flashcards">
-        <button onClick={() => setScreen("flash")} className="card card-link w-full flex-row items-center gap-4 p-5 text-left">
+        <button onClick={() => guard(() => setScreen("flash"))} className="card card-link w-full flex-row items-center gap-4 p-5 text-left">
           <span className="tile"><Icon name="cards" size={22} /></span>
           <span className="flex-1">
             <span className="block text-lg font-semibold text-white">Flashcards</span>

@@ -6,8 +6,10 @@ import AppPrefetcher from "@/components/AppPrefetcher";
 import AppNav from "@/components/AppNav";
 import ActivityTracker from "@/components/ActivityTracker";
 import ResumeTracker from "@/components/ResumeTracker";
+import SiteFooter from "@/components/SiteFooter";
 import FocusMode from "@/components/FocusMode";
 import ReminderManager from "@/components/ReminderManager";
+import GuestLockHost from "@/components/GuestLock";
 import { HALLOWEEN_ENABLED, HALLOWEEN_END_AT } from "@/lib/seasonal";
 import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
 
@@ -41,11 +43,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FirstVisitSplash />
         <AppNav />
         <div className="app-main">{children}</div>
+        <SiteFooter />
         <FocusMode />
         <AppPrefetcher />
         <ActivityTracker />
         <ResumeTracker />
         <ReminderManager />
+        <GuestLockHost />
       </body>
     </html>
   );

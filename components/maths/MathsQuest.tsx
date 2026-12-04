@@ -14,6 +14,7 @@ import Icon, { type IconName } from "@/components/Icon";
 import ModeTabs from "@/components/ModeTabs";
 import BetaBanner from "@/components/BetaBanner";
 import { BackLink, PageHeader } from "@/components/ui";
+import { guard, useIsGuest } from "@/lib/guest";
 
 type ModeId = "revision" | "learn" | "practice" | "challenge";
 type Screen = { name: "home" } | { name: "topic"; topic: MathTopicId; mode: ModeId } | { name: "cards"; topic: MathTopicId | "all" };
@@ -30,19 +31,21 @@ const cardCount = (id: MathTopicId) => MATH_CARDS.filter((c) => c.topic === id).
 export default function MathsQuest({ onExit }: { onExit: () => void }) {
   const [screen, setScreen] = useState<Screen>(() => readNav<Screen>("maths:screen", { name: "home" }));
   useEffect(() => { writeNav("maths:screen", screen); }, [screen]);
+  const guest = useIsGuest();
+  const view: Screen = guest ? { name: "home" } : screen; // a visitor who is not signed in only ever sees the topic list
 
-  if (screen.name === "cards") {
-    return <><BetaBanner /><MathFlashcards key={screen.topic} initial={screen.topic} onBack={() => setScreen({ name: "home" })} onMain={onExit} /></>;
+  if (view.name === "cards") {
+    return <><BetaBanner /><MathFlashcards key={view.topic} initial={view.topic} onBack={() => setScreen({ name: "home" })} onMain={onExit} /></>;
   }
 
-  if (screen.name === "home") {
+  if (view.name === "home") {
     return (
       <>
       <BetaBanner />
       <main className="theme-maths mx-auto max-w-5xl px-4 py-8 sm:py-12">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-2">
           <BackLink onClick={onExit}>Home</BackLink>
-          <button type="button" onClick={() => setScreen({ name: "cards", topic: "all" })} className="btn-ghost !border-[rgb(var(--ac)/.4)] !text-[rgb(var(--ac))]"><Icon name="cards" size={16} />Formula flashcards</button>
+          <button type="button" onClick={() => guard(() => setScreen({ name: "cards", topic: "all" }))} className="btn-ghost !border-[rgb(var(--ac)/.4)] !text-[rgb(var(--ac))]"><Icon name="cards" size={16} />Formula flashcards</button>
         </div>
         <PageHeader title="Maths" icon={<Icon name="sigma" size={24} />}>All {MATH_TOPICS.length} parts of the CBSE Class XII syllabus. Pick a chapter, revise, learn the method, then practise.</PageHeader>
         <section className="stagger grid gap-4 md:grid-cols-2" aria-label="Maths topics">
@@ -62,11 +65,11 @@ export default function MathsQuest({ onExit }: { onExit: () => void }) {
                   {EXAMPLES[t.id].length} worked examples · {c.practice} questions + {c.variations} random variations · {c.challenge} challenge · {cardCount(t.id)} flashcards
                 </p>
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
-                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "practice" })} className="btn-primary">Start practice</button>
-                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "revision" })} className="btn-ghost">Revise</button>
-                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "learn" })} className="btn-ghost">Examples</button>
-                  <button type="button" onClick={() => setScreen({ name: "topic", topic: t.id, mode: "challenge" })} className="btn-ghost">Challenge</button>
-                  <button type="button" onClick={() => setScreen({ name: "cards", topic: t.id })} className="btn-ghost">Flashcards</button>
+                  <button type="button" onClick={() => guard(() => setScreen({ name: "topic", topic: t.id, mode: "practice" }))} className="btn-primary">Start practice</button>
+                  <button type="button" onClick={() => guard(() => setScreen({ name: "topic", topic: t.id, mode: "revision" }))} className="btn-ghost">Revise</button>
+                  <button type="button" onClick={() => guard(() => setScreen({ name: "topic", topic: t.id, mode: "learn" }))} className="btn-ghost">Examples</button>
+                  <button type="button" onClick={() => guard(() => setScreen({ name: "topic", topic: t.id, mode: "challenge" }))} className="btn-ghost">Challenge</button>
+                  <button type="button" onClick={() => guard(() => setScreen({ name: "cards", topic: t.id }))} className="btn-ghost">Flashcards</button>
                 </div>
               </article>
             );
@@ -80,7 +83,7 @@ export default function MathsQuest({ onExit }: { onExit: () => void }) {
     );
   }
 
-  const { topic, mode } = screen;
+  const { topic, mode } = view;
   const meta = topicMeta(topic);
   const current = MODES.find((m) => m.id === mode)!;
 
