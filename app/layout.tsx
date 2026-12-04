@@ -8,6 +8,7 @@ import ActivityTracker from "@/components/ActivityTracker";
 import ResumeTracker from "@/components/ResumeTracker";
 import FocusMode from "@/components/FocusMode";
 import ReminderManager from "@/components/ReminderManager";
+import GuestLockHost from "@/components/GuestLock";
 import { HALLOWEEN_ENABLED, HALLOWEEN_END_AT } from "@/lib/seasonal";
 import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ActivityTracker />
         <ResumeTracker />
         <ReminderManager />
+        <GuestLockHost />
       </body>
     </html>
   );

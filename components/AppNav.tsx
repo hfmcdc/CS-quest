@@ -11,6 +11,7 @@ import MusicToggle from "@/components/MusicToggle";
 import ProfileMenu from "@/components/ProfileMenu";
 import NotificationBell from "@/components/NotificationBell";
 import { useCached } from "@/lib/userCache";
+import { useIsGuest } from "@/lib/guest";
 import { FOCUS_TOGGLE_EVENT } from "@/components/FocusMode";
 import { moodForPath, setMusicMood } from "@/lib/music";
 import { subjectFromPath } from "@/lib/access";
@@ -34,6 +35,7 @@ export default function AppNav() {
   useEffect(() => { setMusicMood(moodForPath(path)); }, [path]); // each subject gets its own music
   const hidden = GATE_PAGES.includes(path); // the prank / code page and the blocked screen have no app chrome
   const isAdmin = useCached<{ state?: string }>("me", "/api/me").data?.state === "admin";
+  const guest = useIsGuest();
   if (hidden) return null;
 
   const canFocus = subjectFromPath(path) !== null; // study screens only
@@ -60,10 +62,10 @@ export default function AppNav() {
           )}
         </nav>
         <div className="mt-auto flex flex-col gap-1">
-          {canFocus && <button type="button" onClick={toggleFocus} aria-label="Focus mode" className="side-btn"><Icon name="target" size={22} /><span className="side-label">Focus mode</span></button>}
-          <NotificationBell labelled />
+          {canFocus && !guest && <button type="button" onClick={toggleFocus} aria-label="Focus mode" className="side-btn"><Icon name="target" size={22} /><span className="side-label">Focus mode</span></button>}
+          {!guest && <NotificationBell labelled />}
           <div className="side-icons"><MusicToggle /><SoundToggle /></div>
-          <ProfileMenu placement="rail" />
+          {guest ? <Link href="/signup" prefetch={false} aria-label="Sign in" className="side-btn"><Icon name="user" size={22} /><span className="side-label">Sign in</span></Link> : <ProfileMenu placement="rail" />}
         </div>
       </aside>
 
@@ -73,13 +75,13 @@ export default function AppNav() {
           <Link href="/" prefetch={false} aria-label="Quest MC home" className="text-cyan-200"><Wordmark className="text-lg" /></Link>
           <div className="flex items-center">
             {isAdmin && <Link href="/admin" prefetch={false} className="btn-ghost mr-1 !min-h-9 !px-3 text-xs">Admin</Link>}
-            <NotificationBell />
-            {canFocus && (
+            {!guest && <NotificationBell />}
+            {canFocus && !guest && (
               <button type="button" onClick={toggleFocus} aria-label="Start focus mode" className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-white/[0.06]">
                 <Icon name="target" size={20} />
               </button>
             )}
-            <ProfileMenu />
+            {guest ? <Link href="/signup" prefetch={false} className="btn-primary !min-h-9 !px-4 text-sm">Sign in</Link> : <ProfileMenu />}
           </div>
         </div>
       </header>

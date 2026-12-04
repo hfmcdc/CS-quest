@@ -7,6 +7,7 @@ import Icon from "@/components/Icon";
 import { BackLink, PageHeader } from "@/components/ui";
 import IntegrityPolicy from "@/components/test/IntegrityPolicy";
 import { SUBJECTS } from "@/lib/subjects";
+import { openSignInLock, useIsGuest } from "@/lib/guest";
 import { SUBJECT_THEME, type StudySubject } from "@/lib/access";
 import { FORMAT_INFO, TEST_MINUTES, TEST_QUESTIONS, type TestFormat } from "@/lib/tests/config";
 import type { CatalogSubject } from "@/lib/tests/types";
@@ -17,7 +18,7 @@ interface Catalog { subjects: CatalogSubject[]; activeAttemptId: string | null }
 const STEPS: Step[] = ["subject", "chapter", "confirm"];
 const STEP_LABEL: Record<Step, string> = { subject: "Subject", chapter: "Chapter", confirm: "Start" };
 
-export default function TestHub() {
+function MemberTestHub() {
   const router = useRouter();
   const [cat, setCat] = useState<Catalog | null>(null);
   const [error, setError] = useState("");
@@ -140,4 +141,32 @@ export default function TestHub() {
       )}
     </main>
   );
+}
+
+/** What a visitor who is not signed in sees: the subjects, each locked behind "Sign in to unlock". */
+function GuestTestHub() {
+  return (
+    <main className="page-enter mx-auto max-w-3xl px-5 py-6 sm:py-10">
+      <PageHeader eyebrow="Test" title="Chapter test" icon={<Icon name="target" size={24} />}>
+        {TEST_QUESTIONS} questions in {TEST_MINUTES} minutes. Sign in to pick a subject and a chapter.
+      </PageHeader>
+      <div className="stagger grid gap-3 sm:grid-cols-2">
+        {SUBJECTS.map((s) => (
+          <button key={s.id} type="button" onClick={openSignInLock} className={`card card-link fx-spot ${SUBJECT_THEME[s.id as StudySubject]} min-h-[5.5rem] flex-row items-center gap-4 p-4 text-left`}>
+            <span className="tile h-12 w-12 !rounded-xl !border-0"><Icon name={s.icon} size={24} /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-white">{s.title}</span>
+              <span className="block text-sm text-slate-400">Chapter tests · sign in to unlock</span>
+            </span>
+            <Icon name="chevron" size={18} className="shrink-0 text-slate-500" />
+          </button>
+        ))}
+      </div>
+    </main>
+  );
+}
+
+export default function TestHub() {
+  const guest = useIsGuest();
+  return guest ? <GuestTestHub /> : <MemberTestHub />;
 }
