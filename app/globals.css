@@ -371,16 +371,3 @@ html[data-focus="on"] body { padding-bottom: 0 }
 /* Progress bars (Home, Learn, Progress). */
 .pbar { height: .5rem; border-radius: 9999px; background: rgb(var(--c-white) / .09); overflow: hidden }
 .pbar > i { display: block; height: 100%; border-radius: inherit; background: rgb(var(--ac)); transition: width .7s var(--ease) }
-
-/* ================================================================== Laptop top bar and site footer */
-.top-bar { position: sticky; top: 0; z-index: 40; background: #0b1222; color: #e8ecf8; border-bottom: 1px solid rgba(148, 163, 200, .14);
-  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%) }
-html[data-splash="1"] .top-bar { visibility: hidden }
-.top-link { display: inline-flex; align-items: center; height: 2.4rem; padding: 0 1rem; border-radius: 9999px; font-size: .92rem; color: #b9c3dd;
-  transition: background-color .2s, color .2s }
-.top-link:hover { background: rgba(255, 255, 255, .08); color: #fff }
-.top-link[aria-current="page"] { background: #2f63e6; color: #fff; font-weight: 600 }
-.top-bar .mm-btn { color: #b9c3dd }
-html[data-theme="halloween"] .top-bar { background: rgba(11, 6, 18, .92) }
-.site-footer { background: #0b1222; color: #e8ecf8; border-top: 1px solid rgba(148, 163, 200, .14) }
-html[data-focus="on"] .site-footer { display: none }
