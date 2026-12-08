@@ -8,7 +8,6 @@ import { BIO_CHAPTERS, bioChapterHref, loadBioContent } from "@/lib/biology/chap
 import { biologyLocked } from "@/lib/launch";
 import { PHYS_CHAPTERS, loadPhysContent, physChapterHref } from "@/lib/physics/chapters";
 import type { PhysFeature } from "@/lib/physics/types";
-import { useIsGuest } from "@/lib/guest";
 
 const GATE_PAGES = ["/signup", "/blocked"];
 type Conn = { saveData?: boolean; effectiveType?: string };
@@ -27,7 +26,6 @@ const idle = (fn: () => void, timeout = 2500) => {
 export default function AppPrefetcher() {
   const router = useRouter();
   const path = usePathname();
-  const guest = useIsGuest(); // visitors who are not signed in cannot open chapters, so nothing is warmed for them
 
   // 1) Register the service worker (production only, so dev hot-reload is never cached).
   useEffect(() => {
@@ -38,7 +36,7 @@ export default function AppPrefetcher() {
 
   // 2) Background route prefetch, staggered so it never competes with the first paint.
   useEffect(() => {
-    if (guest || GATE_PAGES.includes(path ?? "")) return; // visitors without access cannot open the app routes
+    if (GATE_PAGES.includes(path ?? "")) return; // visitors without access cannot open the app routes
     const c = (navigator as Navigator & { connection?: Conn }).connection;
     if (c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? "")) return;
     const fast = !/3g/.test(c?.effectiveType ?? "");
@@ -53,12 +51,12 @@ export default function AppPrefetcher() {
     // On a first visit the splash covers ~4.5 s, so start almost immediately: the routes are warm by the time it fades.
     const t = setTimeout(() => idle(next, 600), 300);
     return () => { cancelled = true; clearTimeout(t); };
-  }, [router, path, guest]);
+  }, [router, path]);
 
   // 3) Intent-based prefetch: when any subject / chapter link is hovered or touched, warm it right away (nav links use prefetch={false}
   //    so that data-saver mode in (2) is respected; a deliberate hover or touch is the exception).
   useEffect(() => {
-    if (guest || GATE_PAGES.includes(path ?? "")) return;
+    if (GATE_PAGES.includes(path ?? "")) return;
     const c = (navigator as Navigator & { connection?: Conn }).connection;
     const saver = !!c?.saveData;
     if (path === "/chemistry" && !saver) idle(() => CHEM_CHAPTERS.forEach((ch) => loadChemContent(ch.slug).catch(() => {})));
@@ -84,7 +82,7 @@ export default function AppPrefetcher() {
     document.addEventListener("pointerover", onIntent, { passive: true });
     document.addEventListener("touchstart", onIntent, { passive: true });
     return () => { document.removeEventListener("pointerover", onIntent); document.removeEventListener("touchstart", onIntent); };
-  }, [path, router, guest]);
+  }, [path, router]);
 
   return null;
 }

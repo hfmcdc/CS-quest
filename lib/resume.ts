@@ -22,6 +22,7 @@ export function describeResume(path: string): { subject: StudySubject; title: st
     if (subject === "physics") chapter = PHYS_CHAPTERS.find((c) => c.slug === slug)?.title;
     else if (subject === "chemistry") chapter = CHEM_CHAPTERS.find((c) => c.slug === slug)?.title;
     else if (subject === "biology") chapter = BIO_CHAPTERS.find((c) => c.slug === slug)?.title;
+    if (subject === "physics" && slug === "formulas") chapter = "Formula sheet";
   }
   const sub = chapter ? (feature ? `${chapter} · ${cap(feature)}` : chapter) : "Pick up where you left off";
   return { subject, title: NAMES[subject], sub };
