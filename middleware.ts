@@ -30,6 +30,9 @@ export async function middleware(request: NextRequest) {
   // Public legal pages: Google consent-screen review must be able to open these without signing in.
   if (pathname === "/privacy" || pathname === "/terms") return NextResponse.next();
 
+  // Android app (TWA): Android fetches the ownership file and the offline page without a login, so both must be public.
+  if (pathname === "/offline.html" || pathname.startsWith("/.well-known/")) return NextResponse.next();
+
   // The reminder scheduler (Supabase pg_cron) has no login. The route itself rejects anything without the CRON_SECRET.
   if (pathname.startsWith("/api/cron/")) return NextResponse.next();
 

@@ -3,11 +3,14 @@
  *  - other same-origin images/fonts              -> stale-while-revalidate
  *  - pages, API calls, Next.js RSC/prefetch      -> NEVER cached here. Every page request goes to the server,
  *    so the access gate (middleware) and a blocked account are enforced on every load, never bypassed by an offline copy. */
-const VERSION = "qmc-v3";
+const VERSION = "qmc-v4";
 const STATIC = `${VERSION}-static`;
 const MAX_STATIC = 120;
 
-self.addEventListener("install", (e) => { e.waitUntil(self.skipWaiting()); });
+self.addEventListener("install", (e) => {
+  // Only a tiny static "you are offline" page is stored. It holds no app content, so the access gate is never bypassed.
+  e.waitUntil(caches.open(STATIC).then((c) => c.add("/offline.html")).catch(() => {}).then(() => self.skipWaiting()));
+});
 self.addEventListener("activate", (e) => {
   // Drops every older cache, including the v2 page cache that held offline copies of the app.
   e.waitUntil(
@@ -20,7 +23,7 @@ self.addEventListener("activate", (e) => {
 async function trim(name, max) {
   const cache = await caches.open(name);
   const keys = await cache.keys();
-  for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
+  for (let i = 0; i < keys.length - max; i++) { if (keys[i].url.endsWith("/offline.html")) continue; await cache.delete(keys[i]); }
 }
 
 async function cacheFirst(req) {
@@ -44,6 +47,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (req.mode === "navigate") return e.respondWith(fetch(req).catch(() => caches.open(STATIC).then((c) => c.match("/offline.html")).then((r) => r || Response.error())));
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) return;
   if (req.headers.get("RSC") || url.searchParams.has("_rsc")) return;
   if (url.pathname.startsWith("/_next/static/")) return e.respondWith(cacheFirst(req));

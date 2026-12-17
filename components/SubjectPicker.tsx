@@ -6,7 +6,7 @@ import LaunchBadge from "@/components/biology/LaunchBadge";
 
 export default function SubjectPicker() {
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-5xl flex-col justify-center px-5 py-14 sm:py-20">
+    <main className="mx-auto flex min-h-[calc(100dvh-3.5rem)] max-w-5xl flex-col justify-center px-5 py-14 sm:py-20">
       <header className="mb-12 max-w-xl">
         <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-6xl">
           <Wordmark className="bg-gradient-to-r from-cyan-200 via-cyan-300 to-violet-300 bg-clip-text text-transparent" />

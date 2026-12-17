@@ -48,7 +48,7 @@ export default function BiologyLaunch() {
   }, [live]);
 
   return (
-    <main className="theme-bio bio-launch-page mx-auto flex min-h-[calc(100vh-7rem)] max-w-4xl flex-col items-center justify-center px-5 py-12 text-center sm:min-h-[calc(100vh-9rem)]">
+    <main className="theme-bio bio-launch-page mx-auto flex min-h-[calc(100dvh-7rem)] max-w-4xl flex-col items-center justify-center px-5 py-12 text-center sm:min-h-[calc(100dvh-9rem)]">
       <div className="bio-orbit" aria-hidden="true"><span>🧬</span></div>
       <p className="bio-eyebrow">{live ? "IT'S TIME" : "THE FINAL QUEST IS COMING"}</p>
       <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">Biology Quest</h1>

@@ -26,7 +26,7 @@ export default function PhysicsLaunchCountdown() {
   const remaining = now === null ? null : Math.max(0, Math.floor((RELEASE_AT - now) / 1000));
 
   return (
-    <main className="physics-countdown-page mx-auto flex min-h-[calc(100vh-7rem)] max-w-4xl flex-col items-center justify-center px-5 py-12 text-center sm:min-h-[calc(100vh-9rem)]">
+    <main className="physics-countdown-page mx-auto flex min-h-[calc(100dvh-7rem)] max-w-4xl flex-col items-center justify-center px-5 py-12 text-center sm:min-h-[calc(100dvh-9rem)]">
       <div className="physics-orbit" aria-hidden="true"><span>⚡</span></div>
       <p className="physics-eyebrow">{beforeRelease ? "A NEW QUEST IS APPROACHING" : "PHYSICS QUEST RELEASE TIME"}</p>
       <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">Physics Quest</h1>
