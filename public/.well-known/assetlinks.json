@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.questmc.app",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_YOUR_SHA256_FINGERPRINT"]
+      "sha256_cert_fingerprints": ["48:ED:3C:99:1F:79:07:6C:28:DC:BB:8A:12:16:D2:AD:38:B3:1A:61:C9:FE:10:9F:18:89:DC:7D:9B:B4:EE:9C"]
     }
   }
 ]
