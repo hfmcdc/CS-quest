@@ -1,4 +1,5 @@
 import type { Topic } from "./types";
+import { REVISION_CARDS } from "./revisionCards";
 
 export type CardKind = "theory" | "commands";
 
@@ -25,6 +26,7 @@ const kt = mk("stack", "theory", "KT");
 const kc = mk("stack", "commands", "KC");
 
 export const FLASHCARDS: Flashcard[] = [
+  ...REVISION_CARDS,
   // ---------- Python Files: THEORY ----------
   ft(1, "Binary Files", "What is a binary file?", "A file that stores data as raw bytes (not human-readable text). There is no EOL translation, so it is faster and can hold any Python object once pickled. Opened with modes ending in 'b' (rb, wb, ab, rb+, wb+)."),
   ft(2, "Binary Files", "Text file vs binary file?", "Text file: characters, human-readable, lines end with EOL (\\n), translation happens (e.g. \\r\\n on Windows).\nBinary file: bytes, not readable in an editor, no EOL translation, used for objects, images, audio."),

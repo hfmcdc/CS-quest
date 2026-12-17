@@ -20,7 +20,7 @@ export const SUBJECTS: SubjectMeta[] = [
     icon: "code",
     theme: "theme-cs",
     title: "Computer Science",
-    note: "Binary files, CSV, MySQL and Python–SQL practice.",
+    note: "Python revision, files, stack, networks, MySQL and Python–SQL practice.",
     cta: "Start practice",
     glyphClass: "text-cyan-300",
     hoverClass: "hover:border-cyan-300/60",

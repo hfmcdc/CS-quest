@@ -81,6 +81,18 @@ language plpgsql security definer set search_path = public as $$
 declare v_uid uuid := auth.uid(); v_status text; v_reason text; v_until timestamptz;
 begin
   if v_uid is null then return jsonb_build_object('state', 'anonymous'); end if;
+  -- Self-heal: a signed-in user always gets a profile, and "pending" (the old access-code step) no longer exists.
+  if not exists (select 1 from public.profiles where id = v_uid) then
+    insert into public.profiles (id, email, full_name, avatar_url, status, access_started_at)
+    select u.id, lower(coalesce(u.email, '')),
+           coalesce(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name'),
+           coalesce(u.raw_user_meta_data ->> 'avatar_url', u.raw_user_meta_data ->> 'picture'),
+           'active', now()
+      from auth.users u where u.id = v_uid
+    on conflict (id) do nothing;
+  end if;
+  update public.profiles set status = 'active', access_started_at = coalesce(access_started_at, now())
+   where id = v_uid and status = 'pending';
   if public.is_admin() then return jsonb_build_object('state', 'admin'); end if;
   perform public.block_inactive(v_uid);
   select status, blocked_reason, restricted_until into v_status, v_reason, v_until from public.profiles where id = v_uid;

@@ -1,5 +1,6 @@
 import type { Mode, Question, Topic } from "./types";
 import { STACK_QUESTIONS } from "./stack";
+import { REVISION_QUESTIONS } from "./revision";
 
 export const TBL = `STUDENT
 RollNo | Name  | Class | Marks
@@ -23,6 +24,7 @@ const T = { table: TBL };
 
 export const BANK: Question[] = [
   ...STACK_QUESTIONS,
+  ...REVISION_QUESTIONS,
   // ---------- Python Files: Binary Files / CSV Files ----------
   f("F1", "Binary Files", "complete", 1, "Choose the mode that fills the blank so the file is created (or overwritten) for writing binary data.",
     `import pickle\nf = open("stud.dat", "____")\npickle.dump([1, "Asha"], f)\nf.close()`,
@@ -142,10 +144,13 @@ export const BANK: Question[] = [
 ];
 
 export const TOPICS = [
+  { id: "pyrev1" as Topic, icon: "🐍", title: "Python Revision Tour I", sub: "Tokens · Data Types · Operators", desc: "Identifiers, literals, mutability, operators, type conversion and input and output." },
+  { id: "pyrev2" as Topic, icon: "🔁", title: "Python Revision Tour II", sub: "Flow of Control · Strings · Lists · Tuples · Dictionaries", desc: "Loops, slicing, string and list methods, tuples and dictionaries." },
   { id: "files" as Topic, icon: "📁", title: "Python Files", sub: "Binary Files · CSV Files", desc: "pickle, open modes, csv reader and writer, file pointers." },
   { id: "sql" as Topic, icon: "🗄️", title: "MySQL Table Questions", sub: "Queries on sample tables", desc: "SELECT, WHERE, GROUP BY, HAVING, UPDATE, aggregates." },
   { id: "pysql" as Topic, icon: "🔌", title: "Python–SQL Interface", sub: "mysql.connector", desc: "connect, cursor, execute, fetch, commit." },
   { id: "stack" as Topic, icon: "📚", title: "Stack", sub: "Data Structures · list implementation", desc: "LIFO, push, pop, peek, display, underflow and applications of a stack." },
+  { id: "network" as Topic, icon: "🌐", title: "Computer Networks", sub: "Types · Devices · Topologies · Protocols", desc: "PAN, LAN, MAN, WAN, network devices, topologies, protocols, IP and MAC addresses and the web." },
 ];
 
 export const MODE_LABEL: Record<Mode, string> = {

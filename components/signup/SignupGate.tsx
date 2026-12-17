@@ -10,7 +10,9 @@ export default function SignupGate() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("auth") === "failed") setMsg("Google sign-in did not complete. Please try again.");
+    const auth = new URLSearchParams(window.location.search).get("auth");
+    if (auth === "failed") setMsg("Google sign-in did not complete. Please try again.");
+    if (auth === "setup") setMsg("You signed in, but your account could not be set up. Please contact the admin.");
   }, []);
 
   const signIn = async () => {
